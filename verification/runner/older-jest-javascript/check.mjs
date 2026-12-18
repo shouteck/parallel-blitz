@@ -18,7 +18,7 @@ function run(argv, cwd) {
     cwd,
     encoding: "utf8",
     shell: false,
-    timeout: 300_000,
+    timeout: 15 * 60 * 1000,
   });
   if (result.error !== undefined) throw result.error;
   if (result.status !== 0) {

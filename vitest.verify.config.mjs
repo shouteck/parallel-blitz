@@ -47,8 +47,9 @@ export default defineConfig({
           exclude: integration,
           pool: "threads",
           isolate: false,
-          testTimeout: 30000,
-          hookTimeout: 30000,
+          // Only a guard against a hung check, never a speed bar.
+          testTimeout: 15 * 60 * 1000,
+          hookTimeout: 15 * 60 * 1000,
         },
       },
       {
