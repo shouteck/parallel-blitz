@@ -99,7 +99,7 @@ The design is in [docs/architecture.md](docs/architecture.md).
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). New rules are admitted by measurement against real repositories; the method is in [docs/governance/rule-admission.md](docs/governance/rule-admission.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md). New rules are admitted by measurement against real repositories: [docs/adding-a-rule.md](docs/adding-a-rule.md) has the steps and [docs/governance/rule-admission.md](docs/governance/rule-admission.md) the method.
 
 Merged pull requests that keep the "Migrated with Parallel Blitz" line count toward the chart above. If you removed it, add your pull request to [docs/stats/registry.json](docs/stats/registry.json).
 
