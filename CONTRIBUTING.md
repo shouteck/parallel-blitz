@@ -19,6 +19,8 @@ pnpm install
 pnpm verify   # builds, lints, typechecks and runs every check
 ```
 
+`pnpm verify` needs internet access: some checks install Vitest or Jest into small test projects, the way a real migration does.
+
 To try your build on a project: `node dist/cli/index.js <path to a Jest project>`.
 
 ## Make a change
