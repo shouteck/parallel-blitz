@@ -277,9 +277,15 @@
     {
       "id": "rewriteSyncRequireActualViaBeforeAll",
       "tier": "core",
-      "status": "legacy",
+      "status": "admitted",
       "kind": "ast",
-      "docs": []
+      "docs": ["https://vitest.dev/api/vi.html#vi-importactual"],
+      "scope": "A synchronous jest.requireActual inside a test or a top-level helper becomes a variable loaded once with await vi.importActual in a beforeAll, named actual<Module> after the module's file or package name and unique in the file. Leaves alone calls in jest.mock factories, describe bodies and beforeAll; refuses files that reset the module registry or write env or globals first.",
+      "fixtures": [
+        "verification/fixtures/f110-reset-modules-beforeeach-mocks",
+        "verification/fixtures/f210-require-actual-readable-names"
+      ],
+      "added": "2026-12-19"
     },
     {
       "id": "reportUnsupported",

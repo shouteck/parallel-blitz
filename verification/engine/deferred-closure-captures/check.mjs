@@ -42,7 +42,7 @@ describe("session", () => {
 });
 `);
   actualName =
-    /let (__pb_actual_\w+): typeof import\("\.\.\/src\/store\/userStore"\);/.exec(
+    /let (actual\w+): typeof import\("\.\.\/src\/store\/userStore"\);/.exec(
       helper.out,
     )?.[1];
   deferredRerun = transform(deferred.out).out;

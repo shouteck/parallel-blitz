@@ -225,7 +225,7 @@ describe("NVDAClient", () => {
 
 test("reset-modules-beforeeach-mocks: case 15 synchronous requireActual did declare a typed actual binding", () => {
   assert.ok(
-    requireActual.out.includes('let __actual_fs: typeof import("fs");'),
+    requireActual.out.includes('let actualFs: typeof import("fs");'),
     `synchronous requireActual did not declare a typed actual binding:\n${requireActual.out}`,
   );
 });
@@ -234,7 +234,7 @@ test("reset-modules-beforeeach-mocks: case 16 synchronous requireActual did init
   assert.ok(
     requireActual.out.includes("beforeAll(async () => {") &&
       requireActual.out.includes(
-        '__actual_fs = await vi.importActual<typeof import("fs")>("fs");',
+        'actualFs = await vi.importActual<typeof import("fs")>("fs");',
       ),
     `synchronous requireActual did not initialize through beforeAll importActual:\n${requireActual.out}`,
   );
@@ -242,7 +242,7 @@ test("reset-modules-beforeeach-mocks: case 16 synchronous requireActual did init
 
 test("reset-modules-beforeeach-mocks: case 17 synchronous requireActual call is replaced with the actual binding", () => {
   assert.ok(
-    requireActual.out.includes("__actual_fs.readFileSync(path, ...args)") &&
+    requireActual.out.includes("actualFs.readFileSync(path, ...args)") &&
       !requireActual.out.includes('jest.requireActual("fs")'),
     `synchronous requireActual call was not replaced with the actual binding:\n${requireActual.out}`,
   );
@@ -278,7 +278,7 @@ describe("typed", () => {
 
   assert.ok(
     typedRequireActual.blocked.length === 0 &&
-      typedRequireActual.out.includes("let __actual_fs: FsLike;") &&
+      typedRequireActual.out.includes("let actualFs: FsLike;") &&
       typedRequireActual.out.includes('vi.importActual<FsLike>("fs")'),
     `explicit requireActual type parameter was not preserved:\n${typedRequireActual.out}\nblocked: ${typedRequireActual.blocked.join("; ")}`,
   );
@@ -305,7 +305,7 @@ test("reset-modules-beforeeach-mocks: case 22 JavaScript requireActual rewrite e
 
   assert.ok(
     javascriptRequireActual.blocked.length === 0 &&
-      javascriptRequireActual.out.includes("let __actual_fs;") &&
+      javascriptRequireActual.out.includes("let actualFs;") &&
       javascriptRequireActual.out.includes('vi.importActual("fs")') &&
       !javascriptRequireActual.out.includes("typeof import"),
     `JavaScript requireActual rewrite emitted TypeScript types:\n${javascriptRequireActual.out}\nblocked: ${javascriptRequireActual.blocked.join("; ")}`,
@@ -381,7 +381,7 @@ test("reset-modules-beforeeach-mocks: case 27 requireActual inside a mock factor
   assert.ok(
     factoryRequireActual.blocked.includes(
       "unsupported Jest module API requires repair",
-    ) && !factoryRequireActual.out.includes("__actual_fs"),
+    ) && !factoryRequireActual.out.includes("actualFs"),
     `requireActual inside a mock factory was rewritten through beforeAll:\n${factoryRequireActual.out}\nblocked: ${factoryRequireActual.blocked.join("; ")}`,
   );
 });

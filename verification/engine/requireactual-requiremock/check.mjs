@@ -368,9 +368,9 @@ test("requireactual-requiremock: case 21 beforeAll requireActual preload did use
 
   assert.ok(
     nestedTestActualAny.blocked.length === 0 &&
-      nestedTestActualAny.out.includes("let __actual____m: any;") &&
+      nestedTestActualAny.out.includes("let actualM: any;") &&
       nestedTestActualAny.out.includes(
-        "__actual____m = await vi.importActual<any>('../m');",
+        "actualM = await vi.importActual<any>('../m');",
       ),
     `beforeAll requireActual preload did not use any when explicit any is allowed:\n${nestedTestActualAny.out}`,
   );
