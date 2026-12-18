@@ -1,0 +1,31 @@
+name: Bug report
+description: The CLI crashed, refused a repository it should handle, or reported a wrong result.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you ran and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: Report
+      description: The output of `parallel-blitz --json` (it contains no secrets; check before posting).
+      render: json
+    validations:
+      required: true
+  - type: input
+    id: repo
+    attributes:
+      label: Public repository and commit
+      description: If the repository is public, its URL and the commit you ran on.
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      description: OS, Node version and package manager.
+    validations:
+      required: true

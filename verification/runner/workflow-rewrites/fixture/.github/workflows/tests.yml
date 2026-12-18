@@ -1,0 +1,24 @@
+name: tests
+on: push
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cmd:
+          - npx jest --coverage
+    steps:
+      - uses: actions/checkout@v4
+      - run: npx jest --coverage
+      - run: "npx jest --silent" # keep this comment
+      - run: jest --ci --silent
+      - run: npx jest --runInBand
+      - run: npx jest --watch
+      - run: npx jest -t foo
+      - run: CI=true npx jest
+      - run: npx jest && echo
+      - run: |
+          npx jest --coverage
+      - run: npm test
+      - run: ${{ matrix.cmd }}
+      - run: npx jest --coverage=false

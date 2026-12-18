@@ -1,0 +1,59 @@
+{
+  "schema": "parallel-blitz/stats@1",
+  "generated": "2026-12-18",
+  "totals": {
+    "repositories": 7,
+    "stars": 9397
+  },
+  "repositories": [
+    {
+      "repo": "SylarLong/iztro",
+      "pr": "https://github.com/SylarLong/iztro/pull/324",
+      "mergedAt": "2026-12-07T03:11:17Z",
+      "source": "footer",
+      "stars": 4568
+    },
+    {
+      "repo": "geek-fun/dockit",
+      "pr": "https://github.com/geek-fun/dockit/pull/577",
+      "mergedAt": "2026-12-08T09:29:04Z",
+      "source": "footer",
+      "stars": 1152
+    },
+    {
+      "repo": "dyc3/opentogethertube",
+      "pr": "https://github.com/dyc3/opentogethertube/pull/2099",
+      "mergedAt": "2026-12-08T20:51:54Z",
+      "source": "footer",
+      "stars": 591
+    },
+    {
+      "repo": "PeWu/topola-viewer",
+      "pr": "https://github.com/PeWu/topola-viewer/pull/354",
+      "mergedAt": "2026-12-08T22:55:04Z",
+      "source": "footer",
+      "stars": 356
+    },
+    {
+      "repo": "CodeWebChat/CWC",
+      "pr": "https://github.com/CodeWebChat/CWC/pull/527",
+      "mergedAt": "2026-12-09T03:22:58Z",
+      "source": "footer",
+      "stars": 1409
+    },
+    {
+      "repo": "tabwrangler/tabwrangler",
+      "pr": "https://github.com/tabwrangler/tabwrangler/pull/646",
+      "mergedAt": "2026-12-09T20:22:04Z",
+      "source": "footer",
+      "stars": 676
+    },
+    {
+      "repo": "Last-Order/Minyami",
+      "pr": "https://github.com/Last-Order/Minyami/pull/157",
+      "mergedAt": "2026-12-16T14:20:43Z",
+      "source": "footer",
+      "stars": 645
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "fixture-f68",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "test": "is-ci 'test:coverage' 'test:watch'",
+    "test:coverage": "jest --coverage",
+    "test:watch": "jest --watch",
+    "test:debug": "node --inspect-brk ./node_modules/jest/bin/jest.js --runInBand --watch",
+    "test:debug-once": "node --inspect-brk node_modules/.bin/jest -i",
+    "debug:other": "node --inspect ./node_modules/jest/bin/jest.js"
+  },
+  "devDependencies": {
+    "@types/jest": "29.5.14",
+    "jest": "29.7.0",
+    "ts-jest": "29.1.2",
+    "typescript": "5.5.4"
+  },
+  "jest": {
+    "testEnvironment": "node"
+  }
+}

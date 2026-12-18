@@ -1,0 +1,19 @@
+# Notices
+
+Parallel Blitz is MIT licensed (see LICENSE). It includes material adapted from
+the following projects.
+
+## omakase-box (Apache License 2.0)
+
+https://github.com/shouteck/omakase-box
+
+- `src/security/secret-scan.ts` is copied and trimmed from `packages/box-bounty/scan.ts` at commit `436531855487ea1c380e0db46fc46b3feb3d2ab3`.
+- `src/security/git.ts` ports the Git hardening in `packages/box-bounty/git.ts` at commit `73828528866b2ab6e37c61267a39f086b000003f`.
+- `src/runner/github.ts` adapts the token-isolation pattern from `packages/box-bounty/gh-direct.ts` and `packages/box-bounty/github-auth.ts` at commit `e418296f4c2f3a3516196fadd8a46d5ef35b77d1`.
+
+## Bundled dependencies
+
+The GitHub Action bundle (`action/index.js`) includes third-party npm packages
+under their own licences, listed with their licence texts in
+`action/THIRD_PARTY_LICENSES.txt`. Texts that a package does not ship itself are
+kept in `third_party/`.

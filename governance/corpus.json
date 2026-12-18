@@ -1,0 +1,151 @@
+{
+  "schema": "parallel-blitz/corpus@1",
+  "notes": [
+    "Real repositories whose Jest test files form the measurement corpus. Only this manifest is committed; scripts/governance/corpus-fetch.mjs downloads the test files at the pinned commit into a local cache.",
+    "split=train: the engine was developed against this repository (a target, a fixture source or a golden repo). Rules are expected to fire here.",
+    "split=holdout: never used to develop a rule. Add a repository here before working on it, never after; once a rule is written for it, move it to train and record the date in movedToTrain.",
+    "Pin the last commit that still runs Jest (for migrated repos, the parent of the migration merge)."
+  ],
+  "repos": [
+    {
+      "id": "raviger",
+      "repo": "kyeotic/raviger",
+      "sha": "3a86a06d0e020993b47c8bb202299edf81ecc268",
+      "split": "train",
+      "added": "2026-12-18",
+      "role": "reference suite: react-testing-library"
+    },
+    {
+      "id": "mcpb",
+      "repo": "modelcontextprotocol/mcpb",
+      "sha": "70fe3b34cd6dff1b3bba046638edc72a6467a4fb",
+      "split": "train",
+      "added": "2026-12-18",
+      "role": "reference suite: plain node"
+    },
+    {
+      "id": "neurosity-sdk-js",
+      "repo": "neurosity/neurosity-sdk-js",
+      "sha": "fe0fe332bf6cb9d3954cc12b2358becbcd264f06",
+      "split": "train",
+      "added": "2026-12-18",
+      "role": "reference suite: heavy mocking"
+    },
+    {
+      "id": "react-hot-toast",
+      "repo": "timolins/react-hot-toast",
+      "sha": "e725d38e0faec05f7b8fb10644b616ef978d2f4d",
+      "split": "train",
+      "added": "2026-12-18",
+      "role": "reference suite: fake timers"
+    },
+    {
+      "id": "qrcode-react",
+      "repo": "zpao/qrcode.react",
+      "sha": "040c28d542612e7d856791469f512fd7906f2ca7",
+      "split": "train",
+      "added": "2026-12-18",
+      "role": "reference suite: snapshots"
+    },
+    {
+      "id": "iztro",
+      "repo": "SylarLong/iztro",
+      "sha": "34f4be6cb6aa87f4f097e3dee127649621b8ded8",
+      "split": "train",
+      "added": "2026-12-18",
+      "role": "migrated upstream (PR #324)"
+    },
+    {
+      "id": "tabwrangler",
+      "repo": "tabwrangler/tabwrangler",
+      "sha": "6cf21cc4e17c592e434f12624ae3b2b0ef79ea43",
+      "split": "train",
+      "added": "2026-12-18",
+      "role": "migrated upstream (PR #646)"
+    },
+    {
+      "id": "minyami",
+      "repo": "Last-Order/Minyami",
+      "sha": "ae2162439b279cdae95cf7293ca4904b4d88160b",
+      "split": "train",
+      "added": "2026-12-18",
+      "role": "migrated upstream (PR #157)"
+    },
+    {
+      "id": "bitwarden-mcp-server",
+      "repo": "bitwarden/mcp-server",
+      "sha": "41ef3cfb933846959035b9dde87472bc4592da16",
+      "split": "train",
+      "added": "2026-12-18",
+      "role": "real-world suite"
+    },
+    {
+      "id": "obsidian-slides-extended",
+      "repo": "ebullient/obsidian-slides-extended",
+      "sha": "43033f988681c17993e845dcd3b3f8dcf1928c93",
+      "split": "train",
+      "added": "2026-12-18",
+      "role": "real-world suite"
+    },
+    {
+      "id": "tinacms-cli",
+      "repo": "tinacms/tinacms",
+      "sha": "327b7ae0076bf7c8bf9ab200ac51a53ce998946f",
+      "subdir": "packages/@tinacms/cli",
+      "split": "train",
+      "added": "2026-12-18",
+      "role": "upstream migration PR #8188"
+    },
+    {
+      "id": "tinacms-schema-tools",
+      "repo": "tinacms/tinacms",
+      "sha": "327b7ae0076bf7c8bf9ab200ac51a53ce998946f",
+      "subdir": "packages/@tinacms/schema-tools",
+      "split": "train",
+      "added": "2026-12-18",
+      "role": "upstream migration PR #8142"
+    },
+    {
+      "id": "lmstudio-js",
+      "repo": "lmstudio-ai/lmstudio-js",
+      "sha": "a5b1e8a8c3666da6cda6a7208b05f0a739cc9a1c",
+      "split": "holdout",
+      "added": "2026-12-18"
+    },
+    {
+      "id": "auth0-react",
+      "repo": "auth0/auth0-react",
+      "sha": "2290c384299d1eddf997cb2a2192b331ea9c3663",
+      "split": "holdout",
+      "added": "2026-12-18"
+    },
+    {
+      "id": "clean-ts-api",
+      "repo": "rmanguinho/clean-ts-api",
+      "sha": "65d0b790eb4d7106c56b3f9326d75433005bb243",
+      "split": "holdout",
+      "added": "2026-12-18"
+    },
+    {
+      "id": "aws-cost-saver",
+      "repo": "alexabirgani/aws-cost-saver",
+      "sha": "c64d3311c63d607cc9f798c97299546aea289f36",
+      "split": "holdout",
+      "added": "2026-12-18"
+    },
+    {
+      "id": "chordsheetjs",
+      "repo": "martijnversluis/ChordSheetJS",
+      "sha": "fca27d921185e0907c4ee82e9cb63cf535fb1586",
+      "split": "holdout",
+      "added": "2026-12-18"
+    },
+    {
+      "id": "faro-web-sdk",
+      "repo": "grafana/faro-web-sdk",
+      "sha": "1bc505756d01c3a4f774a84298d34715992acf9e",
+      "split": "holdout",
+      "added": "2026-12-18"
+    }
+  ]
+}

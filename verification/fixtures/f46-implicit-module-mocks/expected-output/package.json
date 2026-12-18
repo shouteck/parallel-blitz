@@ -1,0 +1,18 @@
+{
+  "name": "fixture-f46-implicit-module-mocks",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "typescript": "5.5.4",
+    "vitest": "4.1.12"
+  },
+  "dependencies": {
+    "pkg": "1.0.0",
+    "@scope/pkg": "1.0.0",
+    "@actions/http-client": "1.0.0"
+  }
+}

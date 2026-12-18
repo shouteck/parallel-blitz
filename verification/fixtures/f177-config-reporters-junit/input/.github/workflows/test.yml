@@ -1,0 +1,13 @@
+name: Test
+on: [push]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Report test results
+        uses: dorny/test-reporter@a43b3a5f
+        with:
+          path: "junit.xml"
+          reporter: jest-junit

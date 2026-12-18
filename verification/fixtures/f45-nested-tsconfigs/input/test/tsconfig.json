@@ -1,0 +1,7 @@
+{
+  /* nested comment */
+  "compilerOptions": {
+    "types": ["jest", "node"],
+    "noEmit": true
+  }
+}

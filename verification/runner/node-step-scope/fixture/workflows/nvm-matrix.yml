@@ -1,0 +1,10 @@
+on: [push]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [14, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - run: nvm install ${{ matrix.node }} && npm test

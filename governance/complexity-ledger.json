@@ -1,0 +1,380 @@
+{
+  "schema": "parallel-blitz/complexity@1",
+  "totals": {
+    "files": 55,
+    "lines": 24469,
+    "functions": 817,
+    "branches": 5886,
+    "pipelineRules": 42,
+    "branchesPerFunction": 7.2
+  },
+  "perFile": {
+    "src/engine/index.ts": {
+      "lines": 204,
+      "functions": 21,
+      "branches": 0
+    },
+    "src/engine/internal/apply/common.ts": {
+      "lines": 166,
+      "functions": 10,
+      "branches": 37
+    },
+    "src/engine/internal/apply/package-json.ts": {
+      "lines": 530,
+      "functions": 6,
+      "branches": 154
+    },
+    "src/engine/internal/apply/projects.ts": {
+      "lines": 307,
+      "functions": 5,
+      "branches": 52
+    },
+    "src/engine/internal/apply/repo-facts.ts": {
+      "lines": 253,
+      "functions": 9,
+      "branches": 54
+    },
+    "src/engine/internal/apply/tsconfig-types.ts": {
+      "lines": 52,
+      "functions": 2,
+      "branches": 14
+    },
+    "src/engine/internal/apply/vitest-config.ts": {
+      "lines": 324,
+      "functions": 2,
+      "branches": 84
+    },
+    "src/engine/internal/coverage-settings.ts": {
+      "lines": 260,
+      "functions": 7,
+      "branches": 62
+    },
+    "src/engine/internal/dependency-order.ts": {
+      "lines": 35,
+      "functions": 2,
+      "branches": 9
+    },
+    "src/engine/internal/deterministic.ts": {
+      "lines": 1151,
+      "functions": 23,
+      "branches": 241
+    },
+    "src/engine/internal/eslint-jest-migration.ts": {
+      "lines": 1175,
+      "functions": 49,
+      "branches": 245
+    },
+    "src/engine/internal/fs-utils.ts": {
+      "lines": 98,
+      "functions": 8,
+      "branches": 12
+    },
+    "src/engine/internal/glob.ts": {
+      "lines": 284,
+      "functions": 10,
+      "branches": 79
+    },
+    "src/engine/internal/implicit-mocks.ts": {
+      "lines": 167,
+      "functions": 5,
+      "branches": 42
+    },
+    "src/engine/internal/jest-config-gaps.ts": {
+      "lines": 122,
+      "functions": 2,
+      "branches": 22
+    },
+    "src/engine/internal/jest-config-keys.ts": {
+      "lines": 393,
+      "functions": 10,
+      "branches": 52
+    },
+    "src/engine/internal/jest-config.ts": {
+      "lines": 1404,
+      "functions": 31,
+      "branches": 294
+    },
+    "src/engine/internal/jest-fn-global.ts": {
+      "lines": 116,
+      "functions": 4,
+      "branches": 26
+    },
+    "src/engine/internal/jest-global-setup.ts": {
+      "lines": 364,
+      "functions": 16,
+      "branches": 95
+    },
+    "src/engine/internal/jest-globals.ts": {
+      "lines": 51,
+      "functions": 4,
+      "branches": 11
+    },
+    "src/engine/internal/module-name-mapper.ts": {
+      "lines": 377,
+      "functions": 20,
+      "branches": 95
+    },
+    "src/engine/internal/module-specifier-resolution.ts": {
+      "lines": 92,
+      "functions": 5,
+      "branches": 18
+    },
+    "src/engine/internal/optional-catch.ts": {
+      "lines": 43,
+      "functions": 1,
+      "branches": 4
+    },
+    "src/engine/internal/package-catalog.ts": {
+      "lines": 189,
+      "functions": 8,
+      "branches": 50
+    },
+    "src/engine/internal/plan.ts": {
+      "lines": 479,
+      "functions": 8,
+      "branches": 98
+    },
+    "src/engine/internal/planning/common.ts": {
+      "lines": 611,
+      "functions": 20,
+      "branches": 193
+    },
+    "src/engine/internal/planning/jest-config-files.ts": {
+      "lines": 471,
+      "functions": 16,
+      "branches": 131
+    },
+    "src/engine/internal/planning/projects.ts": {
+      "lines": 362,
+      "functions": 4,
+      "branches": 69
+    },
+    "src/engine/internal/planning/reporters.ts": {
+      "lines": 216,
+      "functions": 6,
+      "branches": 44
+    },
+    "src/engine/internal/planning/setup-discovery.ts": {
+      "lines": 536,
+      "functions": 19,
+      "branches": 119
+    },
+    "src/engine/internal/planning/test-script.ts": {
+      "lines": 81,
+      "functions": 4,
+      "branches": 13
+    },
+    "src/engine/internal/playbook.ts": {
+      "lines": 103,
+      "functions": 5,
+      "branches": 29
+    },
+    "src/engine/internal/pnpm-workspace.ts": {
+      "lines": 44,
+      "functions": 7,
+      "branches": 8
+    },
+    "src/engine/internal/rules/api.ts": {
+      "lines": 867,
+      "functions": 34,
+      "branches": 239
+    },
+    "src/engine/internal/rules/done-callbacks.ts": {
+      "lines": 227,
+      "functions": 6,
+      "branches": 28
+    },
+    "src/engine/internal/rules/imports.ts": {
+      "lines": 490,
+      "functions": 15,
+      "branches": 130
+    },
+    "src/engine/internal/rules/isolate-modules.ts": {
+      "lines": 1107,
+      "functions": 34,
+      "branches": 354
+    },
+    "src/engine/internal/rules/layout.ts": {
+      "lines": 265,
+      "functions": 8,
+      "branches": 88
+    },
+    "src/engine/internal/rules/mock-factories.ts": {
+      "lines": 1110,
+      "functions": 31,
+      "branches": 288
+    },
+    "src/engine/internal/rules/mock-implementations.ts": {
+      "lines": 1025,
+      "functions": 36,
+      "branches": 292
+    },
+    "src/engine/internal/rules/require-actual.ts": {
+      "lines": 678,
+      "functions": 25,
+      "branches": 142
+    },
+    "src/engine/internal/rules/require-imports.ts": {
+      "lines": 422,
+      "functions": 3,
+      "branches": 159
+    },
+    "src/engine/internal/rules/require-mock.ts": {
+      "lines": 817,
+      "functions": 15,
+      "branches": 205
+    },
+    "src/engine/internal/rules/shared.ts": {
+      "lines": 606,
+      "functions": 35,
+      "branches": 135
+    },
+    "src/engine/internal/rules/titles.ts": {
+      "lines": 415,
+      "functions": 20,
+      "branches": 151
+    },
+    "src/engine/internal/snapshot-transform.ts": {
+      "lines": 569,
+      "functions": 18,
+      "branches": 144
+    },
+    "src/engine/internal/sort-imports.ts": {
+      "lines": 254,
+      "functions": 11,
+      "branches": 49
+    },
+    "src/engine/internal/test-import-guard.ts": {
+      "lines": 214,
+      "functions": 10,
+      "branches": 41
+    },
+    "src/engine/internal/test-selection.ts": {
+      "lines": 638,
+      "functions": 35,
+      "branches": 139
+    },
+    "src/engine/internal/testing-library-timers.ts": {
+      "lines": 105,
+      "functions": 6,
+      "branches": 23
+    },
+    "src/engine/internal/text-transform.ts": {
+      "lines": 626,
+      "functions": 10,
+      "branches": 102
+    },
+    "src/engine/internal/tsconfig-rewrite.ts": {
+      "lines": 403,
+      "functions": 16,
+      "branches": 129
+    },
+    "src/engine/internal/undeclared.ts": {
+      "lines": 388,
+      "functions": 16,
+      "branches": 116
+    },
+    "src/engine/internal/workspace-config.ts": {
+      "lines": 1639,
+      "functions": 67,
+      "branches": 330
+    },
+    "src/engine/internal/writable-imports.ts": {
+      "lines": 544,
+      "functions": 17,
+      "branches": 146
+    }
+  },
+  "largestFunctions": [
+    {
+      "file": "src/engine/internal/rules/require-imports.ts",
+      "name": "rewriteRequireImports",
+      "lines": 351,
+      "branches": 137
+    },
+    {
+      "file": "src/engine/internal/apply/package-json.ts",
+      "name": "rewritePackageJson",
+      "lines": 368,
+      "branches": 115
+    },
+    {
+      "file": "src/engine/internal/deterministic.ts",
+      "name": "applyDeterministic",
+      "lines": 487,
+      "branches": 106
+    },
+    {
+      "file": "src/engine/internal/planning/common.ts",
+      "name": "parseTestScript",
+      "lines": 203,
+      "branches": 101
+    },
+    {
+      "file": "src/engine/internal/apply/vitest-config.ts",
+      "name": "generateVitestConfig",
+      "lines": 287,
+      "branches": 77
+    },
+    {
+      "file": "src/engine/internal/rules/require-mock.ts",
+      "name": "rewriteTopLevelRequireMock",
+      "lines": 318,
+      "branches": 76
+    },
+    {
+      "file": "src/engine/internal/plan.ts",
+      "name": "planMigration",
+      "lines": 326,
+      "branches": 74
+    },
+    {
+      "file": "src/engine/internal/rules/imports.ts",
+      "name": "rewriteVitestImports",
+      "lines": 229,
+      "branches": 71
+    },
+    {
+      "file": "src/engine/internal/planning/jest-config-files.ts",
+      "name": "readInheritedSecondaryConfig",
+      "lines": 176,
+      "branches": 65
+    },
+    {
+      "file": "src/engine/internal/snapshot-transform.ts",
+      "name": "rewriteSnapshotWithTestIdentities",
+      "lines": 176,
+      "branches": 43
+    },
+    {
+      "file": "src/engine/internal/planning/projects.ts",
+      "name": "planJestProjectsMigration",
+      "lines": 216,
+      "branches": 41
+    },
+    {
+      "file": "src/engine/internal/rules/isolate-modules.ts",
+      "name": "validateIsolateStatement",
+      "lines": 101,
+      "branches": 41
+    },
+    {
+      "file": "src/engine/internal/rules/require-actual.ts",
+      "name": "rewriteSyncRequireActualViaBeforeAll",
+      "lines": 186,
+      "branches": 41
+    },
+    {
+      "file": "src/engine/internal/rules/require-mock.ts",
+      "name": "rewriteDoMockBuiltinOriginal",
+      "lines": 162,
+      "branches": 41
+    },
+    {
+      "file": "src/engine/internal/apply/projects.ts",
+      "name": "applyJestProjectsDeterministic",
+      "lines": 190,
+      "branches": 37
+    }
+  ]
+}

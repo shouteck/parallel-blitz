@@ -1,0 +1,8 @@
+{
+  "name": "esm-node-options-fixture",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "jest": "30.5.2"
+  }
+}

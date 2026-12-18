@@ -1,0 +1,16 @@
+name: node6
+on: [push]
+jobs:
+  node6:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+      - run: node ./scripts/check-es2015.js
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 6
+      - run: npm test

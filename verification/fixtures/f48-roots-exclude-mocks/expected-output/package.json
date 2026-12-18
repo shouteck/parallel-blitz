@@ -1,0 +1,16 @@
+{
+  "name": "fixture-f48",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "pkg": "1.0.0"
+  },
+  "devDependencies": {
+    "typescript": "5.5.4",
+    "vitest": "4.1.12"
+  }
+}

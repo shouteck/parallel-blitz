@@ -1,0 +1,18 @@
+{
+  "name": "fixture-f70",
+  "private": true,
+  "version": "0.0.0",
+  "scripts": {
+    "test": "vitest run --reporter=default --reporter=junit --outputFile.junit=__tests__/__results__/jest-junit.xml"
+  },
+  "devDependencies": {
+    "typescript": "5.5.4",
+    "vitest": "4.1.12"
+  },
+  "jest-junit": {
+    "outputDirectory": "__tests__/__results__",
+    "outputName": "jest-junit.xml",
+    "suiteNameTemplate": "{filepath}",
+    "ancestorSeparator": " › "
+  }
+}

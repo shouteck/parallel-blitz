@@ -1,0 +1,7 @@
+{
+  "name": "known-bad",
+  "private": true,
+  "devDependencies": {
+    "jest": "29.7.0"
+  }
+}

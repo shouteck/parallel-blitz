@@ -1,0 +1,7 @@
+{
+  "name": "thrown-outside",
+  "private": true,
+  "devDependencies": {
+    "jest": "29.7.0"
+  }
+}

@@ -1,0 +1,33 @@
+// Jest Snapshot v1, https://github.com/jestjs/jest/tree/main/packages/jest-snapshot
+
+exports[`\`style\` is passed to rendered nodes and merged correctly renders variation ({
+  imageSettings: {
+    excavate: true
+  }
+}) correctly 1`] = `
+"alpha"
+`;
+
+exports[`\`style\` is passed to rendered nodes and merged correctly renders variation (["beta"]) correctly 1`] = `
+"beta"
+`;
+
+exports[`\`style\` is passed to rendered nodes and merged correctly static case 1`] = `
+"static"
+`;
+
+exports[`\`style\` is passed to rendered nodes and merged correctly renders variation ({ includeMargin: true, marginSize: 0 }) correctly 1`] = `
+"zero"
+`;
+
+exports[`\`style\` is passed to rendered nodes and merged correctly renders variation ({ marginSize: 10 }) correctly 1`] = `
+"ten"
+`;
+
+exports[`\`style\` is passed to rendered nodes and merged correctly renders variation ({ marginSize: 6.5 }) correctly 1`] = `
+"decimal"
+`;
+
+exports[`\`style\` is passed to rendered nodes and merged correctly renders variation ({ value: '0' }) correctly 1`] = `
+"string-zero"
+`;

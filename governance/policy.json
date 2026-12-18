@@ -1,0 +1,21 @@
+{
+  "schema": "parallel-blitz/policy@1",
+  "notes": [
+    "Admission thresholds for scripts/governance/admission.mjs. Definitions: docs/governance/rule-admission.md, section 4.",
+    "minRepoSupport counts distinct real repositories (train or holdout) where the change's rules have a marginal effect. Fixtures never count: they are written for the rule. 2 matches the current corpus size (18 repos); raise to 3 once the corpus passes 50 repos.",
+    "A rule that passes every gate except support is not rejected: it goes to the community tier (opt-in, uncertified) until its support grows.",
+    "Hard checks (fail): registry, behaviour-neutral drift, containment, newly blocked, crashing or non-idempotent files, and confidence (holdout repos that stop migrating green). Signals (warn, the PR explains them): support, complexity growth, rewritten outputs and the mutation score."
+  ],
+  "minRepoSupport": 2,
+  "requireContainment": true,
+  "maxNewlyBlocked": 0,
+  "maxNewlyCrashing": 0,
+  "maxNewNonIdempotent": 0,
+  "maxNewlyFailingRepos": 0,
+  "complexityWarnPercent": {
+    "lines": 1.0,
+    "branches": 1.0,
+    "branchesPerFunction": 1.0
+  },
+  "minMutationScore": 0.6
+}

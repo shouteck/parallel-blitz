@@ -1,0 +1,7 @@
+{
+  // root comment
+  "compilerOptions": {
+    "types": ["jest", "node"], // inline
+    "noEmit": true
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "fixture-f141",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "lint": "eslint \"src/**/*.ts\" \"vitest.config.mjs\"",
+    "lint:fix": "eslint \"src/**/*.ts\" 'vitest.config.mjs' --fix",
+    "lint:bare": "eslint vitest.config.mjs",
+    "lint:path": "eslint vitest.config.mjs",
+    "lint:other": "eslint myjest.config.ts --config=jest.config.ts"
+  },
+  "devDependencies": {
+    "typescript": "5.5.4",
+    "vitest": "4.1.12"
+  }
+}

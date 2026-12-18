@@ -1,0 +1,299 @@
+{
+  "schema": "parallel-blitz/rules@1",
+  "rules": [
+    {
+      "id": "rewriteJestGlobalsImports",
+      "tier": "core",
+      "status": "legacy",
+      "kind": "ast",
+      "docs": []
+    },
+    {
+      "id": "rewriteJestMockExtended",
+      "tier": "core",
+      "status": "legacy",
+      "kind": "ast",
+      "docs": []
+    },
+    {
+      "id": "rewriteJestTypeImports",
+      "tier": "core",
+      "status": "legacy",
+      "kind": "ast",
+      "docs": []
+    },
+    {
+      "id": "rewriteTypes",
+      "tier": "core",
+      "status": "legacy",
+      "kind": "ast",
+      "docs": []
+    },
+    {
+      "id": "rewriteJestMemberApi",
+      "tier": "core",
+      "status": "legacy",
+      "kind": "ast",
+      "docs": []
+    },
+    {
+      "id": "rewriteAutomockedSpyOn",
+      "tier": "core",
+      "status": "legacy",
+      "kind": "ast",
+      "docs": []
+    },
+    {
+      "id": "rewriteNestedUnmock",
+      "tier": "core",
+      "status": "legacy",
+      "kind": "ast",
+      "docs": []
+    },
+    {
+      "id": "rewriteGlobalFailCalls",
+      "tier": "core",
+      "status": "legacy",
+      "kind": "ast",
+      "docs": []
+    },
+    {
+      "id": "rewriteTestFailing",
+      "tier": "core",
+      "status": "legacy",
+      "kind": "ast",
+      "docs": []
+    },
+    {
+      "id": "rewriteLastCallDestructuring",
+      "tier": "core",
+      "status": "legacy",
+      "kind": "ast",
+      "docs": []
+    },
+    {
+      "id": "rewriteMockCallsFindNonNull",
+      "tier": "core",
+      "status": "legacy",
+      "kind": "ast",
+      "docs": []
+    },
+    {
+      "id": "rewriteRequireActualFactories",
+      "tier": "core",
+      "status": "legacy",
+      "kind": "ast",
+      "docs": []
+    },
+    {
+      "id": "rewritePartialFactories",
+      "tier": "core",
+      "status": "legacy",
+      "kind": "ast",
+      "docs": []
+    },
+    {
+      "id": "rewriteRequireActualFactoryExpressions",
+      "tier": "core",
+      "status": "legacy",
+      "kind": "ast",
+      "docs": []
+    },
+    {
+      "id": "rewriteBareDefaultFactories",
+      "tier": "core",
+      "status": "legacy",
+      "kind": "ast",
+      "docs": []
+    },
+    {
+      "id": "rewriteDefaultImportObjectFactories",
+      "tier": "core",
+      "status": "legacy",
+      "kind": "ast",
+      "docs": []
+    },
+    {
+      "id": "rewriteBuiltinMockSpecifierParity",
+      "tier": "core",
+      "status": "legacy",
+      "kind": "ast",
+      "docs": []
+    },
+    {
+      "id": "rewriteResetModulesHookMocks",
+      "tier": "core",
+      "status": "legacy",
+      "kind": "ast",
+      "docs": []
+    },
+    {
+      "id": "rewriteHoistedFactories",
+      "tier": "core",
+      "status": "legacy",
+      "kind": "ast",
+      "docs": []
+    },
+    {
+      "id": "moveNestedMocks",
+      "tier": "core",
+      "status": "legacy",
+      "kind": "ast",
+      "docs": []
+    },
+    {
+      "id": "rewriteTimerConfig",
+      "tier": "core",
+      "status": "legacy",
+      "kind": "ast",
+      "docs": []
+    },
+    {
+      "id": "rewriteJestSetTimeout",
+      "tier": "core",
+      "status": "legacy",
+      "kind": "ast",
+      "docs": []
+    },
+    {
+      "id": "rewriteMockResetImplementations",
+      "tier": "core",
+      "status": "legacy",
+      "kind": "ast",
+      "docs": []
+    },
+    {
+      "id": "rewriteConciseMockReturningHooks",
+      "tier": "core",
+      "status": "legacy",
+      "kind": "ast",
+      "docs": []
+    },
+    {
+      "id": "rewriteEmptyImplementations",
+      "tier": "core",
+      "status": "legacy",
+      "kind": "ast",
+      "docs": []
+    },
+    {
+      "id": "rewriteConstructorMocks",
+      "tier": "core",
+      "status": "legacy",
+      "kind": "ast",
+      "docs": []
+    },
+    {
+      "id": "rewriteDoneCallbacks",
+      "tier": "core",
+      "status": "legacy",
+      "kind": "ast",
+      "docs": []
+    },
+    {
+      "id": "rewritePercentPrettyTitles",
+      "tier": "core",
+      "status": "legacy",
+      "kind": "ast",
+      "docs": []
+    },
+    {
+      "id": "rewriteJestWordsInTitles",
+      "tier": "core",
+      "status": "legacy",
+      "kind": "ast",
+      "docs": []
+    },
+    {
+      "id": "rewriteAutomockReassignments",
+      "tier": "core",
+      "status": "legacy",
+      "kind": "ast",
+      "docs": []
+    },
+    {
+      "id": "rewriteNavigatorAssignments",
+      "tier": "core",
+      "status": "legacy",
+      "kind": "ast",
+      "docs": []
+    },
+    {
+      "id": "rewriteRequireMockNamedImports",
+      "tier": "core",
+      "status": "legacy",
+      "kind": "ast",
+      "docs": []
+    },
+    {
+      "id": "rewriteTopLevelRequireMock",
+      "tier": "core",
+      "status": "legacy",
+      "kind": "ast",
+      "docs": []
+    },
+    {
+      "id": "rewriteIsolateModulesBlocks",
+      "tier": "core",
+      "status": "legacy",
+      "kind": "ast",
+      "docs": []
+    },
+    {
+      "id": "rewriteDoMockBuiltinOriginal",
+      "tier": "core",
+      "status": "legacy",
+      "kind": "ast",
+      "docs": ["docs/api/vi.md, v4.1.12"]
+    },
+    {
+      "id": "rewriteRequireImports",
+      "tier": "core",
+      "status": "legacy",
+      "kind": "ast",
+      "docs": []
+    },
+    {
+      "id": "rewriteEnvironmentPragmas",
+      "tier": "core",
+      "status": "legacy",
+      "kind": "ast",
+      "docs": []
+    },
+    {
+      "id": "rewriteModuleScopeRequireActual",
+      "tier": "core",
+      "status": "legacy",
+      "kind": "ast",
+      "docs": []
+    },
+    {
+      "id": "rewriteDescribeBodyRequireActual",
+      "tier": "core",
+      "status": "legacy",
+      "kind": "ast",
+      "docs": []
+    },
+    {
+      "id": "rewriteSyncRequireActualViaBeforeAll",
+      "tier": "core",
+      "status": "legacy",
+      "kind": "ast",
+      "docs": []
+    },
+    {
+      "id": "reportUnsupported",
+      "tier": "core",
+      "status": "legacy",
+      "kind": "ast",
+      "docs": []
+    },
+    {
+      "id": "rewriteVitestImports",
+      "tier": "core",
+      "status": "legacy",
+      "kind": "ast",
+      "docs": []
+    }
+  ]
+}

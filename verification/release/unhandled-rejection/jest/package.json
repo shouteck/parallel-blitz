@@ -1,0 +1,7 @@
+{
+  "name": "unhandled-rejection",
+  "private": true,
+  "devDependencies": {
+    "jest": "29.7.0"
+  }
+}

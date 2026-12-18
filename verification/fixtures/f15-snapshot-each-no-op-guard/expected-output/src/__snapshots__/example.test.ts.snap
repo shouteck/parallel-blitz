@@ -1,0 +1,8 @@
+// Jest Snapshot v1, https://github.com/jestjs/jest/tree/main/packages/jest-snapshot
+
+exports[`x double(1) -> 2 1`] = `
+Object {
+  "input": 1,
+  "label": "x",
+}
+`;

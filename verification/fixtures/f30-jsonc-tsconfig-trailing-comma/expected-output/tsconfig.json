@@ -1,0 +1,7 @@
+{
+  // Jest types are migrated even with JSONC trailing commas.
+  "compilerOptions": {
+    "types": ["@testing-library/jest-dom"],
+    "noEmit": true,
+  },
+}

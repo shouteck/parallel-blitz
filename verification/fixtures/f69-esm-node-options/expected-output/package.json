@@ -1,0 +1,16 @@
+{
+  "name": "fixture-f69",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "jest:updatesnapshot": "vitest run --update",
+    "snap:u": "vitest run --update",
+    "snap:other": "jest -u --verbose"
+  },
+  "devDependencies": {
+    "typescript": "5.5.4",
+    "vitest": "4.1.12"
+  }
+}

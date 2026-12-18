@@ -1,0 +1,10 @@
+name: child-process
+on: [push]
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 6
+      - run: node ./scripts/run.js

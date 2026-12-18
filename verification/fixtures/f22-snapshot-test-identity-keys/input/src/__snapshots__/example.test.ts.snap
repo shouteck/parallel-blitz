@@ -1,0 +1,14 @@
+// Jest Snapshot v1, https://github.com/jestjs/jest/tree/main/packages/jest-snapshot
+
+exports[`Button component when enabled renders the label 1`] = `
+Object {
+  "label": "Save",
+}
+`;
+
+exports[`Button component when enabled renders the label 2`] = `
+Object {
+  "disabled": false,
+  "label": "Save",
+}
+`;

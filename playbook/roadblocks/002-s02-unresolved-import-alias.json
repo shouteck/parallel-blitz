@@ -1,0 +1,12 @@
+{
+  "id": "S-02",
+  "signature": {
+    "pattern": "(?:Failed to resolve import|Cannot find (?:package|module)) [\"']([^\"']+)[\"'] (?:from \"|imported from )",
+    "flags": "m"
+  },
+  "stopReason": "an import (`$1`) doesn't resolve under Vitest; the Jest moduleNameMapper wasn't fully translated into the config, which is a migration gap to report.",
+  "rootCause": "An import does not resolve because the Jest moduleNameMapper was not fully translated into the Vitest config.",
+  "fixTemplate": "Stop without a model call; the fix belongs in deterministic config migration and should be reported as a migration gap.",
+  "fixture": "unresolved aliased import -> stop with the migration-gap reason",
+  "source": "https://github.com/lekterable/perfekt/pull/26; https://github.com/arvarus/trouz/pull/30"
+}

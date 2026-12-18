@@ -1,0 +1,7 @@
+{
+  "name": "thrown-outside",
+  "private": true,
+  "devDependencies": {
+    "vitest": "4.1.12"
+  }
+}

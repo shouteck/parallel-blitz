@@ -1,0 +1,7 @@
+{
+  "compilerOptions": {
+    "types": [],
+    "baseUrl": "./src",
+    "noEmit": true
+  }
+}

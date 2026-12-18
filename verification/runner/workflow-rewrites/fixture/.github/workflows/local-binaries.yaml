@@ -1,0 +1,9 @@
+name: local binaries
+on: push
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - run: ./node_modules/.bin/jest --passWithNoTests
+      - run: node_modules/.bin/jest --coverage --ci
+      - run: "jest --silent" # single quotes stay

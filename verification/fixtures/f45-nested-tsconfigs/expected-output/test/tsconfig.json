@@ -1,0 +1,7 @@
+{
+  /* nested comment */
+  "compilerOptions": {
+    "types": ["node"],
+    "noEmit": true
+  }
+}

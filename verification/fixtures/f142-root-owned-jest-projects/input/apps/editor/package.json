@@ -1,0 +1,9 @@
+{
+  "name": "@fixture/editor",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "jest",
+    "test:watch": "jest --watch"
+  }
+}

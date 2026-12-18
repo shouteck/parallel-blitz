@@ -1,0 +1,14 @@
+{
+  "name": "fixture-f53",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "jest-mock": "29.7.0",
+    "typescript": "5.5.4",
+    "vitest": "4.1.12"
+  }
+}

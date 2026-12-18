@@ -1,0 +1,56 @@
+FAIL test/assertion.test.js
+  ● Console
+
+    console.log
+      test console line with secret pb-canary-AAbbCCddEEff001122334455
+
+      at Object.log (test/assertion.test.js:4:11)
+
+    console.log
+      calculateTotal using token pb-canary-AAbbCCddEEff001122334455
+
+      at log (src/calc.js:4:11)
+
+  ● adds prices
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 2
+
+      Object {
+    -   "total": 6,
+    +   "token": "pb-canary-AAbbCCddEEff001122334455",
+    +   "total": 5,
+      }
+
+      3 | test('adds prices', () => {
+      4 |   console.log('test console line with secret', process.env.APP_SECRET);
+    > 5 |   expect(calculateTotal([{ price: 2 }, { price: 3 }])).toEqual({ total: 6 });
+        |                                                        ^
+      6 | });
+      7 |
+
+      at Object.toEqual (test/assertion.test.js:5:56)
+
+FAIL test/thrown.test.js
+  ● does not explode
+
+    calc exploded while using pb-canary-AAbbCCddEEff001122334455
+
+       8 |
+       9 | function explode() {
+    > 10 |   throw new Error(`calc exploded while using ${token}`);
+         |         ^
+      11 | }
+      12 |
+      13 | module.exports = { calculateTotal, explode };
+
+      at explode (src/calc.js:10:9)
+      at Object.explode (test/thrown.test.js:4:3)
+
+Test Suites: 2 failed, 2 total
+Tests:       2 failed, 2 total
+Snapshots:   0 total
+Time:        2.351 s
+Ran all test suites.

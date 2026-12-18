@@ -1,0 +1,19 @@
+{
+  "name": "fixture-f141",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "test": "jest",
+    "lint": "eslint \"src/**/*.ts\" \"jest.config.ts\"",
+    "lint:fix": "eslint \"src/**/*.ts\" 'jest.config.ts' --fix",
+    "lint:bare": "eslint jest.config.ts",
+    "lint:path": "eslint ./jest.config.ts",
+    "lint:other": "eslint myjest.config.ts --config=jest.config.ts"
+  },
+  "devDependencies": {
+    "@types/jest": "29.5.14",
+    "jest": "29.7.0",
+    "typescript": "5.5.4"
+  }
+}

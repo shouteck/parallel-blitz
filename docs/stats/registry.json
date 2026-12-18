@@ -1,0 +1,9 @@
+{
+  "schema": "parallel-blitz/stats-registry@1",
+  "notes": [
+    "Opt-in list of merged migration pull requests made with Parallel Blitz that don't carry its footer line.",
+    "Add one entry per pull request: { \"pr\": \"https://github.com/<owner>/<repo>/pull/<number>\" }. scripts/stats/collect.mjs checks that it is merged and public.",
+    "Pull requests whose description keeps the generated 'Migrated with Parallel Blitz' footer are found automatically and need no entry."
+  ],
+  "migrations": []
+}

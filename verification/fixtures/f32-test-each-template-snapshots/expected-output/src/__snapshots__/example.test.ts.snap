@@ -1,0 +1,13 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`\`style\` is passed to rendered nodes and merged correctly > renders variation (["alpha"]) correctly 1`] = `
+"alpha"
+`;
+
+exports[`\`style\` is passed to rendered nodes and merged correctly > renders variation (["beta"]) correctly 1`] = `
+"beta"
+`;
+
+exports[`\`style\` is passed to rendered nodes and merged correctly > static case 1`] = `
+"static"
+`;

@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`file snapshot and inline error snapshot 1`] = `
+{
+  "b": 2,
+}
+`;

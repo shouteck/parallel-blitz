@@ -1,0 +1,7 @@
+{
+  "name": "unhandled-rejection",
+  "private": true,
+  "devDependencies": {
+    "vitest": "4.1.12"
+  }
+}

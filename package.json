@@ -1,0 +1,71 @@
+{
+  "name": "parallel-blitz",
+  "version": "1.0.8",
+  "description": "Migrate Jest test suites to Vitest with deterministic AST transforms, verified test by test",
+  "keywords": [
+    "jest",
+    "vitest",
+    "codemod",
+    "migration",
+    "testing",
+    "ast"
+  ],
+  "homepage": "https://github.com/shouteck/parallel-blitz#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shouteck/parallel-blitz.git"
+  },
+  "bugs": "https://github.com/shouteck/parallel-blitz/issues",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "parallel-blitz": "dist/cli/index.js"
+  },
+  "files": [
+    "dist",
+    "playbook",
+    "NOTICE"
+  ],
+  "engines": {
+    "node": "^20 || ^22 || >=24"
+  },
+  "packageManager": "pnpm@12.23.0",
+  "scripts": {
+    "build": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.json",
+    "prepare": "npm run build",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "format:check": "prettier --check .",
+    "deps": "dependency-cruiser src --config .dependency-cruiser.cjs",
+    "migration:gate0": "node scripts/migration-gate0.mjs",
+    "migration:workspace-config": "node scripts/generate-workspace-configs.mjs",
+    "verify": "node scripts/verify.mjs",
+    "test": "node scripts/verify.mjs",
+    "governance:admission": "node scripts/governance/admission.mjs",
+    "governance:measure": "node scripts/governance/measure.mjs",
+    "governance:corpus": "node scripts/governance/corpus-fetch.mjs",
+    "governance:mutation": "node scripts/governance/rule-mutation.mjs",
+    "governance:registry": "node scripts/governance/registry.mjs",
+    "governance:complexity": "node scripts/governance/complexity.mjs",
+    "governance:order": "node scripts/governance/order.mjs",
+    "governance:confidence": "node scripts/governance/confidence.mjs"
+  },
+  "devDependencies": {
+    "@rollup/plugin-commonjs": "29.0.3",
+    "@rollup/plugin-node-resolve": "16.0.3",
+    "@types/jscodeshift": "17.3.0",
+    "@types/node": "20.19.43",
+    "dependency-cruiser": "17.4.3",
+    "eslint": "10.15.0",
+    "prettier": "3.10.1",
+    "rollup": "4.68.7",
+    "typescript-eslint": "8.74.0",
+    "vitest": "4.1.12"
+  },
+  "dependencies": {
+    "jscodeshift": "17.4.0",
+    "picomatch": "4.0.7",
+    "typescript": "6.0.3",
+    "yaml": "2.9.1"
+  }
+}

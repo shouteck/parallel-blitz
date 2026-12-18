@@ -1,0 +1,17 @@
+{
+  "name": "fixture-f66",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@testing-library/react": "16.1.0",
+    "typescript": "5.5.4",
+    "vitest": "4.1.12"
+  },
+  "dependencies": {
+    "pkg": "1.0.0"
+  }
+}

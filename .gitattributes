@@ -1,0 +1,5 @@
+* text=auto eol=lf
+
+# Preserve the writable-import CRLF fixture bytes exactly.
+verification/fixtures/f52-writable-import-copies/input/src/__tests__/crlf-edge.test.ts binary
+verification/fixtures/f52-writable-import-copies/expected-output/src/__tests__/crlf-edge.test.ts binary

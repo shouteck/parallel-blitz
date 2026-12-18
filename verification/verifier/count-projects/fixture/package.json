@@ -1,0 +1,8 @@
+{
+  "name": "count-projects-fixture",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "vitest": "4.1.12"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "id": "S-03",
+  "signature": {
+    "pattern": "No test files found|No test suite found in file",
+    "flags": "m"
+  },
+  "stopReason": "Vitest collected no tests for this file; the config's include or environment doesn't match Jest's. This is a migration gap.",
+  "rootCause": "Vitest collected no tests because the migrated include or environment does not match Jest's discovery.",
+  "fixTemplate": "Stop without a model call; repair the migration plan or generated config, not the test file.",
+  "fixture": "empty collection or a file with no suite -> stop with the no-tests migration-gap reason",
+  "source": "https://github.com/t-hamano/flexible-table-block/pull/340"
+}

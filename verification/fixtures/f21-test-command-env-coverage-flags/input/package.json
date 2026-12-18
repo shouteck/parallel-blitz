@@ -1,0 +1,19 @@
+{
+  "name": "fixture-f21",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "test": "cross-env TZ='Europe/Paris' npx jest --coverage --silent --ci --runInBand --passWithNoTests --testTimeout=30000 --forceExit --bail 2"
+  },
+  "devDependencies": {
+    "@types/jest": "29.5.14",
+    "jest": "29.7.0",
+    "ts-jest": "29.1.2",
+    "typescript": "5.5.4",
+    "cross-env": "7.0.3"
+  },
+  "jest": {
+    "testEnvironment": "node"
+  }
+}

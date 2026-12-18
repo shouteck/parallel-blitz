@@ -1,0 +1,13 @@
+{
+  "name": "fixture-f177-config-reporters-drop",
+  "private": true,
+  "version": "0.0.0",
+  "scripts": {
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "jest-silent-reporter": "0.6.0",
+    "typescript": "5.5.4",
+    "vitest": "4.1.12"
+  }
+}

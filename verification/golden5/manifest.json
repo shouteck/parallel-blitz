@@ -1,0 +1,46 @@
+{
+  "schema": "parallel-blitz/golden5@1",
+  "algorithm": "sha256",
+  "repos": [
+    {
+      "role": "react-testing-library",
+      "repo": "kyeotic/raviger",
+      "sha": "3a86a06d0e020993b47c8bb202299edf81ecc268",
+      "lockfile": "package-lock.json",
+      "lockfileSha256": "f11e41196d3c47e1c069664029cfb714b1f6e90da5919ddcc24640500f26331a",
+      "expectedTests": 103
+    },
+    {
+      "role": "plain-node",
+      "repo": "modelcontextprotocol/mcpb",
+      "sha": "70fe3b34cd6dff1b3bba046638edc72a6467a4fb",
+      "lockfile": "yarn.lock",
+      "lockfileSha256": "d904c5745b7c3ee8bd8a9fa895c40284b7fae8378896f9c042754dd64c3c961f",
+      "expectedTests": 125
+    },
+    {
+      "role": "heavy-mocking",
+      "repo": "neurosity/neurosity-sdk-js",
+      "sha": "fe0fe332bf6cb9d3954cc12b2358becbcd264f06",
+      "lockfile": "package-lock.json",
+      "lockfileSha256": "f41c0d1e049a7bf48001e93dedda04cb067923d8c587dfe1f08f691e696d160c",
+      "expectedTests": 196
+    },
+    {
+      "role": "fake-timers",
+      "repo": "timolins/react-hot-toast",
+      "sha": "e725d38e0faec05f7b8fb10644b616ef978d2f4d",
+      "lockfile": "pnpm-lock.yaml",
+      "lockfileSha256": "f9313df07a5066af236c992856e1fa2c8fb056d331e64f2f21f45546c2396472",
+      "expectedTests": 14
+    },
+    {
+      "role": "snapshots",
+      "repo": "zpao/qrcode.react",
+      "sha": "040c28d542612e7d856791469f512fd7906f2ca7",
+      "lockfile": "pnpm-lock.yaml",
+      "lockfileSha256": "045f4b9d2ce2b4b849e3ddd959cf778b4d1e2ee9970a8f2a5e5e2602189805b6",
+      "expectedTests": 54
+    }
+  ]
+}

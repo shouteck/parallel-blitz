@@ -1,0 +1,16 @@
+{
+  "name": "fixture-f82-sibling-coverage-script",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "check": "npm run test:coverage"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "4.1.12",
+    "typescript": "5.5.4",
+    "vitest": "4.1.12"
+  }
+}

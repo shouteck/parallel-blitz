@@ -1,0 +1,48 @@
+name: Rule proposal
+description: A Jest pattern the engine does not migrate (or migrates wrongly).
+labels: ["rule-proposal"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Rules are admitted by measurement (docs/governance/rule-admission.md). The more of this form you fill in, the faster a proposal can be checked against the corpus.
+  - type: textarea
+    id: input
+    attributes:
+      label: Minimal Jest test file
+      description: The smallest test file that shows the pattern. Remove everything unrelated.
+      render: ts
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Vitest output
+      description: What the engine should produce.
+      render: ts
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What the engine does now
+      description: Its output, or the blocked reason it reports.
+    validations:
+      required: true
+  - type: input
+    id: docs
+    attributes:
+      label: Documentation
+      description: The Vitest or Jest documentation (or official migration guide) that defines the correct behaviour.
+    validations:
+      required: true
+  - type: textarea
+    id: repos
+    attributes:
+      label: Where the pattern appears
+      description: Public repositories that use it (links). Support across independent repositories decides between the core and community tiers.
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: The exact situation the rule should handle, and similar situations it must leave alone.
