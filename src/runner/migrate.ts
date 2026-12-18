@@ -104,7 +104,7 @@ function assertionNotice(prefix: string, labels: readonly string[]): string {
 
 function varyingAssertionNotice(labels: readonly string[]): string {
   return assertionNotice(
-    "Assertion counts varied across Jest baseline runs (timing-dependent tests); Vitest matched a count Jest produced: ",
+    "Assertion counts varied across Jest baseline runs, so these tests were not compared by count: ",
     labels,
   );
 }

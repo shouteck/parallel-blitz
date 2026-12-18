@@ -42,6 +42,8 @@ let caseH;
 let caseI;
 let caseJ;
 let caseK;
+let caseL;
+let caseM;
 
 beforeAll(() => {
   caseA = compare([0, 1, 0], 0);
@@ -55,6 +57,8 @@ beforeAll(() => {
   caseI = compare([1, 1, 1], 0, new Set([key]));
   caseJ = compare([2, 2, 2], 3, new Set([key]));
   caseK = compareConcurrent([0, 0, 0], 1, new Set([key]));
+  caseL = compare([582, 536, 566], 551);
+  caseM = compare([582, 536, 566], 0);
 });
 
 test("assertion-jitter: (a) varying Jest counts pass comparison", () => {
@@ -77,12 +81,10 @@ test("assertion-jitter: (b) varying Jest counts matching Vitest pass comparison"
     `(b) expected no problems, got ${summarize(caseB)}`,
   );
 });
-test("assertion-jitter: (c) a different Vitest count is a mismatch", () => {
+test("assertion-jitter: (c) a varying test is not compared by count", () => {
   assert.ok(
-    caseC.problems.length === 1 &&
-      caseC.problems[0] ===
-        `${label}: 0, 1, 0 assertions ran in Jest, 2 in Vitest`,
-    `(c) expected one mismatch problem, got ${summarize(caseC)}`,
+    caseC.problems.length === 0 && caseC.varying.includes(label),
+    `(c) expected no problems and a varying label, got ${summarize(caseC)}`,
   );
 });
 test("assertion-jitter: (d) equal Jest counts differing from Vitest are a mismatch", () => {
@@ -179,5 +181,19 @@ test("assertion-jitter: (k) a concurrent file total gain is not gained", () => {
     caseK.gained.length,
     0,
     `(k) expected no gained labels, got ${summarize(caseK)}`,
+  );
+});
+test("assertion-jitter: (l) a property test with a random count is not compared by count", () => {
+  assert.ok(
+    caseL.problems.length === 0 && caseL.varying.includes(label),
+    `(l) expected no problems and a varying label, got ${summarize(caseL)}`,
+  );
+});
+test("assertion-jitter: (m) a varying test that runs no assertions in Vitest is a problem", () => {
+  assert.ok(
+    caseM.problems.length === 1 &&
+      caseM.problems[0] ===
+        `${label}: 582, 536, 566 assertions ran in Jest, 0 in Vitest`,
+    `(m) expected one problem, got ${summarize(caseM)}`,
   );
 });
