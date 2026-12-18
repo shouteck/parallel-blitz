@@ -327,9 +327,7 @@ test("pr-template: the 130/130 figure appears in the gate table", () => {
 
 test("pr-template: the varying assertion wording is present", () => {
   assert.ok(
-    green.includes(
-      "equal in 129/130; 1 timing-dependent, matched a Jest count",
-    ),
+    green.includes("equal in 129/130; 1 vary under Jest, not compared"),
     "the varying assertion wording is missing",
   );
 });

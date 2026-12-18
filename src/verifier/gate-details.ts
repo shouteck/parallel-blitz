@@ -552,7 +552,9 @@ export async function assertionCountDetail(input: {
     );
   }
   if (compared.varying.length > 0) {
-    parts.push(`${String(compared.varying.length)} tests vary in Jest`);
+    parts.push(
+      `${String(compared.varying.length)} tests vary in Jest and were not compared`,
+    );
   }
   if (compared.gained.length > 0) {
     parts.push(

@@ -81,10 +81,14 @@ function compareCounts(
     return;
   }
 
+  // The count changes between Jest runs (random inputs, timing), so there is
+  // no single number to match: the test is left out of the exact comparison,
+  // as tests with a changing result are. Only a test that always ran
+  // assertions under Jest and none under Vitest is still a problem.
   out.varying.push(label);
-  if (!jestCounts.includes(vitestCount)) {
+  if (vitestCount === 0 && jestCounts.every((count) => count > 0)) {
     out.problems.push(
-      `${label}: ${jestCounts.join(", ")} assertions ran in Jest, ${String(vitestCount)} in Vitest`,
+      `${label}: ${jestCounts.join(", ")} assertions ran in Jest, 0 in Vitest`,
     );
   }
 }

@@ -113,7 +113,7 @@ function passedGateDetail(
     case "assertion-signature": {
       const varying = (report.assertions?.varying ?? []).length;
       if (varying > 0) {
-        return `equal in ${String(evidence.baselineTestCount - varying)}/${String(evidence.baselineTestCount)}; ${String(varying)} timing-dependent, matched a Jest count`;
+        return `equal in ${String(evidence.baselineTestCount - varying)}/${String(evidence.baselineTestCount)}; ${String(varying)} vary under Jest, not compared`;
       }
       return `equal in ${String(evidence.baselineTestCount)}/${String(evidence.baselineTestCount)}`;
     }
@@ -302,7 +302,7 @@ function parityBullet(
   }
   const varying = (report.assertions?.varying ?? []).length;
   if (varying > 0) {
-    return `All ${String(evidence.baselineTestCount)} tests match by name and status; assertion counts equal in ${String(evidence.baselineTestCount - varying)}/${String(evidence.baselineTestCount)}; ${String(varying)} timing-dependent, matched a Jest count.`;
+    return `All ${String(evidence.baselineTestCount)} tests match by name and status; assertion counts equal in ${String(evidence.baselineTestCount - varying)}/${String(evidence.baselineTestCount)}; ${String(varying)} vary under Jest and were not compared.`;
   }
   return `All ${String(evidence.baselineTestCount)} tests match by name and status, with equal assertion counts in every test.`;
 }
