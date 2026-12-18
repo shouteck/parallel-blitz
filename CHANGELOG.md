@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.1 (2026-12-19)
+
+- A test whose number of assertions changes between Jest runs (for example a property test with random inputs) is listed as varying and left out of the count comparison, instead of failing the assertion check. It still fails if it ran no assertions under Vitest.
+- A CI step whose script the migration rewrites to Vitest (`jest --coverage`, `jest --updateSnapshot`, `jest -u`) no longer halts the migration.
+- Pointing the CLI at a subfolder of a repository that has no root `package.json` now gives a clear refusal instead of a crash.
+- The hoisted `requireActual` variable is named after its module (for example `actualFs`).
+- For contributors: a shorter guide and pull request template, `pnpm check <path>`, `pnpm transform <file>` and `run-fixtures --update`. `pnpm verify` no longer depends on the machine it runs on.
+
 ## 0.1.0 (2026-12-18)
 
 First public release.

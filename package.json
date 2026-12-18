@@ -1,6 +1,6 @@
 {
   "name": "parallel-blitz",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Migrate Jest test suites to Vitest with deterministic AST transforms, verified test by test",
   "keywords": [
     "jest",
