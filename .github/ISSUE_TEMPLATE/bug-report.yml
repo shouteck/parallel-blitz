@@ -23,6 +23,13 @@ body:
       label: Public repository and commit
       description: If the repository is public, its URL and the commit you ran on.
   - type: input
+    id: version
+    attributes:
+      label: Parallel Blitz version
+      description: The output of `parallel-blitz --version`, or the tag or commit you ran (for example `#v0.1.0`).
+    validations:
+      required: true
+  - type: input
     id: env
     attributes:
       label: Environment

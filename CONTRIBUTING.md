@@ -4,13 +4,13 @@ Thanks for helping. Bug reports, fixes and new migration rules are all welcome.
 
 ## Report a bug
 
-Open a [bug report](https://github.com/shouteck/parallel-blitz/issues/new?template=bug-report.yml) with the command you ran and what it printed. A link to a public repository, or the smallest test file that shows the problem, makes it much faster to fix.
+Open a [bug report](https://github.com/shouteck/parallel-blitz/issues/new?template=bug-report.yml) with the command you ran, what it printed and the Parallel Blitz version (`--version`). A link to a public repository, or the smallest test file that shows the problem, makes it much faster to fix.
 
-For a Jest pattern the engine does not migrate, or migrates wrongly, use the [rule proposal](https://github.com/shouteck/parallel-blitz/issues/new?template=rule-proposal.yml) form instead.
+For a Jest pattern in test files that the engine does not migrate, or migrates wrongly, use the [rule proposal](https://github.com/shouteck/parallel-blitz/issues/new?template=rule-proposal.yml) form instead. Everything else (config, package.json, CI, the report, crashes) is a bug report.
 
 ## Set up
 
-You need Node 20 or later and pnpm.
+You need Node 20, 22 or 24+ and pnpm.
 
 ```sh
 git clone https://github.com/shouteck/parallel-blitz.git
@@ -19,14 +19,14 @@ pnpm install
 pnpm verify   # builds, lints, typechecks and runs every check
 ```
 
-`pnpm verify` needs internet access: some checks install Vitest or Jest into small test projects, the way a real migration does.
+`pnpm verify` takes about 5 minutes and needs internet access: some checks install Vitest or Jest into small test projects, the way a real migration does.
 
 To try your build on a project: `node dist/cli/index.js <path to a Jest project>`.
 
 ## Make a change
 
 1. For anything bigger than a small fix, open an issue first so we can agree on the approach.
-2. Make one change per pull request, with a test that fails before it and passes after:
+2. Make one change per pull request, with a test that shows it: the test fails on `main` without your change and passes with it.
    - a **fixture** (`verification/fixtures/f<next number>-<name>/` with `input/` and `expected-output/`) when the engine's output changes;
    - a **check** (`verification/<area>/<name>/check.mjs`) for everything else.
 
@@ -34,11 +34,11 @@ To try your build on a project: `node dist/cli/index.js <path to a Jest project>
 
 3. Run one check with `pnpm check <path>` while you work, and everything with `pnpm verify` before you open the pull request.
 
-Changing a migration rule takes a few more steps: see [docs/adding-a-rule.md](docs/adding-a-rule.md).
+Changing how test files are rewritten (the rules in `src/engine/internal/rules/` and their pipeline) takes a few more steps: see [docs/adding-a-rule.md](docs/adding-a-rule.md).
 
 ## Review
 
-Keep the pull request description short: what changed, why, and the issue it fixes. You don't need to paste test output or reports. Before merging, a maintainer runs `pnpm verify` on your branch, and for engine changes the admission report, and asks you about anything that changed unexpectedly.
+Keep the pull request description short: what changed, why, and the issue it fixes. You don't need to paste test output or reports. There is no CI on pull requests: before merging, a maintainer runs `pnpm verify` on your branch, and the admission report for rule changes, and asks you about anything that changed unexpectedly. Maintainers write the changelog.
 
 ## How we test
 

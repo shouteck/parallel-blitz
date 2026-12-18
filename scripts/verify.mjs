@@ -1,6 +1,5 @@
 // Runs every repository check in sequence and fails on any non-PASS. This is
-// the one verification command: run it before opening a pull request and put
-// its final line in the pull request.
+// the one verification command: run it before opening a pull request.
 //
 // Usage: node scripts/verify.mjs   (also `pnpm verify` and `pnpm test`)
 import { spawnSync } from "node:child_process";
