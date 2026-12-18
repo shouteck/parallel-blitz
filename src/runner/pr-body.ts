@@ -437,6 +437,8 @@ function ciWorkflowNoteRows(stopped: RunReport["stopped"]): string[] {
   });
 }
 
+const NOTE_HEADING = "## Not changed automatically";
+
 function noteSection(report: RunReport, evidence: PullRequestEvidence): string {
   const rows = [
     ...docRows(evidence.docMentions),
@@ -450,7 +452,7 @@ function noteSection(report: RunReport, evidence: PullRequestEvidence): string {
       .map((file) => `- ${inlineCode(file.file)} — ${cell(file.reason)}`),
   ];
   if (rows.length === 0) return "";
-  return `## Note on AGENTS.md / Documentation\n\nPer our deterministic migration policy, this PR strictly touches test files and test config to avoid unexpected scope changes. If you'd like to update the remaining Jest references, the only changes needed are:\n${rows.join("\n")}\n\nHappy to push that update directly to this branch if you'd like us to handle it for you!`;
+  return `${NOTE_HEADING}\n\nParallel Blitz changes only test files, test config and package manifests. These still mention Jest or need a manual change:\n${rows.join("\n")}`;
 }
 
 export function renderPullRequestBody(

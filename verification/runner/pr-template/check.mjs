@@ -112,7 +112,7 @@ beforeAll(async () => {
     "## What Changed",
     "## Verification",
     "### Notices",
-    "## Note on AGENTS.md / Documentation",
+    "## Not changed automatically",
   ];
   previousGreenMarker = -1;
 
@@ -179,7 +179,7 @@ beforeAll(async () => {
     "## Deterministic Verification (6-Gate Equivalency)",
     "## What Changed",
     "## Verification",
-    "## Note on AGENTS.md / Documentation",
+    "## Not changed automatically",
   ];
   previousFullMarker = 0;
   positiveDifferingCoverage = renderPullRequestBody(iztroReport, {
@@ -249,7 +249,7 @@ beforeAll(async () => {
   failedParityRow = draft
     .split("\n")
     .find((line) => line.startsWith("| 2. Status Parity |"));
-  noteIndex = draft.indexOf("## Note on AGENTS.md / Documentation");
+  noteIndex = draft.indexOf("## Not changed automatically");
   stoppedIndex = draft.indexOf(
     "- `test/example.test.ts` — still fails under Vitest",
   );
@@ -267,7 +267,7 @@ beforeAll(async () => {
   halted = renderPullRequestBody(haltedReport, minimalEvidence);
   haltedWorkflowNote =
     '- `.github/workflows/ci.yml` passes the Jest-specific flag `--ci` to the test script through script "test"; remove `--ci` from that workflow\'s test command because Vitest runs in CI mode by default.';
-  haltedNoteIndex = halted.indexOf("## Note on AGENTS.md / Documentation");
+  haltedNoteIndex = halted.indexOf("## Not changed automatically");
   haltedNoteSection = halted.slice(haltedNoteIndex);
 });
 
@@ -388,7 +388,7 @@ test("pr-template: the gained-assertions notice renders under Notices", () => {
 test("pr-template: Notices come just before the Note section", () => {
   assert.ok(
     green.indexOf("### Notices") <
-      green.indexOf("## Note on AGENTS.md / Documentation"),
+      green.indexOf("## Not changed automatically"),
     "Notices do not come just before the Note section",
   );
 });
@@ -540,13 +540,15 @@ test("pr-template: the full-evidence documentation recommendation is present", (
   );
 });
 
-test("pr-template: the Happy to push line is present", () => {
-  assert.ok(
-    full.includes(
-      "Happy to push that update directly to this branch if you'd like us to handle it for you!",
-    ),
-    "the Happy to push line is missing",
-  );
+test("pr-template: the body is written for the repository owner, not as outreach", () => {
+  for (const body of [green, draft, halted, full]) {
+    for (const phrase of ["Per our", "Happy to push", "for you!", " us "]) {
+      assert.ok(
+        !body.includes(phrase),
+        `body contains ${JSON.stringify(phrase)}`,
+      );
+    }
+  }
 });
 
 test("pr-template: minimal evidence omits a Resolves line", () => {
@@ -579,7 +581,7 @@ test("pr-template: minimal evidence omits extra CI steps", () => {
 
 test("pr-template: minimal evidence with nothing to recommend has a Note section", () => {
   assert.ok(
-    !minimal.includes("## Note on AGENTS.md / Documentation"),
+    !minimal.includes("## Not changed automatically"),
     "minimal evidence with nothing to recommend has a Note section",
   );
 });
