@@ -97,6 +97,9 @@ if (fixtureNames.length === 0) {
   process.exit(1);
 }
 
+// --fail-fast stops at the first failing fixture (rule-mutation only needs to
+// know whether any fixture fails).
+const failFast = process.argv.includes("--fail-fast");
 let failures = 0;
 for (const fixtureName of fixtureNames) {
   const fixtureRoot = path.join(fixturesRoot, fixtureName);
@@ -163,6 +166,11 @@ for (const fixtureName of fixtureNames) {
   } finally {
     await fs.rm(tempRoot, { recursive: true, force: true });
   }
+  if (failFast && failures > 0) break;
+}
+if (failFast && failures > 0) {
+  console.error(`${failures} fixture(s) failed`);
+  process.exit(1);
 }
 
 async function verifyRootDirConfigSmoke() {
