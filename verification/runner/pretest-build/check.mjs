@@ -34,7 +34,7 @@ function npmCli() {
   if (found === undefined) throw new Error("bundled npm-cli.js was not found");
   return found;
 }
-function runProcess(argv, cwd, timeoutMs = 120_000) {
+function runProcess(argv, cwd, timeoutMs = 15 * 60 * 1000) {
   const result = spawnSync(argv[0], argv.slice(1), {
     cwd,
     encoding: "utf8",
