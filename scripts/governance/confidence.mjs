@@ -8,7 +8,7 @@
 //
 // Needs the network (clones and package installs) and takes minutes per
 // repository. Results are cached per engine commit in
-// ~/.cache/parallel-blitz/confidence. Run it through the heavy-job lock.
+// ~/.cache/parallel-blitz/confidence.
 import { spawnSync } from "node:child_process";
 import { promises as fs } from "node:fs";
 import { buildRef, resolveRef } from "./lib/build-ref.mjs";

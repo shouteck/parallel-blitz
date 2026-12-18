@@ -12,7 +12,7 @@
 //   node scripts/governance/order.mjs [--build] [--sources fixtures,repos]
 //        [--json <file>]
 //
-// Run it through the heavy-job lock on shared machines; it uses every core.
+// It uses every core.
 import { spawnSync } from "node:child_process";
 import { promises as fs } from "node:fs";
 import { loadCorpus, repoRoot } from "./lib/corpus.mjs";

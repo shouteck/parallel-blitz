@@ -10,7 +10,7 @@ Parallel Blitz turns Jest test code into Vitest test code with deterministic AST
 - Rules start to depend on each other in ways nobody chose.
 - The engine grows faster than its tests can pin it down, so behaviour drifts without anyone noticing.
 
-This document defines how a rule earns its place in the core engine, so the engine can accept contributions (from us, from lane bots, and later from the public) without deteriorating. Each step is measured, not judged by reviewers alone.
+This document defines how a rule earns its place in the core engine, so the engine can accept contributions (from maintainers and from anyone else) without deteriorating. Each step is measured, not judged by reviewers alone.
 
 ## 2. Model
 
@@ -245,10 +245,10 @@ Implementation notes:
 
 - **Engine hooks.** `TransformOptions.ruleTrace`, `disabledRules` and `ruleOrder` are observation, ablation and reordering hooks; `communityRules` is the opt-in rule-pack hook. When none is set, the pipeline runs exactly as before. `verification/engine/rule-trace/check.mjs` locks that, and the instrumentation's own admission run showed a blast radius of 0 across all 839 corpus files.
 - **Builds.** `--base` and `--candidate` refs are built once into `~/.cache/parallel-blitz/builds/<sha>` as detached worktrees. Base measurements are cached per engine commit and corpus hash.
-- **Cost.** Measurements run in worker threads. An admission run takes about 2–3 minutes on an M1 Air. It is a heavy job, so on shared machines run it through the heavy-job lock.
+- **Cost.** Measurements run in worker threads. An admission run takes a few minutes and uses every core.
 - **Scope of measurement.** Measurements use `transformTestSourceForCheck` with the same options for every build. Rules that depend on repository facts (for example default-import mock exposure) fire less here than in a full run. See section 9.
 
-## 8. Baseline (2026-12-18, engine 9d025ac plus instrumentation)
+## 8. Baseline (2026-12-18, the engine just before 0.1.0)
 
 - **Corpus:** 839 test files (159 fixture, 214 train, 466 holdout).
 - **Health:** 26 files blocked (3.1%: 8 fixtures that are meant to block, 18 holdout files), 0 crashes, 0 non-idempotent outputs.

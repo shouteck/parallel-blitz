@@ -10,8 +10,7 @@
 // Usage:
 //   node scripts/governance/rule-mutation.mjs --rule <functionName>
 //        [--build <dir>] [--max <n>] [--json <file>]
-// Heavy: each mutant runs the fixture suite and the engine checks. Run it
-// through the heavy-job lock.
+// Heavy: each mutant runs the fixture suite and the engine checks.
 import { spawnSync } from "node:child_process";
 import { promises as fs } from "node:fs";
 import os from "node:os";
