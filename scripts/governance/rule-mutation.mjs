@@ -158,7 +158,7 @@ await fs.symlink(
 const suite = () => {
   const fixtures = spawnSync(
     process.execPath,
-    ["verification/fixtures/run-fixtures.mjs"],
+    ["verification/fixtures/run-fixtures.mjs", "--fail-fast"],
     { cwd: scratch, encoding: "utf8" },
   );
   if (fixtures.status === null)
