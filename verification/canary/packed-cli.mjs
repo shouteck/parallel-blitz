@@ -127,9 +127,13 @@ async function installTarball(tarball, installDir) {
 
 async function extractTarball(tarball, destination) {
   await mkdir(destination, { recursive: true });
+  // Run from the tarball's folder and pass its bare name: GNU tar reads a
+  // "C:" archive path as a remote host, and the usual fix (--force-local)
+  // is rejected by bsdtar, the tar of macOS and Windows.
   const result = await run(
-    ["tar", "--force-local", "-xzf", tarball, "-C", destination],
+    ["tar", "-xzf", path.basename(tarball), "-C", destination],
     {
+      cwd: path.dirname(tarball),
       timeoutMs: 30_000,
     },
   );
