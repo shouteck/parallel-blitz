@@ -21,7 +21,7 @@ pnpm verify   # builds, lints, typechecks and runs every check
 
 `pnpm verify` takes about 5 minutes and needs internet access: some checks install Vitest or Jest into small test projects, the way a real migration does.
 
-To try your build on a project: `node dist/cli/index.js <path to a Jest project>`.
+To see how the engine rewrites one test file, in under a second and without running tests: `pnpm transform <file>`. To try your build on a whole project: `node dist/cli/index.js <path to a Jest project>`.
 
 ## Make a change
 
