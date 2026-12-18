@@ -3,30 +3,10 @@ dist/
 pnpm-lock.yaml
 docs/architecture.md
 verification/engine/last-call-non-null/fixtures/
-verification/fixtures/*/expected-output/vitest.config.mjs
-verification/fixtures/*/expected-output/**/vitest.config.mjs
-verification/fixtures/*/expected-output/**/vitest.config.ts
-verification/fixtures/*/expected-output/vitest.workspace.ts
-verification/fixtures/*/expected-output/vitest.global-setup.mjs
-verification/fixtures/f30-jsonc-tsconfig-trailing-comma/input/tsconfig.json
-
-verification/fixtures/f30-jsonc-tsconfig-trailing-comma/expected-output/tsconfig.json
-verification/fixtures/f45-nested-tsconfigs/**/tsconfig.json
-verification/fixtures/f50-constructor-receiver-factories/input/src/__tests__/example.test.ts
-verification/fixtures/f51-requireactual-factories/input/jest.setup.ts
-verification/fixtures/f51-requireactual-factories/expected-output/jest.setup.ts
-verification/fixtures/f52-writable-import-copies/**
-verification/fixtures/f53-jest-types-and-typeroots/**
-verification/fixtures/f50-constructor-receiver-factories/expected-output/src/__tests__/example.test.ts
-verification/fixtures/f56-percent-pretty-titles/**
-
-verification/fixtures/f61-comment-preservation/**
-verification/fixtures/f88-require-default-import/input/src/__tests__/example.test.ts
-verification/fixtures/f88-require-default-import/expected-output/src/__tests__/example.test.ts
-verification/fixtures/f128-multiline-first-import/input/src/__tests__/example.test.ts
-verification/fixtures/f128-multiline-first-import/expected-output/src/__tests__/example.test.ts
-verification/fixtures/f128-multiline-first-import/input/src/__tests__/nosemi.test.ts
-verification/fixtures/f128-multiline-first-import/expected-output/src/__tests__/nosemi.test.ts
 
 verification/release/known-bad/
-verification/fixtures/f133-jest-word-comments/expected-output/src/__tests__/example.test.ts
+
+# Fixture inputs and expected outputs are compared byte for byte; Prettier
+# must not rewrite them.
+verification/fixtures/*/input/
+verification/fixtures/*/expected-output/
