@@ -1349,9 +1349,6 @@ export async function generatePackageVitestConfig(
     }
     lines.push("    ],");
   }
-  if (jestConfig.raw.clearMocks === true) {
-    lines.push("    clearMocks: true,");
-  }
   const pkgManifest = await readPackageJson(pkg.absDir);
   const repoRoot = path.resolve(
     pkg.absDir,
@@ -1367,12 +1364,20 @@ export async function generatePackageVitestConfig(
   } catch {
     rootManifest = null;
   }
+  const vitestMajor =
+    declaredVitestMajor([pkgManifest, rootManifest], ciRoot) ??
+    options.repoVitestMajor ??
+    null;
+  if (jestConfig.raw.clearMocks === true) {
+    lines.push("    clearMocks: true,");
+  } else if (vitestMajor !== null && vitestMajor >= 5) {
+    // Vitest 5 clears mocks before every test by default; Jest does not.
+    lines.push("    clearMocks: false,");
+  }
   pushWorkerPoolConstraint(
     lines,
     ciJestWorkerLimit(ciRoot, pkg.absDir, jestConfig.raw, pkgManifest),
-    declaredVitestMajor([pkgManifest, rootManifest], ciRoot) ??
-      options.repoVitestMajor ??
-      null,
+    vitestMajor,
   );
   const sanitizedCoverage = sanitizeWorkspaceCoverage(
     ciRoot,

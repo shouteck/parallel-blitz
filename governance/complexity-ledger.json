@@ -2,11 +2,11 @@
   "schema": "parallel-blitz/complexity@1",
   "totals": {
     "files": 55,
-    "lines": 24476,
+    "lines": 24484,
     "functions": 817,
-    "branches": 5894,
+    "branches": 5898,
     "pipelineRules": 42,
-    "branchesPerFunction": 7.21
+    "branchesPerFunction": 7.22
   },
   "perFile": {
     "src/engine/index.ts": {
@@ -40,9 +40,9 @@
       "branches": 14
     },
     "src/engine/internal/apply/vitest-config.ts": {
-      "lines": 324,
+      "lines": 327,
       "functions": 2,
-      "branches": 84
+      "branches": 86
     },
     "src/engine/internal/coverage-settings.ts": {
       "lines": 260,
@@ -275,9 +275,9 @@
       "branches": 116
     },
     "src/engine/internal/workspace-config.ts": {
-      "lines": 1639,
+      "lines": 1644,
       "functions": 67,
-      "branches": 330
+      "branches": 332
     },
     "src/engine/internal/writable-imports.ts": {
       "lines": 544,
@@ -313,8 +313,8 @@
     {
       "file": "src/engine/internal/apply/vitest-config.ts",
       "name": "generateVitestConfig",
-      "lines": 287,
-      "branches": 77
+      "lines": 290,
+      "branches": 79
     },
     {
       "file": "src/engine/internal/rules/require-mock.ts",

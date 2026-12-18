@@ -209,6 +209,9 @@ export function generateVitestConfig(
   }
   if (config.raw.clearMocks === true) {
     lines.push("    clearMocks: true,");
+  } else if (vitestMajor !== null && vitestMajor >= 5) {
+    // Vitest 5 clears mocks before every test by default; Jest does not.
+    lines.push("    clearMocks: false,");
   }
   if (config.raw.resetMocks === true) {
     lines.push("    mockReset: true,");
