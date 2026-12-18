@@ -2,30 +2,30 @@
   "schema": "parallel-blitz/complexity@1",
   "totals": {
     "files": 55,
-    "lines": 24522,
-    "functions": 818,
-    "branches": 5897,
+    "lines": 24773,
+    "functions": 826,
+    "branches": 5965,
     "pipelineRules": 42,
-    "branchesPerFunction": 7.21
+    "branchesPerFunction": 7.22
   },
   "perFile": {
     "src/engine/index.ts": {
-      "lines": 204,
+      "lines": 213,
       "functions": 21,
       "branches": 0
     },
     "src/engine/internal/apply/common.ts": {
-      "lines": 166,
-      "functions": 10,
-      "branches": 37
+      "lines": 190,
+      "functions": 11,
+      "branches": 40
     },
     "src/engine/internal/apply/package-json.ts": {
-      "lines": 577,
-      "functions": 7,
-      "branches": 156
+      "lines": 689,
+      "functions": 11,
+      "branches": 184
     },
     "src/engine/internal/apply/projects.ts": {
-      "lines": 309,
+      "lines": 320,
       "functions": 5,
       "branches": 52
     },
@@ -40,9 +40,9 @@
       "branches": 14
     },
     "src/engine/internal/apply/vitest-config.ts": {
-      "lines": 327,
+      "lines": 332,
       "functions": 2,
-      "branches": 86
+      "branches": 89
     },
     "src/engine/internal/coverage-settings.ts": {
       "lines": 260,
@@ -55,9 +55,9 @@
       "branches": 9
     },
     "src/engine/internal/deterministic.ts": {
-      "lines": 1140,
+      "lines": 1147,
       "functions": 23,
-      "branches": 238
+      "branches": 240
     },
     "src/engine/internal/eslint-jest-migration.ts": {
       "lines": 1175,
@@ -125,14 +125,14 @@
       "branches": 4
     },
     "src/engine/internal/package-catalog.ts": {
-      "lines": 189,
-      "functions": 8,
-      "branches": 50
+      "lines": 247,
+      "functions": 11,
+      "branches": 76
     },
     "src/engine/internal/plan.ts": {
-      "lines": 479,
+      "lines": 483,
       "functions": 8,
-      "branches": 98
+      "branches": 99
     },
     "src/engine/internal/planning/common.ts": {
       "lines": 611,
@@ -145,9 +145,9 @@
       "branches": 131
     },
     "src/engine/internal/planning/projects.ts": {
-      "lines": 362,
+      "lines": 366,
       "functions": 4,
-      "branches": 69
+      "branches": 70
     },
     "src/engine/internal/planning/reporters.ts": {
       "lines": 216,
@@ -275,9 +275,9 @@
       "branches": 116
     },
     "src/engine/internal/workspace-config.ts": {
-      "lines": 1644,
+      "lines": 1661,
       "functions": 67,
-      "branches": 332
+      "branches": 336
     },
     "src/engine/internal/writable-imports.ts": {
       "lines": 544,
@@ -295,14 +295,14 @@
     {
       "file": "src/engine/internal/apply/package-json.ts",
       "name": "rewritePackageJson",
-      "lines": 366,
-      "branches": 110
+      "lines": 393,
+      "branches": 119
     },
     {
       "file": "src/engine/internal/deterministic.ts",
       "name": "applyDeterministic",
-      "lines": 487,
-      "branches": 106
+      "lines": 496,
+      "branches": 108
     },
     {
       "file": "src/engine/internal/planning/common.ts",
@@ -313,8 +313,8 @@
     {
       "file": "src/engine/internal/apply/vitest-config.ts",
       "name": "generateVitestConfig",
-      "lines": 290,
-      "branches": 79
+      "lines": 295,
+      "branches": 82
     },
     {
       "file": "src/engine/internal/rules/require-mock.ts",
@@ -325,8 +325,8 @@
     {
       "file": "src/engine/internal/plan.ts",
       "name": "planMigration",
-      "lines": 326,
-      "branches": 74
+      "lines": 330,
+      "branches": 75
     },
     {
       "file": "src/engine/internal/rules/imports.ts",
@@ -349,8 +349,8 @@
     {
       "file": "src/engine/internal/planning/projects.ts",
       "name": "planJestProjectsMigration",
-      "lines": 216,
-      "branches": 41
+      "lines": 220,
+      "branches": 42
     },
     {
       "file": "src/engine/internal/rules/isolate-modules.ts",
@@ -373,7 +373,7 @@
     {
       "file": "src/engine/internal/apply/projects.ts",
       "name": "applyJestProjectsDeterministic",
-      "lines": 192,
+      "lines": 202,
       "branches": 37
     }
   ]

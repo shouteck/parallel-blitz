@@ -17,6 +17,7 @@ import {
   packageJsonHasDependency,
   planUsesJsdomEnvironmentDocblock,
   quote,
+  testFilesCallEach,
 } from "./common.js";
 import { generateVitestConfig } from "./vitest-config.js";
 import { migrationVitestRange, rewritePackageJson } from "./package-json.js";
@@ -154,7 +155,7 @@ export async function applyJestProjectsDeterministic(
     }
   }
 
-  const vitestMajor = migrationVitestRange(repoRoot, plan.minCiNodeMajor).major;
+  const vitestMajor = migrationVitestRange(repoRoot, plan).major;
   const projectConfigs: JestConfigInfo[] = [];
   for (const project of plan.jestProjects ?? []) {
     if (project.kind !== "directory") continue;
@@ -184,6 +185,12 @@ export async function applyJestProjectsDeterministic(
         {},
         true,
         vitestMajor,
+        await testFilesCallEach(
+          repoRoot,
+          plan.editable.tests.filter((file) =>
+            file.startsWith(`${project.directory}/`),
+          ),
+        ),
       );
       if (await writeTextIfChanged(outputPath, contents)) {
         codemod.add(project.vitestConfigPath);
@@ -230,6 +237,8 @@ export async function applyJestProjectsDeterministic(
       plan.minCiNodeMajor,
       undefined,
       keepTypesJest,
+      undefined,
+      plan,
     );
     if (keepTypesJest) {
       notices.add(
@@ -271,6 +280,8 @@ export async function applyJestProjectsDeterministic(
       undefined,
       undefined,
       keepTypesJest,
+      undefined,
+      plan,
     );
     if (keepTypesJest) {
       notices.add(

@@ -2,7 +2,7 @@
 // dependency. true: the version is in the range; false: it is not; null: any
 // part of the range can't be read.
 
-interface PartialVersion {
+export interface PartialVersion {
   readonly major: number | null;
   readonly minor: number | null;
   readonly patch: number | null;
@@ -288,4 +288,54 @@ export function nodeRangeAccepts(
     outcomes.push(outcome);
   }
   return outcomes.some((held) => held);
+}
+
+/**
+ * The lowest version a Node range admits, keeping which parts were written:
+ * "22" gives { major: 22, minor: null }, ">=22.0.0 <22.12" gives 22.0.0. null
+ * when the range can't be read; a major of null means no lower bound.
+ */
+export function nodeRangeFloor(range: string): PartialVersion | null {
+  let lowest: PartialVersion | null = null;
+  for (const alternative of range.split("||")) {
+    const trimmed = alternative.trim();
+    let floor: PartialVersion = { major: null, minor: null, patch: null };
+    let upperOnly = false;
+    const hyphenParts = trimmed.split(/\s+-\s+/);
+    const tokens =
+      hyphenParts.length === 2 ? [hyphenParts[0] ?? ""] : tokenize(trimmed);
+    if (tokens === null) return null;
+    for (const token of tokens) {
+      const comparator = parseComparator(token);
+      if (comparator === null) return null;
+      const { operator, partial } = comparator;
+      if (operator === "<" || operator === "<=") {
+        upperOnly = true;
+        continue;
+      }
+      if (partial.major === null) continue;
+      const lower: PartialVersion =
+        operator === ">"
+          ? (spanFor(">", partial)?.lower ?? floorOf(partial))
+          : partial;
+      if (
+        floor.major === null ||
+        compareVersions(floorOf(lower), floorOf(floor)) > 0
+      ) {
+        floor = lower;
+      }
+    }
+    if (floor.major === null && upperOnly) {
+      floor = { major: 0, minor: 0, patch: 0 };
+    }
+    if (lowest === null) {
+      lowest = floor;
+    } else if (floor.major === null || lowest.major === null) {
+      lowest = floor.major === null ? floor : lowest;
+    } else {
+      const cmp = compareVersions(floorOf(floor), floorOf(lowest));
+      if (cmp < 0 || (cmp === 0 && floor.minor !== null)) lowest = floor;
+    }
+  }
+  return lowest;
 }

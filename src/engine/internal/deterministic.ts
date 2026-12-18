@@ -88,6 +88,7 @@ import {
   packageJsonHasDependency,
   planUsesJsdomEnvironmentDocblock,
   scriptKindFor,
+  testFilesCallEach,
 } from "./apply/common.js";
 import {
   collectRepoBuiltinImportFacts,
@@ -477,11 +478,8 @@ function packageNeedsAmbientTestGlobals(
   );
 }
 
-function plannedVitestMajor(
-  repoRoot: string,
-  minCiNodeMajor: number | undefined,
-): number | null {
-  return migrationVitestRange(repoRoot, minCiNodeMajor).major;
+function plannedVitestMajor(repoRoot: string, plan: Plan): number | null {
+  return migrationVitestRange(repoRoot, plan).major;
 }
 
 const DORNY_JEST_JUNIT_REPORTER_LINE =
@@ -678,13 +676,20 @@ export async function applyDeterministic(
     (await pathExists(path.join(repoRoot, plan.computedJestConfig)))
   ) {
     const computedConfigFile = plan.computedJestConfig;
+    const keptTypesNodeVersion = plan.keptTypesNodeVersion;
     plan = await planMigration(repoRoot, {
       ...(plan.testCommand.ciCoverage === true ? { ciCoverage: true } : {}),
       ...(plan.minCiNodeMajor === undefined
         ? {}
         : { minCiNodeMajor: plan.minCiNodeMajor }),
+      ...(plan.nodeBelowVitest5 === undefined
+        ? {}
+        : { nodeBelowVitest5: plan.nodeBelowVitest5 }),
       evaluateComputedConfigs: true,
     });
+    if (keptTypesNodeVersion !== undefined) {
+      plan = { ...plan, keptTypesNodeVersion };
+    }
     notices.add(
       `Jest config ${computedConfigFile} is computed at runtime; its evaluated values were written into vitest.config.mjs.`,
     );
@@ -1017,7 +1022,8 @@ export async function applyDeterministic(
       hasGlobalSetup,
       directoryAliases,
       explicitGlobals,
-      plannedVitestMajor(repoRoot, plan.minCiNodeMajor),
+      plannedVitestMajor(repoRoot, plan),
+      await testFilesCallEach(repoRoot, plan.editable.tests),
     );
     if (await writeTextIfChanged(vitestConfigPath, vitestConfig)) {
       codemod.add("vitest.config.mjs");
@@ -1080,6 +1086,7 @@ export async function applyDeterministic(
       (message) => notices.add(message),
       keepTypesJestFile !== null,
       plan.jestCoexist,
+      plan,
     );
     if (keepTypesJestFile !== null) {
       notices.add(

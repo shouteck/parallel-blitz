@@ -84,7 +84,10 @@ async function migrateCatalogPackage(name, catalogVitest, clearMocks) {
 async function migrateStandalone(name) {
   const root = path.join(base, name);
   writeJestPackage(root, name, false);
-  const plan = await planMigration(root);
+  // A Node version below 22.12 keeps the engine on its own Vitest 4.
+  const plan = await planMigration(root, {
+    nodeBelowVitest5: "CI node-version 20",
+  });
   await applyDeterministic(root, plan);
   return fs.readFileSync(path.join(root, "vitest.config.mjs"), "utf8");
 }

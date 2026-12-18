@@ -51,11 +51,13 @@ import {
 import type { PackageManager } from "./package-manager.js";
 import {
   assertCiNodeVersionsInScope,
+  assertRuntimeNodeForVitest,
   assertCleanWorktree,
   assertRepositoryRoot,
   assertRuntimeNode,
   assertWorkspacePackage,
   assertNodeModulesUntracked,
+  nodeBelowVitest5,
 } from "./preflight.js";
 import { insideRepo } from "./paths.js";
 import {
@@ -68,7 +70,11 @@ import {
 } from "./pretest-build.js";
 import { applyStyle, captureStyle } from "./style.js";
 import type { MigrateInput } from "./types.js";
-import { captureUndeclared, restoreUndeclared } from "./undeclared.js";
+import {
+  captureUndeclared,
+  restoreUndeclared,
+  withKeptTypesNode,
+} from "./undeclared.js";
 import { headCommit, saveRunState, TODO_MARKER } from "./verify.js";
 import { PARALLEL_BLITZ_VERSION } from "./version.js";
 
@@ -486,13 +492,19 @@ export async function runMigration(opts: MigrateInput): Promise<RunReport> {
   const ciCoverageRequested = workflowRewrites.some(
     (rewrite) => rewrite.coverage,
   );
-  const node18PlanOption =
-    minCiNodeMajor === undefined ? {} : { minCiNodeMajor };
+  const vitest4Node =
+    minCiNodeMajor === 18
+      ? null
+      : await nodeBelowVitest5(gitRoot, ciNode.concreteSpecs);
+  const node18PlanOption = {
+    ...(minCiNodeMajor === undefined ? {} : { minCiNodeMajor }),
+    ...(vitest4Node === null ? {} : { nodeBelowVitest5: vitest4Node }),
+  };
   let plannedMigration = await planMigration(
     root,
     ciCoverageRequested
       ? { ciCoverage: true, ...node18PlanOption }
-      : minCiNodeMajor === undefined
+      : Object.keys(node18PlanOption).length === 0
         ? undefined
         : node18PlanOption,
   );
@@ -662,6 +674,8 @@ export async function runMigration(opts: MigrateInput): Promise<RunReport> {
           lockfile: null,
           lockfileBytes: null,
         };
+  const migrationPlan = withKeptTypesNode(plan, undeclared);
+  assertRuntimeNodeForVitest(root, migrationPlan);
   const lintMigration = await applyLintConfigMutation({
     repoRoot: root,
     file: lintConfigMutation.file,
@@ -708,7 +722,7 @@ export async function runMigration(opts: MigrateInput): Promise<RunReport> {
     notices.push(communityRulesNotice(communityRules));
   const deterministic = await applyDeterministic(
     root,
-    plan,
+    migrationPlan,
     communityRules.length > 0 ? { communityRules } : {},
   );
   for (const notice of deterministic.notices) {

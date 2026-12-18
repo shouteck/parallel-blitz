@@ -155,6 +155,7 @@ export async function planMigration(
   options?: {
     ciCoverage?: boolean;
     minCiNodeMajor?: number;
+    nodeBelowVitest5?: string;
     evaluateComputedConfigs?: boolean;
   },
 ): Promise<Plan> {
@@ -469,6 +470,9 @@ export async function planMigration(
     ...(options?.minCiNodeMajor === undefined
       ? {}
       : { minCiNodeMajor: options.minCiNodeMajor }),
+    ...(options?.nodeBelowVitest5 === undefined
+      ? {}
+      : { nodeBelowVitest5: options.nodeBelowVitest5 }),
     ...(config.computedAtRuntime === true && config.configPath !== null
       ? { computedJestConfig: config.configPath }
       : {}),

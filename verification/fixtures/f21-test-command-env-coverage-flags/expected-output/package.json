@@ -9,7 +9,8 @@
   "devDependencies": {
     "typescript": "5.5.4",
     "cross-env": "7.0.3",
-    "vitest": "4.1.12",
-    "@vitest/coverage-v8": "4.1.12"
+    "vitest": "5.1.2",
+    "vite": "8.4.4",
+    "@vitest/coverage-v8": "5.1.2"
   }
 }

@@ -10,6 +10,7 @@ export default defineConfig({
   },
   test: {
     environment: "node",
+    clearMocks: false,
     include: [
       "src/**/*.spec.ts?(x)",
     ],

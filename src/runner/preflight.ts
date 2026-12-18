@@ -5,10 +5,12 @@ import { parse } from "yaml";
 
 import type { Exec } from "../contracts/index.js";
 import { Refusal } from "../contracts/index.js";
+import { migrationVitestRange } from "../engine/index.js";
 import { gitArgs, gitEnv, scrubEnv } from "../security/index.js";
 
 import { commandsFromText } from "./ci-commands.js";
 import { insideRepo } from "./paths.js";
+import { nodeRangeAccepts, nodeRangeFloor } from "./node-range.js";
 import { readStatedNode, statedNodeProblem } from "./stated-node.js";
 import { PARALLEL_BLITZ_VERSION } from "./version.js";
 
@@ -618,6 +620,7 @@ export async function assertCiNodeVersionsInScope(
 ): Promise<{
   notice: string | null;
   lowestConcreteMajor: number | null;
+  concreteSpecs: string[];
 }> {
   const validateStatedNode = async (): Promise<void> => {
     const problem = statedNodeProblem(await readStatedNode(repoRoot), version);
@@ -633,6 +636,7 @@ export async function assertCiNodeVersionsInScope(
       notice:
         "Notice: No GitHub Actions workflows found. Skipped automated CI flag verification. Please manually check your CI configuration for any Jest-specific flags.",
       lowestConcreteMajor: null,
+      concreteSpecs: [],
     };
   }
 
@@ -678,6 +682,7 @@ export async function assertCiNodeVersionsInScope(
       notice:
         "Notice: No GitHub Actions workflow sets a Node version. Please manually check your CI configuration for any Jest-specific flags.",
       lowestConcreteMajor: null,
+      concreteSpecs: [],
     };
   }
   if (invalid.length > 0) {
@@ -714,7 +719,62 @@ export async function assertCiNodeVersionsInScope(
       concrete.length === 0
         ? null
         : Math.min(...concrete.map((fact) => fact.major)),
+    concreteSpecs: concrete.map((fact) => fact.text),
   };
+}
+
+// Vitest 5 needs Node ^22.12.0 || ^24.0.0 || >=26.0.0. A bare "22" or "22.x"
+// counts as 22.12 or newer; only an explicit 22 minor below 12 holds it back.
+function nodeFloorBelowVitest5(text: string): boolean {
+  const floor = nodeRangeFloor(text);
+  if (floor === null || floor.major === null) return false;
+  if (floor.major < 22) return true;
+  return floor.major === 22 && floor.minor !== null && floor.minor < 12;
+}
+
+/**
+ * The first Node version below 22.12 among the CI node-version entries and
+ * the version the repository states (engines.node, .nvmrc or .node-version),
+ * with where it was read; null when none is. The Node running parallel-blitz
+ * is not a source: the migration's output depends only on the repository.
+ */
+export async function nodeBelowVitest5(
+  repoRoot: string,
+  ciSpecs: readonly string[],
+): Promise<string | null> {
+  for (const spec of ciSpecs) {
+    if (nodeFloorBelowVitest5(spec)) return `CI node-version ${spec}`;
+  }
+  const stated = await readStatedNode(repoRoot);
+  if (stated !== null && nodeFloorBelowVitest5(stated.text)) {
+    return `${stated.source} ${stated.text}`;
+  }
+  return null;
+}
+
+// engines.node of vitest@5.1.2.
+const VITEST5_NODE_RANGE = "^22.12.0 || ^24.0.0 || >=26.0.0";
+
+/**
+ * Stops when the Vitest this migration installs needs a newer Node than the
+ * one running parallel-blitz, which installs it and runs the suite.
+ */
+export function assertRuntimeNodeForVitest(
+  root: string,
+  node: {
+    readonly minCiNodeMajor?: number;
+    readonly nodeBelowVitest5?: string;
+  },
+  version: string = process.versions.node,
+): void {
+  const vitest = migrationVitestRange(root, node);
+  if (vitest.major === null || vitest.major < 5) return;
+  if (nodeRangeAccepts(VITEST5_NODE_RANGE, version) !== false) return;
+  const installed = vitest.resolvedRange.replace(/^[\^~=v]+/, "");
+  throw new Refusal(
+    "out-of-scope",
+    `This project gets Vitest ${installed}, which needs Node ${VITEST5_NODE_RANGE}; you are running Node ${version}.`,
+  );
 }
 
 function dependencyDeclared(manifest: unknown, name: string): boolean {

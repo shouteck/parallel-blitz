@@ -8,7 +8,9 @@
   },
   "dependencies": {
     "typescript": "5.5.4",
-    "vitest": "4.1.12"
+    "vitest": "5.1.2"
   },
-  "devDependencies": {}
+  "devDependencies": {
+    "vite": "8.4.4"
+  }
 }

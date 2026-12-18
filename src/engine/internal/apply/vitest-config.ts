@@ -46,6 +46,7 @@ export function generateVitestConfig(
   directoryAliases: Readonly<Record<string, AliasTarget>>,
   explicitGlobals: boolean,
   vitestMajor: number | null = null,
+  eachTitles = false,
 ): string {
   const mapperAliases = plainAliases(config.moduleNameMapper);
   const orderedMapperAliases = mapperAliasEntries(config.moduleNameMapper);
@@ -212,6 +213,10 @@ export function generateVitestConfig(
   } else if (vitestMajor !== null && vitestMajor >= 5) {
     // Vitest 5 clears mocks before every test by default; Jest does not.
     lines.push("    clearMocks: false,");
+  }
+  if (eachTitles && vitestMajor !== null && vitestMajor >= 5) {
+    // Jest interpolates .each title values in full; Vitest 5 cuts them at 40.
+    lines.push("    taskTitleValueFormatTruncate: 0,");
   }
   if (config.raw.resetMocks === true) {
     lines.push("    mockReset: true,");

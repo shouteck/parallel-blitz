@@ -9,7 +9,10 @@ export interface CountRunner {
   readonly cleanup: () => Promise<void>;
 }
 
-const runner = (k: string) => `import * as runners from "vitest/runners";
+// Vitest 5 removed the vitest/runners entry and exports TestRunner from vitest.
+const runner = (
+  k: string,
+) => `const runners = await import("vitest/runners").catch(() => import("vitest"));
 import { chai } from "vitest";
 const Base = runners.VitestTestRunner ?? runners.TestRunner;
 const P = chai.Assertion.prototype, W = Symbol("w"), ext = Symbol("ext");

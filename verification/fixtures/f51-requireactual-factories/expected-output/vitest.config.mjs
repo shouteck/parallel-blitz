@@ -4,6 +4,7 @@ export default defineConfig({
   test: {
     environment: "node",
     globals: true,
+    clearMocks: false,
     include: [
       "**/__tests__/**/*.test.{ts,js}",
     ],

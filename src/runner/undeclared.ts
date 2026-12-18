@@ -1,7 +1,7 @@
 import { lstat, readFile, realpath, writeFile } from "node:fs/promises";
 import { isAbsolute, join, relative } from "node:path";
 
-import type { Exec, RunEnv } from "../contracts/index.js";
+import type { Exec, Plan, RunEnv } from "../contracts/index.js";
 import { findUndeclaredPackages } from "../engine/index.js";
 
 import { updateLockfileAndReinstall } from "./package-manager.js";
@@ -75,6 +75,21 @@ async function isRepositoryLink(
   } catch {
     return false;
   }
+}
+
+/**
+ * The plan the selection reads, carrying the installed version of an
+ * undeclared @types/node that restoreUndeclared will declare after Jest
+ * leaves, so a version below 22 keeps the migration on Vitest 4.
+ */
+export function withKeptTypesNode(
+  plan: Plan,
+  capture: UndeclaredCapture,
+): Plan {
+  const version = capture.versions.get("@types/node");
+  return version === undefined
+    ? plan
+    : { ...plan, keptTypesNodeVersion: version };
 }
 
 export async function captureUndeclared(
