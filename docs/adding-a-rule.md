@@ -37,9 +37,9 @@ What a rule change needs:
    pnpm governance:admission -- --base origin/main --mutation mutation.json
    ```
 
-   Paste `governance-report/report.md` into the pull request. If existing outputs change, the report lists them and writes `governance-report/changes.diff`. Explain in the pull request why each new output is correct, citing documentation.
+   Running it yourself is optional but gives early feedback; a maintainer runs it before merging either way. If existing outputs change, the report lists them and writes `governance-report/changes.diff`. Each changed output needs a reason it is correct, citing documentation: put it in the pull request, or the maintainer will ask.
 
-6. **Full verification.** Run `pnpm verify` (every check, including the registry and complexity steps). Its final line goes in the pull request.
+6. **Full verification.** Run `pnpm verify` (every check, including the registry and complexity steps).
 
 ## What the admission report checks
 

@@ -32,9 +32,13 @@ To try your build on a project: `node dist/cli/index.js <path to a Jest project>
 
   Copy a neighbouring one; they are short.
 
-- **Run `pnpm verify`** and put its last line in the pull request. While you work, run one check with `pnpm build && pnpm exec vitest run --config vitest.verify.config.mjs <path to check.mjs>` (checks run against `dist/`, so rebuild after editing `src/`). A check that installs packages or runs a real test suite goes in the `integration` list in `vitest.verify.config.mjs`.
+- **Run `pnpm verify`** before you open the pull request. While you work, run one check with `pnpm build && pnpm exec vitest run --config vitest.verify.config.mjs <path to check.mjs>` (checks run against `dist/`, so rebuild after editing `src/`). A check that installs packages or runs a real test suite goes in the `integration` list in `vitest.verify.config.mjs`.
 
 Adding, changing or removing a **migration rule** takes a few more steps (a registry entry and an admission report that measures the rule on real repositories). They are in [docs/adding-a-rule.md](docs/adding-a-rule.md). Changes outside `src/engine/` (the CLI, runner and verifier) don't need an admission report.
+
+## Review
+
+Keep the pull request description short: what changed, why, and the issue it fixes. You don't need to paste test output or reports. Before merging, a maintainer runs `pnpm verify` on your branch, and for engine changes the admission report, and asks you about anything that changed unexpectedly.
 
 ## How we test
 
