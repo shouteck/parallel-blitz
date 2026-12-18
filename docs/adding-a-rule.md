@@ -1,6 +1,6 @@
 # Adding, changing or removing a rule
 
-A migration rule turns one Jest pattern into its Vitest equivalent. Rules are held to a measured standard so the engine stays general as it grows: every change is checked against 839 test files from 18 real repositories. The method behind it is in [governance/rule-admission.md](governance/rule-admission.md); this page is the practical version.
+A migration rule turns one Jest pattern into its Vitest equivalent. Rules are held to a measured standard so the engine stays general as it grows: every change is checked against 839 test files from 18 real repositories. The method behind it is in [governance/rule-admission.md](governance/rule-admission.md); this page is the practical version. Changes outside `src/engine/` (the CLI, runner and verifier) don't change rule outputs and need none of these steps.
 
 Before you start, open a [rule proposal](https://github.com/shouteck/parallel-blitz/issues/new?template=rule-proposal.yml) with the smallest Jest test file that shows the pattern and the Vitest output you expect. Many patterns are already handled. If an existing rule is wrong or too narrow for your case, change that rule rather than working around it: measured results decide which rule stays, not arrival order.
 

@@ -25,16 +25,16 @@ To try your build on a project: `node dist/cli/index.js <path to a Jest project>
 
 ## Make a change
 
-- **One change per pull request.** Open an issue first for anything bigger than a small fix, so we can agree on the approach.
-- **Add a test that fails before your change and passes after it.** Most changes need one of two kinds:
-  - a fixture, `verification/fixtures/f<next number>-<name>/` with `input/` and `expected-output/`, when the engine's output for a test file changes;
-  - a check, `verification/<area>/<name>/check.mjs`, for everything else: CLI output, config and package rewrites, the verifier's gates.
+1. For anything bigger than a small fix, open an issue first so we can agree on the approach.
+2. Make one change per pull request, with a test that fails before it and passes after:
+   - a **fixture** (`verification/fixtures/f<next number>-<name>/` with `input/` and `expected-output/`) when the engine's output changes;
+   - a **check** (`verification/<area>/<name>/check.mjs`) for everything else.
 
-  Copy a neighbouring one; they are short.
+   Copy a neighbouring one.
 
-- **Run `pnpm verify`** before you open the pull request. While you work, run one check with `pnpm build && pnpm exec vitest run --config vitest.verify.config.mjs <path to check.mjs>` (checks run against `dist/`, so rebuild after editing `src/`). A check that installs packages or runs a real test suite goes in the `integration` list in `vitest.verify.config.mjs`.
+3. Run one check with `pnpm check <path>` while you work, and everything with `pnpm verify` before you open the pull request.
 
-Adding, changing or removing a **migration rule** takes a few more steps (a registry entry and an admission report that measures the rule on real repositories). They are in [docs/adding-a-rule.md](docs/adding-a-rule.md). Changes outside `src/engine/` (the CLI, runner and verifier) don't need an admission report.
+Changing a migration rule takes a few more steps: see [docs/adding-a-rule.md](docs/adding-a-rule.md).
 
 ## Review
 
