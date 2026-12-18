@@ -13,6 +13,9 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+// Only a guard against a hung command, never a speed bar.
+const HANG_GUARD_MS = 15 * 60 * 1000;
+
 const root = fileURLToPath(new URL("../..", import.meta.url));
 const failures = [];
 
@@ -34,12 +37,9 @@ function run(argv, options = {}) {
     });
     let stdout = "";
     let stderr = "";
-    const timer = setTimeout(
-      () => {
-        child.kill("SIGTERM");
-      },
-      options.timeoutMs ?? 10 * 60 * 1000,
-    );
+    const timer = setTimeout(() => {
+      child.kill("SIGTERM");
+    }, options.timeoutMs ?? HANG_GUARD_MS);
     child.stdout.on("data", (chunk) => {
       stdout += chunk.toString();
     });
@@ -82,7 +82,7 @@ async function pnpmPack(destination) {
   try {
     result = await run(["pnpm", "pack", "--pack-destination", destination], {
       cwd: root,
-      timeoutMs: 120_000,
+      timeoutMs: HANG_GUARD_MS,
     });
   } catch {
     result = await run(
@@ -95,7 +95,7 @@ async function pnpmPack(destination) {
         "--pack-destination",
         destination,
       ],
-      { cwd: root, timeoutMs: 120_000 },
+      { cwd: root, timeoutMs: HANG_GUARD_MS },
     );
   }
   if (result.code !== 0) {
@@ -118,7 +118,7 @@ async function installTarball(tarball, installDir) {
       "--no-audit",
       "--no-fund",
     ],
-    { cwd: root, timeoutMs: 120_000 },
+    { cwd: root, timeoutMs: HANG_GUARD_MS },
   );
   if (result.code !== 0) {
     throw new Error(`packed tarball install failed: ${result.stderr}`);
@@ -127,10 +127,14 @@ async function installTarball(tarball, installDir) {
 
 async function extractTarball(tarball, destination) {
   await mkdir(destination, { recursive: true });
+  // Run from the tarball's folder and pass its bare name: GNU tar reads a
+  // "C:" archive path as a remote host, and the usual fix (--force-local)
+  // is rejected by bsdtar, the tar of macOS and Windows.
   const result = await run(
-    ["tar", "--force-local", "-xzf", tarball, "-C", destination],
+    ["tar", "-xzf", path.basename(tarball), "-C", destination],
     {
-      timeoutMs: 30_000,
+      cwd: path.dirname(tarball),
+      timeoutMs: HANG_GUARD_MS,
     },
   );
   if (result.code !== 0) {
@@ -170,7 +174,10 @@ async function writeFixtureFile(dir, file, text) {
 }
 
 async function git(dir, args) {
-  const result = await run(["git", ...args], { cwd: dir, timeoutMs: 30_000 });
+  const result = await run(["git", ...args], {
+    cwd: dir,
+    timeoutMs: HANG_GUARD_MS,
+  });
   if (result.code !== 0) {
     throw new Error(`git ${args.join(" ")} failed: ${result.stderr}`);
   }
@@ -224,7 +231,7 @@ async function createFixtureTemplate(dir) {
       "--no-audit",
       "--no-fund",
     ],
-    { cwd: dir, timeoutMs: 120_000 },
+    { cwd: dir, timeoutMs: HANG_GUARD_MS },
   );
   if (lock.code !== 0) {
     throw new Error(`fixture lockfile generation failed: ${lock.stderr}`);
@@ -267,7 +274,7 @@ async function runPackedMigration(installDir, cwd) {
   const result = await run(argv, {
     cwd,
     env: migrationEnv(),
-    timeoutMs: 10 * 60 * 1000,
+    timeoutMs: HANG_GUARD_MS,
   });
   return { result, report: parseJsonReport(result) };
 }

@@ -13,8 +13,10 @@ Parallel Blitz is a codemod: it parses your test files, setup files and Jest con
 In a clean git checkout of your project:
 
 ```sh
-npx github:shouteck/parallel-blitz
+npx github:shouteck/parallel-blitz#v0.1.0
 ```
+
+`#v0.1.0` is the latest [release](https://github.com/shouteck/parallel-blitz/releases). Without it, npx runs the development version on `main`.
 
 ```text
 Parallel Blitz: draft, 2 items need attention
@@ -30,7 +32,7 @@ Files that need you:
 Next: fix the items above (failing files start with a TODO(parallel-blitz) comment), then run `parallel-blitz verify`.
 ```
 
-The change is left in your working tree. Review it with `git diff`, fix what is listed, then check again with `npx github:shouteck/parallel-blitz verify`. All commands and options (`--help` prints the same):
+The change is left in your working tree. Review it with `git diff`, fix what is listed, then check again with `npx github:shouteck/parallel-blitz#v0.1.0 verify`. All commands and options (`--help` prints the same):
 
 ```text
 Usage: parallel-blitz [dir] [options]
@@ -99,7 +101,7 @@ The design is in [docs/architecture.md](docs/architecture.md).
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). New rules are admitted by measurement against real repositories; the method is in [docs/governance/rule-admission.md](docs/governance/rule-admission.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md). New rules are admitted by measurement against real repositories: [docs/adding-a-rule.md](docs/adding-a-rule.md) has the steps and [docs/governance/rule-admission.md](docs/governance/rule-admission.md) the method.
 
 Merged pull requests that keep the "Migrated with Parallel Blitz" line count toward the chart above. If you removed it, add your pull request to [docs/stats/registry.json](docs/stats/registry.json).
 
