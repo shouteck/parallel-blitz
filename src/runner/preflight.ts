@@ -757,9 +757,17 @@ export async function assertWorkspacePackage(
       `${packageDir} is not a package directory inside the repository`,
     );
   }
-  const rootManifest = JSON.parse(
-    await readFile(join(repoRoot, "package.json"), "utf8"),
-  ) as unknown;
+  let rootManifestText: string;
+  try {
+    rootManifestText = await readFile(join(repoRoot, "package.json"), "utf8");
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
+    throw new Refusal(
+      "out-of-scope",
+      `${normalized} is not in a workspace: the repository root has no package.json. Migrating a project in a subfolder needs a pnpm, npm or Yarn v1 workspace at the repository root`,
+    );
+  }
+  const rootManifest = JSON.parse(rootManifestText) as unknown;
   let workspaceText: string | null = null;
   try {
     workspaceText = await readFile(
