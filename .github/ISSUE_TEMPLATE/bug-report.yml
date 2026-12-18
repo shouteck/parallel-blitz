@@ -6,15 +6,15 @@ body:
     id: what
     attributes:
       label: What happened
-      description: What you ran and what you expected instead.
+      description: What went wrong and what you expected instead.
     validations:
       required: true
   - type: textarea
-    id: report
+    id: output
     attributes:
-      label: Report
-      description: The output of `parallel-blitz --json` (it contains no secrets; check before posting).
-      render: json
+      label: Command and output
+      description: The command you ran and everything it printed. If it printed a report with `--json`, paste that (it contains no secrets; check before posting).
+      render: text
     validations:
       required: true
   - type: input
