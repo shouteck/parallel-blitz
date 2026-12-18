@@ -100,6 +100,9 @@ if (fixtureNames.length === 0) {
 // --fail-fast stops at the first failing fixture (rule-mutation only needs to
 // know whether any fixture fails).
 const failFast = process.argv.includes("--fail-fast");
+// --update writes the engine's output into expected-output/ for fixtures whose
+// output differs (or that have no expected-output yet). Review the diff.
+const update = process.argv.includes("--update");
 let failures = 0;
 for (const fixtureName of fixtureNames) {
   const fixtureRoot = path.join(fixturesRoot, fixtureName);
@@ -121,7 +124,12 @@ for (const fixtureName of fixtureNames) {
       ? await writeWorkspaceConfigGenerationPlan(plan)
       : await applyDeterministic(tempRoot, plan);
     const actualFirst = await snapshotTree(tempRoot);
-    const expected = await snapshotTree(expectedRoot);
+    const hasExpected = await fs.access(expectedRoot).then(
+      () => true,
+      () => false,
+    );
+    const expected =
+      update && !hasExpected ? new Map() : await snapshotTree(expectedRoot);
     const second = workspace
       ? await writeWorkspaceConfigGenerationPlan(plan)
       : await applyDeterministic(tempRoot, plan);
@@ -141,7 +149,19 @@ for (const fixtureName of fixtureNames) {
     const passDetail = workspace
       ? firstDetail
       : `codemod=${first.codemod.length} pattern=${first.pattern.length} needsRepair=${first.needsRepair.length}`;
-    if (diffs.length > 0) {
+    if (update && outputDiffs.length > 0 && idempotenceDiffs.length === 0) {
+      await fs.rm(expectedRoot, { recursive: true, force: true });
+      for (const [relative, contents] of actualFirst) {
+        const target = path.join(expectedRoot, relative);
+        await fs.mkdir(path.dirname(target), { recursive: true });
+        await fs.writeFile(target, contents);
+      }
+      await fs.rm(path.join(fixtureRoot, ".mismatch"), {
+        recursive: true,
+        force: true,
+      });
+      console.log(`${fixtureName}: UPDATED expected-output`);
+    } else if (diffs.length > 0) {
       failures += 1;
       const mismatchDir = path.join(fixtureRoot, ".mismatch");
       await writeMismatchFiles(mismatchDir, actualFirst, expected);
