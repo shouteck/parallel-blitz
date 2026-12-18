@@ -209,6 +209,8 @@ Only checks that protect existing users fail admission: a change may not alter o
 - **Core:** passes every check, including support. It runs by default, and its output is certified by the Seven Gates.
 - **Community:** passes every check except support. These are tail patterns. They run only when a user opts in with `--rules <file>`, an ES module that exports `rules`, an array of `{ id, transform(root, { j, filePath }) }`. Community rules run after the core rewrites and before unsupported patterns are reported and imports are assembled, so they can handle a pattern the core would otherwise block. They are traced and ablated like core rules, a rule that throws blocks its file instead of crashing the run, and the run's report carries an "Uncertified" notice naming them. When a community rule's support grows (new corpus repositories exhibit its pattern), it is promoted to core through the same admission script. This is how the engine serves the tail without the tail shaping the core.
 
+A change to an existing rule keeps the rule's tier: support decides the tier of new rules, and moving an existing rule between tiers is a change of its own.
+
 The core is the head of the distribution, defined by measurement and not by taste. Everyone else is served, but cannot move the core without evidence.
 
 ## 6. Contribution workflow
