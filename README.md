@@ -13,8 +13,10 @@ Parallel Blitz is a codemod: it parses your test files, setup files and Jest con
 In a clean git checkout of your project:
 
 ```sh
-npx github:shouteck/parallel-blitz
+npx github:shouteck/parallel-blitz#v0.1.0
 ```
+
+`#v0.1.0` is the latest [release](https://github.com/shouteck/parallel-blitz/releases). Without it, npx runs the development version on `main`.
 
 ```text
 Parallel Blitz: draft, 2 items need attention
@@ -30,7 +32,7 @@ Files that need you:
 Next: fix the items above (failing files start with a TODO(parallel-blitz) comment), then run `parallel-blitz verify`.
 ```
 
-The change is left in your working tree. Review it with `git diff`, fix what is listed, then check again with `npx github:shouteck/parallel-blitz verify`. All commands and options (`--help` prints the same):
+The change is left in your working tree. Review it with `git diff`, fix what is listed, then check again with `npx github:shouteck/parallel-blitz#v0.1.0 verify`. All commands and options (`--help` prints the same):
 
 ```text
 Usage: parallel-blitz [dir] [options]
