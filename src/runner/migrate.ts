@@ -56,6 +56,7 @@ import {
   assertRuntimeNode,
   assertWorkspacePackage,
   assertNodeModulesUntracked,
+  nodeBelowVitest5,
 } from "./preflight.js";
 import { insideRepo } from "./paths.js";
 import {
@@ -486,13 +487,19 @@ export async function runMigration(opts: MigrateInput): Promise<RunReport> {
   const ciCoverageRequested = workflowRewrites.some(
     (rewrite) => rewrite.coverage,
   );
-  const node18PlanOption =
-    minCiNodeMajor === undefined ? {} : { minCiNodeMajor };
+  const vitest4Node =
+    minCiNodeMajor === 18
+      ? null
+      : await nodeBelowVitest5(gitRoot, ciNode.concreteSpecs);
+  const node18PlanOption = {
+    ...(minCiNodeMajor === undefined ? {} : { minCiNodeMajor }),
+    ...(vitest4Node === null ? {} : { nodeBelowVitest5: vitest4Node }),
+  };
   let plannedMigration = await planMigration(
     root,
     ciCoverageRequested
       ? { ciCoverage: true, ...node18PlanOption }
-      : minCiNodeMajor === undefined
+      : Object.keys(node18PlanOption).length === 0
         ? undefined
         : node18PlanOption,
   );

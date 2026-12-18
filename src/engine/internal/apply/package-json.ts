@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { Refusal } from "../../../contracts/index.js";
 import type {
   JestCoexistMigration,
@@ -6,6 +8,7 @@ import type {
 import { detectIndent } from "../fs-utils.js";
 import { setDependencyInOrder } from "../dependency-order.js";
 import {
+  rangeLowestVersion,
   resolveCatalogRange,
   VITEST_MOCK_EXTENDED_V3_VERSION,
   VITEST_MOCK_EXTENDED_V4_VERSION,
@@ -19,7 +22,13 @@ import {
   sameTestCommandHead,
   testScriptInvokesJest,
 } from "../plan.js";
-import { isRecord, normalizeEnvironment, VITEST_VERSION } from "./common.js";
+import {
+  isRecord,
+  normalizeEnvironment,
+  VITE_PEER_VERSION,
+  VITEST_V4_VERSION,
+  VITEST_VERSION,
+} from "./common.js";
 
 const JSDOM_VERSION = "26.1.0";
 
@@ -171,28 +180,97 @@ export interface MigrationVitestRange {
   readonly resolvedRange: string;
   /** Major of `resolvedRange`, or null when it cannot be parsed. */
   readonly major: number | null;
+  /** The engine installs Vitest 5 itself, so `vite` must be present as its peer. */
+  readonly needsVitePeer: boolean;
+}
+
+/** The Node facts the selection reads from the plan. */
+export interface MigrationNodeFacts {
+  readonly minCiNodeMajor?: number;
+  readonly nodeBelowVitest5?: string;
+}
+
+const VITEST5_LOWEST_VITE: readonly [number, number, number] = [6, 4, 0];
+const VITEST5_LOWEST_TYPES_NODE_MAJOR = 22;
+
+function manifestDependencyRange(
+  repoRoot: string,
+  manifest: Record<string, unknown>,
+  name: string,
+): string | null {
+  for (const field of ["dependencies", "devDependencies"]) {
+    const dependencies = manifest[field];
+    if (!isRecord(dependencies)) continue;
+    const range = dependencies[name];
+    if (typeof range === "string") {
+      return resolveCatalogRange(repoRoot, name, range);
+    }
+  }
+  return null;
+}
+
+function readManifest(repoRoot: string): Record<string, unknown> {
+  try {
+    const parsed: unknown = JSON.parse(
+      readFileSync(path.join(repoRoot, "package.json"), "utf8"),
+    );
+    return isRecord(parsed) ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+// Vitest 5 needs Node ^22.12 || >=24, a `vite` peer ^6.4 || ^7 || ^8, and an
+// optional `@types/node` peer ^22 || >=24 (npm refuses the install outside it).
+function projectTakesVitest5(
+  repoRoot: string | undefined,
+  node: MigrationNodeFacts,
+): boolean {
+  if (node.nodeBelowVitest5 !== undefined) return false;
+  if (repoRoot === undefined) return true;
+  const manifest = readManifest(repoRoot);
+  const vite = manifestDependencyRange(repoRoot, manifest, "vite");
+  const viteLowest = vite === null ? null : rangeLowestVersion(vite);
+  if (viteLowest !== null && belowLowestVite(viteLowest)) return false;
+  const typesNode = manifestDependencyRange(repoRoot, manifest, "@types/node");
+  const typesNodeLowest =
+    typesNode === null ? null : rangeLowestVersion(typesNode);
+  return !(
+    typesNodeLowest !== null &&
+    typesNodeLowest[0] < VITEST5_LOWEST_TYPES_NODE_MAJOR
+  );
+}
+
+function belowLowestVite(version: readonly [number, number, number]): boolean {
+  const [major, minor, patch] = version;
+  const [floorMajor, floorMinor, floorPatch] = VITEST5_LOWEST_VITE;
+  return (major - floorMajor || minor - floorMinor || patch - floorPatch) < 0;
 }
 
 /**
  * The single source for the Vitest range this migration installs: the
- * workspace or catalog range first, Vitest 3.1.4 for Node 18 CI, else
- * VITEST_VERSION. `rangePrefix` is the package's range style (`^`, `~` or
- * none) and `followWorkspace` false skips the workspace lookup.
+ * workspace or catalog range first, Vitest 3.1.4 for Node 18 CI, then
+ * VITEST_VERSION (Vitest 5) unless a Node version below 22.12, a `vite` below
+ * 6.4 or an `@types/node` below 22 holds the project on VITEST_V4_VERSION.
+ * `rangePrefix` is the package's range style (`^`, `~` or none) and
+ * `followWorkspace` false skips the workspace lookup.
  */
 export function migrationVitestRange(
   repoRoot: string | undefined,
-  minCiNodeMajor: number | undefined,
+  node: MigrationNodeFacts,
   rangePrefix = "",
   followWorkspace = true,
 ): MigrationVitestRange {
+  const minCiNodeMajor = node.minCiNodeMajor;
   const workspaceRange =
     followWorkspace && repoRoot !== undefined
       ? workspaceVitestRange(repoRoot)
       : null;
+  const vitest5 = minCiNodeMajor !== 18 && projectTakesVitest5(repoRoot, node);
   const engineRange =
     minCiNodeMajor === 18
       ? `~${VITEST_NODE18_VERSION}`
-      : `${rangePrefix}${VITEST_VERSION}`;
+      : `${rangePrefix}${vitest5 ? VITEST_VERSION : VITEST_V4_VERSION}`;
   const range =
     minCiNodeMajor === 18 ? engineRange : (workspaceRange ?? engineRange);
   const resolvedRange =
@@ -205,6 +283,7 @@ export function migrationVitestRange(
     engineRange,
     resolvedRange,
     major: vitestRangeMajor(resolvedRange),
+    needsVitePeer: vitest5 && range === engineRange,
   };
 }
 
@@ -222,6 +301,7 @@ export function rewritePackageJson(
   notice?: (message: string) => void,
   keepTypesJest = false,
   coexist?: JestCoexistMigration,
+  nodeBelowVitest5?: string,
 ): string {
   const indent = detectIndent(packageText);
   const trailingNewline = packageText.endsWith("\n");
@@ -230,7 +310,10 @@ export function rewritePackageJson(
   const engineVersion = (version: string): string => `${rangePrefix}${version}`;
   const vitest = migrationVitestRange(
     repoRoot,
-    minCiNodeMajor,
+    {
+      ...(minCiNodeMajor === undefined ? {} : { minCiNodeMajor }),
+      ...(nodeBelowVitest5 === undefined ? {} : { nodeBelowVitest5 }),
+    },
     rangePrefix,
     installDependencies,
   );
@@ -498,12 +581,19 @@ export function rewritePackageJson(
     );
   }
 
+  const addVitePeer =
+    installDependencies &&
+    vitest.needsVitePeer &&
+    productionDependencies?.vite === undefined &&
+    (!isRecord(packageJson.devDependencies) ||
+      packageJson.devDependencies.vite === undefined);
   if (
     installDependencies &&
     packageJson.devDependencies === undefined &&
     (!vitestInDependencies ||
       coverageProvider !== null ||
-      normalizeEnvironment(environment) === "jsdom")
+      normalizeEnvironment(environment) === "jsdom" ||
+      addVitePeer)
   ) {
     packageJson.devDependencies = {};
   }
@@ -519,6 +609,10 @@ export function rewritePackageJson(
       }
     } else {
       setDependencyInOrder(devDependencies, "vitest", vitestDependencyRange);
+    }
+    if (addVitePeer) {
+      // Vitest 5 takes vite as a required peer instead of a dependency.
+      setDependencyInOrder(devDependencies, "vite", `^${VITE_PEER_VERSION}`);
     }
     if (coverageProvider !== null) {
       const coverageDependency = `@vitest/coverage-${coverageProvider}`;

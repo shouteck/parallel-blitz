@@ -180,7 +180,7 @@ test("node18-vitest3: collectCoverageFrom coverage config omits all:false", asyn
   );
 });
 
-test("node18-vitest3: case 9 ^4.1.12", async () => {
+test("node18-vitest3: case 9 ^5.1.2", async () => {
   plain = path.join(base, "plain");
 
   writeRepo(plain);
@@ -189,16 +189,16 @@ test("node18-vitest3: case 9 ^4.1.12", async () => {
 
   assert.equal(
     plainRun.pkg.devDependencies.vitest,
-    "^4.1.12",
+    "^5.1.2",
     `default vitest range ${plainRun.pkg.devDependencies.vitest}`,
   );
 });
 
-test("node18-vitest3: case 10 undefined", () => {
+test("node18-vitest3: case 10 ^8.4.4", () => {
   assert.equal(
     plainRun.pkg.devDependencies.vite,
-    undefined,
-    "default run added vite",
+    "^8.4.4",
+    "default run did not add the Vitest 5 vite peer",
   );
 });
 

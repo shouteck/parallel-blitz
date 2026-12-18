@@ -4,7 +4,11 @@ import { ScriptKind } from "typescript";
 import type { Plan } from "../../../contracts/index.js";
 import { readTextIfExists } from "../fs-utils.js";
 
-export const VITEST_VERSION = "4.1.12";
+export const VITEST_VERSION = "5.1.2";
+/** Installed instead of VITEST_VERSION when the project cannot take Vitest 5. */
+export const VITEST_V4_VERSION = "4.1.12";
+/** Vitest 5 needs `vite` as a peer; added when the project has none. */
+export const VITE_PEER_VERSION = "8.4.4";
 
 export function quote(value: string): string {
   return JSON.stringify(value);

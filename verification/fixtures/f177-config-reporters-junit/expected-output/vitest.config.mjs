@@ -10,6 +10,7 @@ export default defineConfig({
     outputFile: {
       junit: "junit.xml",
     },
+    clearMocks: false,
     include: [
       "**/*.{test,spec}.?(c|m)[jt]s?(x)",
       "**/__tests__/**/*.[jt]s?(x)",

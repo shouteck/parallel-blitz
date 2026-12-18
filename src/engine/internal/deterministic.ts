@@ -477,11 +477,8 @@ function packageNeedsAmbientTestGlobals(
   );
 }
 
-function plannedVitestMajor(
-  repoRoot: string,
-  minCiNodeMajor: number | undefined,
-): number | null {
-  return migrationVitestRange(repoRoot, minCiNodeMajor).major;
+function plannedVitestMajor(repoRoot: string, plan: Plan): number | null {
+  return migrationVitestRange(repoRoot, plan).major;
 }
 
 const DORNY_JEST_JUNIT_REPORTER_LINE =
@@ -683,6 +680,9 @@ export async function applyDeterministic(
       ...(plan.minCiNodeMajor === undefined
         ? {}
         : { minCiNodeMajor: plan.minCiNodeMajor }),
+      ...(plan.nodeBelowVitest5 === undefined
+        ? {}
+        : { nodeBelowVitest5: plan.nodeBelowVitest5 }),
       evaluateComputedConfigs: true,
     });
     notices.add(
@@ -1017,7 +1017,7 @@ export async function applyDeterministic(
       hasGlobalSetup,
       directoryAliases,
       explicitGlobals,
-      plannedVitestMajor(repoRoot, plan.minCiNodeMajor),
+      plannedVitestMajor(repoRoot, plan),
     );
     if (await writeTextIfChanged(vitestConfigPath, vitestConfig)) {
       codemod.add("vitest.config.mjs");
@@ -1080,6 +1080,7 @@ export async function applyDeterministic(
       (message) => notices.add(message),
       keepTypesJestFile !== null,
       plan.jestCoexist,
+      plan.nodeBelowVitest5,
     );
     if (keepTypesJestFile !== null) {
       notices.add(

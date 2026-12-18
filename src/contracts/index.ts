@@ -106,6 +106,8 @@ export interface Plan {
   readonly reporterNotices?: readonly string[];
   /** Lowest Node major CI runs the tests on; Node 18 pins the Vitest/Vite major versions. */
   readonly minCiNodeMajor?: number;
+  /** A Node version below 22.12 that CI runs, the repo states or the CLI runs on, with where it was read; Vitest 5 needs Node ^22.12 || >=24, so the migration installs Vitest 4. */
+  readonly nodeBelowVitest5?: string;
   /** Repo-relative Jest config file whose object must be evaluated after dependencies are installed. */
   readonly computedJestConfig?: string;
   /** A disjoint secondary Jest suite stays on Jest while the primary suite moves to Vitest. */

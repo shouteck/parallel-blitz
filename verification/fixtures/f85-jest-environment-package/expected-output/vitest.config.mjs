@@ -8,6 +8,7 @@ export default defineConfig({
         url: "http://localhost/",
       },
     },
+    clearMocks: false,
     include: [
       "**/__tests__/**/*.test.ts",
     ],

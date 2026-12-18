@@ -154,7 +154,7 @@ export async function applyJestProjectsDeterministic(
     }
   }
 
-  const vitestMajor = migrationVitestRange(repoRoot, plan.minCiNodeMajor).major;
+  const vitestMajor = migrationVitestRange(repoRoot, plan).major;
   const projectConfigs: JestConfigInfo[] = [];
   for (const project of plan.jestProjects ?? []) {
     if (project.kind !== "directory") continue;
@@ -230,6 +230,8 @@ export async function applyJestProjectsDeterministic(
       plan.minCiNodeMajor,
       undefined,
       keepTypesJest,
+      undefined,
+      plan.nodeBelowVitest5,
     );
     if (keepTypesJest) {
       notices.add(
@@ -271,6 +273,8 @@ export async function applyJestProjectsDeterministic(
       undefined,
       undefined,
       keepTypesJest,
+      undefined,
+      plan.nodeBelowVitest5,
     );
     if (keepTypesJest) {
       notices.add(

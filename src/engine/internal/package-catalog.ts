@@ -41,6 +41,64 @@ export function vitestRangeMajor(range: string): number | null {
   return Number.isSafeInteger(major) ? major : null;
 }
 
+function lowestOfVersion(
+  text: string,
+  above: boolean,
+): readonly [number, number, number] | null {
+  const match =
+    /^v?(\d+)(?:\.(\d+|x|\*))?(?:\.(\d+|x|\*))?(?:-[0-9A-Za-z.-]+)?$/i.exec(
+      text,
+    );
+  if (match === null) return null;
+  const parts = [match[1], match[2], match[3]].map((part) =>
+    part === undefined || /^[x*]$/i.test(part) ? null : Number(part),
+  );
+  const [major, minor, patch] = parts as [number, number | null, number | null];
+  if (!above) return [major, minor ?? 0, patch ?? 0];
+  if (patch !== null && minor !== null) return [major, minor, patch + 1];
+  if (minor !== null) return [major, minor + 1, 0];
+  return [major + 1, 0, 0];
+}
+
+function compareTriples(
+  left: readonly [number, number, number],
+  right: readonly [number, number, number],
+): number {
+  return left[0] - right[0] || left[1] - right[1] || left[2] - right[2];
+}
+
+/**
+ * Lowest version an npm dependency range admits, or null when it cannot be
+ * read or admits any version (`*`, `x`, `latest`, a protocol such as
+ * `workspace:`). An alternative with only an upper bound starts at 0.0.0.
+ */
+export function rangeLowestVersion(
+  range: string,
+): readonly [number, number, number] | null {
+  let lowest: readonly [number, number, number] | null = null;
+  for (const alternative of range.split("||")) {
+    const trimmed = alternative.trim();
+    if (trimmed === "" || /^[x*]$/i.test(trimmed)) return null;
+    const hyphen = /^(\S+)\s+-\s+\S+$/.exec(trimmed);
+    const tokens =
+      hyphen !== null
+        ? [hyphen[1] ?? ""]
+        : trimmed.replace(/(>=|<=|>|<|=|\^|~)\s+/g, "$1").split(/\s+/);
+    let floor: readonly [number, number, number] = [0, 0, 0];
+    for (const token of tokens) {
+      const comparator = /^(>=|<=|>|<|=|\^|~)?(.+)$/.exec(token);
+      if (comparator === null) return null;
+      const operator = comparator[1] ?? "";
+      const version = lowestOfVersion(comparator[2] ?? "", operator === ">");
+      if (version === null) return null;
+      if (operator === "<" || operator === "<=") continue;
+      if (compareTriples(version, floor) > 0) floor = version;
+    }
+    if (lowest === null || compareTriples(floor, lowest) < 0) lowest = floor;
+  }
+  return lowest;
+}
+
 function vitestRangeAtFloor(range: string): string | null {
   const major = vitestRangeMajor(range);
   if (major === null) return null;

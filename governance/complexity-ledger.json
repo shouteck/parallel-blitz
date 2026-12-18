@@ -2,30 +2,30 @@
   "schema": "parallel-blitz/complexity@1",
   "totals": {
     "files": 55,
-    "lines": 24522,
-    "functions": 818,
-    "branches": 5897,
+    "lines": 24695,
+    "functions": 825,
+    "branches": 5951,
     "pipelineRules": 42,
     "branchesPerFunction": 7.21
   },
   "perFile": {
     "src/engine/index.ts": {
-      "lines": 204,
+      "lines": 208,
       "functions": 21,
       "branches": 0
     },
     "src/engine/internal/apply/common.ts": {
-      "lines": 166,
+      "lines": 170,
       "functions": 10,
       "branches": 37
     },
     "src/engine/internal/apply/package-json.ts": {
-      "lines": 577,
-      "functions": 7,
-      "branches": 156
+      "lines": 671,
+      "functions": 11,
+      "branches": 181
     },
     "src/engine/internal/apply/projects.ts": {
-      "lines": 309,
+      "lines": 313,
       "functions": 5,
       "branches": 52
     },
@@ -55,9 +55,9 @@
       "branches": 9
     },
     "src/engine/internal/deterministic.ts": {
-      "lines": 1140,
+      "lines": 1141,
       "functions": 23,
-      "branches": 238
+      "branches": 239
     },
     "src/engine/internal/eslint-jest-migration.ts": {
       "lines": 1175,
@@ -125,14 +125,14 @@
       "branches": 4
     },
     "src/engine/internal/package-catalog.ts": {
-      "lines": 189,
-      "functions": 8,
-      "branches": 50
+      "lines": 247,
+      "functions": 11,
+      "branches": 76
     },
     "src/engine/internal/plan.ts": {
-      "lines": 479,
+      "lines": 483,
       "functions": 8,
-      "branches": 98
+      "branches": 99
     },
     "src/engine/internal/planning/common.ts": {
       "lines": 611,
@@ -145,9 +145,9 @@
       "branches": 131
     },
     "src/engine/internal/planning/projects.ts": {
-      "lines": 362,
+      "lines": 366,
       "functions": 4,
-      "branches": 69
+      "branches": 70
     },
     "src/engine/internal/planning/reporters.ts": {
       "lines": 216,
@@ -295,14 +295,14 @@
     {
       "file": "src/engine/internal/apply/package-json.ts",
       "name": "rewritePackageJson",
-      "lines": 366,
-      "branches": 110
+      "lines": 381,
+      "branches": 118
     },
     {
       "file": "src/engine/internal/deterministic.ts",
       "name": "applyDeterministic",
-      "lines": 487,
-      "branches": 106
+      "lines": 491,
+      "branches": 107
     },
     {
       "file": "src/engine/internal/planning/common.ts",
@@ -325,8 +325,8 @@
     {
       "file": "src/engine/internal/plan.ts",
       "name": "planMigration",
-      "lines": 326,
-      "branches": 74
+      "lines": 330,
+      "branches": 75
     },
     {
       "file": "src/engine/internal/rules/imports.ts",
@@ -349,8 +349,8 @@
     {
       "file": "src/engine/internal/planning/projects.ts",
       "name": "planJestProjectsMigration",
-      "lines": 216,
-      "branches": 41
+      "lines": 220,
+      "branches": 42
     },
     {
       "file": "src/engine/internal/rules/isolate-modules.ts",
@@ -373,7 +373,7 @@
     {
       "file": "src/engine/internal/apply/projects.ts",
       "name": "applyJestProjectsDeterministic",
-      "lines": 192,
+      "lines": 196,
       "branches": 37
     }
   ]

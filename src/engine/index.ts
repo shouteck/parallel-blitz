@@ -49,7 +49,11 @@ export { workspaceVitestRange } from "./internal/package-catalog.js";
 
 export function planMigration(
   repoRoot: string,
-  options?: { ciCoverage?: boolean; minCiNodeMajor?: number },
+  options?: {
+    ciCoverage?: boolean;
+    minCiNodeMajor?: number;
+    nodeBelowVitest5?: string;
+  },
 ): Promise<Plan> {
   return planMigrationInternal(repoRoot, options);
 }
