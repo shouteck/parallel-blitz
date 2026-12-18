@@ -32,9 +32,9 @@ To try your build on a project: `node dist/cli/index.js <path to a Jest project>
 
   Copy a neighbouring one; they are short.
 
-- **Run `pnpm verify`** and put its last line in the pull request.
+- **Run `pnpm verify`** and put its last line in the pull request. While you work, run one check with `pnpm build && pnpm exec vitest run --config vitest.verify.config.mjs <path to check.mjs>` (checks run against `dist/`, so rebuild after editing `src/`). A check that installs packages or runs a real test suite goes in the `integration` list in `vitest.verify.config.mjs`.
 
-Adding, changing or removing a **migration rule** takes a few more steps (a registry entry and an admission report that measures the rule on real repositories). They are in [docs/adding-a-rule.md](docs/adding-a-rule.md).
+Adding, changing or removing a **migration rule** takes a few more steps (a registry entry and an admission report that measures the rule on real repositories). They are in [docs/adding-a-rule.md](docs/adding-a-rule.md). Changes outside `src/engine/` (the CLI, runner and verifier) don't need an admission report.
 
 ## How we test
 
