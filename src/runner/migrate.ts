@@ -51,6 +51,7 @@ import {
 import type { PackageManager } from "./package-manager.js";
 import {
   assertCiNodeVersionsInScope,
+  assertRuntimeNodeForVitest,
   assertCleanWorktree,
   assertRepositoryRoot,
   assertRuntimeNode,
@@ -495,6 +496,7 @@ export async function runMigration(opts: MigrateInput): Promise<RunReport> {
     ...(minCiNodeMajor === undefined ? {} : { minCiNodeMajor }),
     ...(vitest4Node === null ? {} : { nodeBelowVitest5: vitest4Node }),
   };
+  assertRuntimeNodeForVitest(root, node18PlanOption);
   let plannedMigration = await planMigration(
     root,
     ciCoverageRequested

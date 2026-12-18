@@ -7,7 +7,10 @@ import {
   applyDeterministic,
   planMigration,
 } from "../../../dist/engine/index.js";
-import { nodeBelowVitest5 } from "../../../dist/runner/preflight.js";
+import {
+  assertRuntimeNodeForVitest,
+  nodeBelowVitest5,
+} from "../../../dist/runner/preflight.js";
 
 // Which Vitest the migration installs: a workspace catalog or declared range
 // wins, Node 18 CI pins 3.1.4, and otherwise Vitest 5.1.2 unless a Node
@@ -75,12 +78,21 @@ async function migrateCatalogPackage(name, catalogVitest, options = {}) {
   ).devDependencies;
 }
 
-// The Node fact the CLI passes to the plan, from CI node-version entries, the
-// version the repository states and the Node running the CLI.
-async function nodeFact(name, ciSpecs, runtime = "24.1.0", extra = {}) {
+// The Node fact the CLI passes to the plan, from CI node-version entries and
+// the version the repository states; never from the Node running the CLI.
+async function nodeFact(name, ciSpecs, extra = {}) {
   const root = path.join(base, `node-${name}`);
   writeJestPackage(root, {}, extra);
-  return nodeBelowVitest5(root, ciSpecs, runtime);
+  return nodeBelowVitest5(root, ciSpecs);
+}
+
+function runtimeRefusal(root, node, version) {
+  try {
+    assertRuntimeNodeForVitest(root, node, version);
+    return null;
+  } catch (error) {
+    return error instanceof Error ? error.message : String(error);
+  }
 }
 
 let base;
@@ -123,21 +135,17 @@ test("vitest5-selection: an explicit Node 22 below 22.12 holds Vitest 4", async 
     "CI node-version 22.11.0",
   );
   assert.equal(
-    await nodeFact("engines22-11", [], "24.1.0", {
+    await nodeFact("engines22-11", [], {
       engines: { node: ">=22.0.0 <22.12" },
     }),
     "engines.node >=22.0.0 <22.12",
-  );
-  assert.equal(
-    await nodeFact("runtime20", [], "20.19.0"),
-    "the Node running parallel-blitz (v20.19.0)",
   );
 });
 
 test("vitest5-selection: a bare Node 22 counts as 22.12 or newer", async () => {
   assert.equal(await nodeFact("ci22", ["22", "22.x", "24"]), null);
   assert.equal(
-    await nodeFact("engines22", [], "24.1.0", {
+    await nodeFact("engines22", [], {
       engines: { node: "^22.12.0 || >=24" },
     }),
     null,
@@ -174,4 +182,41 @@ test("vitest5-selection: an existing vite 6.4+ is kept and no peer is added", as
   const deps = await migrate("vite7", { vite: "^7.0.0" });
   assert.equal(deps.vitest, "^5.1.2");
   assert.equal(deps.vite, "^7.0.0");
+});
+
+test("vitest5-selection: the vite peer follows the package's range prefix", async () => {
+  const root = path.join(base, "exact");
+  writeJestPackage(root);
+  const manifest = JSON.parse(
+    fs.readFileSync(path.join(root, "package.json"), "utf8"),
+  );
+  for (const name of Object.keys(manifest.devDependencies)) {
+    manifest.devDependencies[name] = manifest.devDependencies[name].replace(
+      /^\^/,
+      "",
+    );
+  }
+  writeJson(path.join(root, "package.json"), manifest);
+  const plan = await planMigration(root);
+  await applyDeterministic(root, plan);
+  const deps = JSON.parse(
+    fs.readFileSync(path.join(root, "package.json"), "utf8"),
+  ).devDependencies;
+  assert.equal(deps.vitest, "5.1.2");
+  assert.equal(deps.vite, "8.4.4");
+});
+
+test("vitest5-selection: Vitest 5 on an older running Node stops in preflight", () => {
+  const root = path.join(base, "runtime");
+  writeJestPackage(root);
+  assert.equal(
+    runtimeRefusal(root, {}, "20.19.0"),
+    "This project gets Vitest 5.1.2, which needs Node ^22.12.0 || ^24.0.0 || >=26.0.0; you are running Node 20.19.0.",
+  );
+  assert.equal(runtimeRefusal(root, {}, "22.12.0"), null);
+  assert.equal(
+    runtimeRefusal(root, { nodeBelowVitest5: "CI node-version 20" }, "20.19.0"),
+    null,
+    "a project held on Vitest 4 was refused",
+  );
 });

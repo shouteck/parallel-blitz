@@ -2,7 +2,7 @@
   "schema": "parallel-blitz/complexity@1",
   "totals": {
     "files": 55,
-    "lines": 24695,
+    "lines": 24704,
     "functions": 825,
     "branches": 5951,
     "pipelineRules": 42,
@@ -10,7 +10,7 @@
   },
   "perFile": {
     "src/engine/index.ts": {
-      "lines": 208,
+      "lines": 213,
       "functions": 21,
       "branches": 0
     },
@@ -20,7 +20,7 @@
       "branches": 37
     },
     "src/engine/internal/apply/package-json.ts": {
-      "lines": 671,
+      "lines": 675,
       "functions": 11,
       "branches": 181
     },
@@ -295,7 +295,7 @@
     {
       "file": "src/engine/internal/apply/package-json.ts",
       "name": "rewritePackageJson",
-      "lines": 381,
+      "lines": 385,
       "branches": 118
     },
     {

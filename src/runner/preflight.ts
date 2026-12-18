@@ -5,11 +5,12 @@ import { parse } from "yaml";
 
 import type { Exec } from "../contracts/index.js";
 import { Refusal } from "../contracts/index.js";
+import { migrationVitestRange } from "../engine/index.js";
 import { gitArgs, gitEnv, scrubEnv } from "../security/index.js";
 
 import { commandsFromText } from "./ci-commands.js";
 import { insideRepo } from "./paths.js";
-import { nodeRangeFloor } from "./node-range.js";
+import { nodeRangeAccepts, nodeRangeFloor } from "./node-range.js";
 import { readStatedNode, statedNodeProblem } from "./stated-node.js";
 import { PARALLEL_BLITZ_VERSION } from "./version.js";
 
@@ -732,14 +733,14 @@ function nodeFloorBelowVitest5(text: string): boolean {
 }
 
 /**
- * The first Node version below 22.12 among the CI node-version entries, the
- * version the repository states (engines.node, .nvmrc or .node-version) and
- * the Node running parallel-blitz, with where it was read; null when none is.
+ * The first Node version below 22.12 among the CI node-version entries and
+ * the version the repository states (engines.node, .nvmrc or .node-version),
+ * with where it was read; null when none is. The Node running parallel-blitz
+ * is not a source: the migration's output depends only on the repository.
  */
 export async function nodeBelowVitest5(
   repoRoot: string,
   ciSpecs: readonly string[],
-  version: string = process.versions.node,
 ): Promise<string | null> {
   for (const spec of ciSpecs) {
     if (nodeFloorBelowVitest5(spec)) return `CI node-version ${spec}`;
@@ -748,10 +749,32 @@ export async function nodeBelowVitest5(
   if (stated !== null && nodeFloorBelowVitest5(stated.text)) {
     return `${stated.source} ${stated.text}`;
   }
-  if (nodeFloorBelowVitest5(version)) {
-    return `the Node running parallel-blitz (v${version})`;
-  }
   return null;
+}
+
+// engines.node of vitest@5.1.2.
+const VITEST5_NODE_RANGE = "^22.12.0 || ^24.0.0 || >=26.0.0";
+
+/**
+ * Stops when the Vitest this migration installs needs a newer Node than the
+ * one running parallel-blitz, which installs it and runs the suite.
+ */
+export function assertRuntimeNodeForVitest(
+  root: string,
+  node: {
+    readonly minCiNodeMajor?: number;
+    readonly nodeBelowVitest5?: string;
+  },
+  version: string = process.versions.node,
+): void {
+  const vitest = migrationVitestRange(root, node);
+  if (vitest.major === null || vitest.major < 5) return;
+  if (nodeRangeAccepts(VITEST5_NODE_RANGE, version) !== false) return;
+  const installed = vitest.resolvedRange.replace(/^[\^~=v]+/, "");
+  throw new Refusal(
+    "out-of-scope",
+    `This project gets Vitest ${installed}, which needs Node ${VITEST5_NODE_RANGE}; you are running Node ${version}.`,
+  );
 }
 
 function dependencyDeclared(manifest: unknown, name: string): boolean {

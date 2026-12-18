@@ -612,7 +612,11 @@ export function rewritePackageJson(
     }
     if (addVitePeer) {
       // Vitest 5 takes vite as a required peer instead of a dependency.
-      setDependencyInOrder(devDependencies, "vite", `^${VITE_PEER_VERSION}`);
+      setDependencyInOrder(
+        devDependencies,
+        "vite",
+        engineVersion(VITE_PEER_VERSION),
+      );
     }
     if (coverageProvider !== null) {
       const coverageDependency = `@vitest/coverage-${coverageProvider}`;
