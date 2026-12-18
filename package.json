@@ -39,6 +39,7 @@
     "deps": "dependency-cruiser src --config .dependency-cruiser.cjs",
     "migration:gate0": "node scripts/migration-gate0.mjs",
     "migration:workspace-config": "node scripts/generate-workspace-configs.mjs",
+    "check": "pnpm build && vitest run --config vitest.verify.config.mjs",
     "verify": "node scripts/verify.mjs",
     "test": "node scripts/verify.mjs",
     "governance:admission": "node scripts/governance/admission.mjs",

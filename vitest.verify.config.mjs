@@ -7,7 +7,8 @@ const root = path.dirname(fileURLToPath(import.meta.url));
 const escapedRoot = root.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 // Checks that install packages or run real test suites. They run in their own
-// processes with no time limit; everything else shares worker threads.
+// processes with no time limit; everything else shares worker threads. Add a
+// new check here when it installs packages or runs a real test suite.
 const integration = [
   "verification/engine/computed-config/check.mjs",
   "verification/engine/jest-fn-global/check.mjs",
