@@ -35,7 +35,7 @@
     "prepare": "npm run build",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "eslint .",
-    "format:check": "prettier --check .",
+    "format:check": "prettier --check --cache .",
     "deps": "dependency-cruiser src --config .dependency-cruiser.cjs",
     "migration:gate0": "node scripts/migration-gate0.mjs",
     "migration:workspace-config": "node scripts/generate-workspace-configs.mjs",
