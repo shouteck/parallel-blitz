@@ -2,11 +2,11 @@
   "schema": "parallel-blitz/complexity@1",
   "totals": {
     "files": 55,
-    "lines": 24469,
+    "lines": 24476,
     "functions": 817,
-    "branches": 5886,
+    "branches": 5894,
     "pipelineRules": 42,
-    "branchesPerFunction": 7.2
+    "branchesPerFunction": 7.21
   },
   "perFile": {
     "src/engine/index.ts": {
@@ -210,9 +210,9 @@
       "branches": 292
     },
     "src/engine/internal/rules/require-actual.ts": {
-      "lines": 678,
+      "lines": 685,
       "functions": 25,
-      "branches": 142
+      "branches": 150
     },
     "src/engine/internal/rules/require-imports.ts": {
       "lines": 422,
@@ -361,7 +361,7 @@
     {
       "file": "src/engine/internal/rules/require-actual.ts",
       "name": "rewriteSyncRequireActualViaBeforeAll",
-      "lines": 186,
+      "lines": 177,
       "branches": 41
     },
     {

@@ -152,17 +152,33 @@ function outerTopLevelHelperFunction(path: any): any {
   return null;
 }
 
-function sanitizeActualSpecifier(specifier: string): string {
-  const sanitized = specifier.replace(/[^A-Za-z0-9_$]/g, "_");
-  return sanitized.length === 0 ? "module" : sanitized;
+// The variable is named after the module's file (or package) name, so
+// '../../jest.config.js' becomes actualJestConfig and 'fs' becomes actualFs.
+// An index file takes its folder's name.
+// https://vitest.dev/api/vi.html#vi-importactual
+function actualNameStem(specifier: string): string {
+  const segments = specifier
+    .split("/")
+    .filter((segment) => segment !== "" && segment !== "." && segment !== "..");
+  let stem = segments.at(-1) ?? "";
+  if (/^index(\.[^.]+)?$/.test(stem) && segments.length > 1) {
+    stem = segments.at(-2) ?? stem;
+  }
+  if (segments.length > 1 || specifier.startsWith(".")) {
+    stem = stem.replace(/\.[cm]?[jt]sx?$|\.json$/, "");
+  }
+  const words = stem.split(/[^A-Za-z0-9]+/).filter((word) => word !== "");
+  const pascal = words
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join("");
+  return pascal === "" ? "Module" : pascal;
 }
 
 function freshSyncActualName(
   usedNames: Set<string>,
   specifier: string,
-  prefix = "__actual",
 ): string {
-  const base = `${prefix}_${sanitizeActualSpecifier(specifier)}`;
+  const base = `actual${actualNameStem(specifier)}`;
   for (let suffix = 0; ; suffix += 1) {
     const candidate = suffix === 0 ? base : `${base}${String(suffix)}`;
     if (!usedNames.has(candidate)) {
@@ -504,7 +520,6 @@ export function rewriteSyncRequireActualViaBeforeAll(
   interface ActualGroup {
     readonly body: any[];
     readonly programGroup: boolean;
-    readonly namePrefix: string;
     readonly specifiers: Map<string, ActualUse>;
   }
   const groups = new Map<any, ActualGroup>();
@@ -530,14 +545,12 @@ export function rewriteSyncRequireActualViaBeforeAll(
     let key: any;
     let body: any[];
     let programGroup: boolean;
-    let namePrefix: string;
     if (outerTestCallback === null) {
       if (!hasTopLevelTestEntry) return;
       if (outerTopLevelHelperFunction(innermostFunction) === null) return;
       key = helperProgramKey;
       body = program.body;
       programGroup = true;
-      namePrefix = "__pb_actual";
     } else {
       const describeCallback = outerDescribeCallback(innermostFunction);
       const describeBody = describeCallback?.node?.body;
@@ -550,7 +563,6 @@ export function rewriteSyncRequireActualViaBeforeAll(
       programGroup = describeCallback === null;
       key = programGroup ? program : describeBody;
       body = programGroup ? program.body : describeBody.body;
-      namePrefix = "__actual";
     }
     if (dynamicModuleRegistry) {
       refuseOnce(ctx, REFUSE_ACTUAL_PRELOAD_MODULE_RESET);
@@ -570,7 +582,6 @@ export function rewriteSyncRequireActualViaBeforeAll(
       group = {
         body,
         programGroup,
-        namePrefix,
         specifiers: new Map<string, ActualUse>(),
       };
       groups.set(key, group);
@@ -609,11 +620,7 @@ export function rewriteSyncRequireActualViaBeforeAll(
     const declarationsToInsert: any[] = [];
     const hooksToInsert: any[] = [];
     for (const use of group.specifiers.values()) {
-      const name = freshSyncActualName(
-        usedNames,
-        use.specifier,
-        group.namePrefix,
-      );
+      const name = freshSyncActualName(usedNames, use.specifier);
       const type = syncActualType(
         use.specifier,
         use.explicitType,
