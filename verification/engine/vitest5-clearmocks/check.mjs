@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
 import { test, beforeAll, afterAll } from "vitest";
+import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import {
   applyDeterministic,
   discoverWorkspacePackages,
@@ -109,7 +111,88 @@ async function workspacePackageConfig(name, vitestRange, clearMocks) {
   return generatePackageVitestConfig(app);
 }
 
+// Jest projects run only from the workspace root, where no workspace range
+// applies, so their Vitest major comes from VITEST_VERSION. A child process
+// loads the built engine with VITEST_VERSION patched to 5.0.0 and migrates a
+// root-owned projects workspace; it prints the per-project config.
+const engineIndex = pathToFileURL(
+  path.resolve(
+    path.dirname(fileURLToPath(import.meta.url)),
+    "../../../dist/engine/index.js",
+  ),
+).href;
+
+const PATCH_HOOKS = `export async function load(url, context, nextLoad) {
+  const result = await nextLoad(url, context);
+  if (!url.endsWith("/dist/engine/internal/apply/common.js")) return result;
+  const source = String(result.source);
+  const patched = source.replace(/VITEST_VERSION = "[^"]+"/, 'VITEST_VERSION = "5.0.0"');
+  if (patched === source) throw new Error("VITEST_VERSION not found in common.js");
+  return { ...result, source: patched };
+}
+`;
+
+const MIGRATE_PROJECTS = `const { applyDeterministic, planMigration } = await import(${JSON.stringify(engineIndex)});
+const root = process.argv[2];
+const plan = await planMigration(root);
+await applyDeterministic(root, plan);
+`;
+
+function projectsWithVitest5() {
+  const root = path.join(base, "projects-v5");
+  fs.mkdirSync(path.join(root, "packages/a"), { recursive: true });
+  fs.writeFileSync(
+    path.join(root, "pnpm-workspace.yaml"),
+    "packages:\n  - packages/*\n",
+  );
+  writeJestPackage(root, "projects-v5", false);
+  fs.writeFileSync(
+    path.join(root, "jest.config.js"),
+    'export default { projects: ["<rootDir>/packages/a"] };\n',
+  );
+  writeJson(path.join(root, "packages/a/package.json"), {
+    name: "a",
+    private: true,
+  });
+  fs.writeFileSync(
+    path.join(root, "packages/a/jest.config.js"),
+    jestConfigSource(false),
+  );
+  fs.renameSync(path.join(root, "test"), path.join(root, "packages/a/test"));
+  const scripts = path.join(base, "projects-v5-scripts");
+  fs.mkdirSync(scripts, { recursive: true });
+  fs.writeFileSync(path.join(scripts, "hooks.mjs"), PATCH_HOOKS);
+  fs.writeFileSync(
+    path.join(scripts, "register.mjs"),
+    'import { register } from "node:module";\nregister("./hooks.mjs", import.meta.url);\n',
+  );
+  fs.writeFileSync(path.join(scripts, "migrate.mjs"), MIGRATE_PROJECTS);
+  const result = spawnSync(
+    process.execPath,
+    [
+      "--import",
+      pathToFileURL(path.join(scripts, "register.mjs")).href,
+      path.join(scripts, "migrate.mjs"),
+      root,
+    ],
+    { encoding: "utf8" },
+  );
+  assert.equal(
+    result.status,
+    0,
+    `projects migration failed:\n${result.stdout}\n${result.stderr}`,
+  );
+  return {
+    pkg: JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8")),
+    config: fs.readFileSync(
+      path.join(root, "packages/a/vitest.config.mjs"),
+      "utf8",
+    ),
+  };
+}
+
 let base;
+let projectsV5;
 let v5;
 let v5Cleared;
 let v4;
@@ -133,6 +216,7 @@ beforeAll(async () => {
     true,
   );
   workspaceV4 = await workspacePackageConfig("ws-v4", "^4.1.12", false);
+  projectsV5 = projectsWithVitest5();
 });
 
 afterAll(() => {
@@ -194,5 +278,13 @@ test("vitest5-clearmocks: the workspace writer writes no clearMocks line for Vit
   assert.ok(
     !workspaceV4.includes("clearMocks"),
     `unexpected clearMocks:\n${workspaceV4}`,
+  );
+});
+
+test("vitest5-clearmocks: a Jest project config gets clearMocks: false for Vitest 5", () => {
+  assert.equal(projectsV5.pkg.devDependencies?.vitest, "5.0.0");
+  assert.ok(
+    projectsV5.config.includes("    clearMocks: false,\n"),
+    `expected clearMocks: false:\n${projectsV5.config}`,
   );
 });

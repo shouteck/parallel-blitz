@@ -19,7 +19,7 @@ import {
   quote,
 } from "./common.js";
 import { generateVitestConfig } from "./vitest-config.js";
-import { rewritePackageJson } from "./package-json.js";
+import { migrationVitestRange, rewritePackageJson } from "./package-json.js";
 import { rewriteTsconfigTypes } from "./tsconfig-types.js";
 
 function projectConfigForRender(config: JestConfigInfo): JestConfigInfo {
@@ -154,6 +154,7 @@ export async function applyJestProjectsDeterministic(
     }
   }
 
+  const vitestMajor = migrationVitestRange(repoRoot, plan.minCiNodeMajor).major;
   const projectConfigs: JestConfigInfo[] = [];
   for (const project of plan.jestProjects ?? []) {
     if (project.kind !== "directory") continue;
@@ -182,6 +183,7 @@ export async function applyJestProjectsDeterministic(
         false,
         {},
         true,
+        vitestMajor,
       );
       if (await writeTextIfChanged(outputPath, contents)) {
         codemod.add(project.vitestConfigPath);

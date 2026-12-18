@@ -2,11 +2,11 @@
   "schema": "parallel-blitz/complexity@1",
   "totals": {
     "files": 55,
-    "lines": 24484,
-    "functions": 817,
-    "branches": 5898,
+    "lines": 24522,
+    "functions": 818,
+    "branches": 5897,
     "pipelineRules": 42,
-    "branchesPerFunction": 7.22
+    "branchesPerFunction": 7.21
   },
   "perFile": {
     "src/engine/index.ts": {
@@ -20,12 +20,12 @@
       "branches": 37
     },
     "src/engine/internal/apply/package-json.ts": {
-      "lines": 530,
-      "functions": 6,
-      "branches": 154
+      "lines": 577,
+      "functions": 7,
+      "branches": 156
     },
     "src/engine/internal/apply/projects.ts": {
-      "lines": 307,
+      "lines": 309,
       "functions": 5,
       "branches": 52
     },
@@ -55,9 +55,9 @@
       "branches": 9
     },
     "src/engine/internal/deterministic.ts": {
-      "lines": 1151,
+      "lines": 1140,
       "functions": 23,
-      "branches": 241
+      "branches": 238
     },
     "src/engine/internal/eslint-jest-migration.ts": {
       "lines": 1175,
@@ -295,8 +295,8 @@
     {
       "file": "src/engine/internal/apply/package-json.ts",
       "name": "rewritePackageJson",
-      "lines": 368,
-      "branches": 115
+      "lines": 366,
+      "branches": 110
     },
     {
       "file": "src/engine/internal/deterministic.ts",
@@ -373,7 +373,7 @@
     {
       "file": "src/engine/internal/apply/projects.ts",
       "name": "applyJestProjectsDeterministic",
-      "lines": 190,
+      "lines": 192,
       "branches": 37
     }
   ]
