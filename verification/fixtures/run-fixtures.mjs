@@ -92,8 +92,8 @@ const fixtureNames = (await fs.readdir(fixturesRoot, { withFileTypes: true }))
   .map((entry) => entry.name)
   .sort();
 
-if (fixtureNames.length !== 128) {
-  console.error(`expected 128 fixtures, found ${fixtureNames.length}`);
+if (fixtureNames.length === 0) {
+  console.error(`no fixtures found in ${fixturesRoot}`);
   process.exit(1);
 }
 

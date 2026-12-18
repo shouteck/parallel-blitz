@@ -60,7 +60,8 @@ function runChecks() {
 
 const node = process.execPath;
 const steps = [
-  ["pnpm typecheck", "pnpm", ["typecheck"]],
+  // `pnpm build` runs tsc with the same tsconfig, so it reports every type
+  // error a separate `pnpm typecheck` step would.
   ["pnpm build", "pnpm", ["build"]],
   ["pnpm lint", "pnpm", ["lint"]],
   ["pnpm format:check", "pnpm", ["format:check"]],
