@@ -245,7 +245,7 @@ Implementation notes:
 
 - **Engine hooks.** `TransformOptions.ruleTrace`, `disabledRules` and `ruleOrder` are observation, ablation and reordering hooks; `communityRules` is the opt-in rule-pack hook. When none is set, the pipeline runs exactly as before. `verification/engine/rule-trace/check.mjs` locks that, and the instrumentation's own admission run showed a blast radius of 0 across all 839 corpus files.
 - **Builds.** `--base` and `--candidate` refs are built once into `~/.cache/parallel-blitz/builds/<sha>` as detached worktrees. Base measurements are cached per engine commit and corpus hash.
-- **Cost.** Measurements run in worker threads. An admission run takes about 2–3 minutes on an M1 Air. It is a heavy job, so on shared machines run it through the heavy-job lock.
+- **Cost.** Measurements run in worker threads. An admission run takes about 2–3 minutes on an M1 Air and uses every core.
 - **Scope of measurement.** Measurements use `transformTestSourceForCheck` with the same options for every build. Rules that depend on repository facts (for example default-import mock exposure) fire less here than in a full run. See section 9.
 
 ## 8. Baseline (2026-12-18, engine 9d025ac plus instrumentation)

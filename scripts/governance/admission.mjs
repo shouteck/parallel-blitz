@@ -19,7 +19,7 @@
 //   --out         where report.md, report.json and changes.diff go (default
 //                 governance-report/ in the current directory)
 //
-// Run it through the heavy-job lock on shared machines; it uses every core.
+// It uses every core.
 import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdtempSync, promises as fs } from "node:fs";
