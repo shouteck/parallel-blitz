@@ -17,6 +17,7 @@ import {
   packageJsonHasDependency,
   planUsesJsdomEnvironmentDocblock,
   quote,
+  testFilesCallEach,
 } from "./common.js";
 import { generateVitestConfig } from "./vitest-config.js";
 import { migrationVitestRange, rewritePackageJson } from "./package-json.js";
@@ -184,6 +185,12 @@ export async function applyJestProjectsDeterministic(
         {},
         true,
         vitestMajor,
+        await testFilesCallEach(
+          repoRoot,
+          plan.editable.tests.filter((file) =>
+            file.startsWith(`${project.directory}/`),
+          ),
+        ),
       );
       if (await writeTextIfChanged(outputPath, contents)) {
         codemod.add(project.vitestConfigPath);

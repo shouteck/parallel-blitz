@@ -2,9 +2,9 @@
   "schema": "parallel-blitz/complexity@1",
   "totals": {
     "files": 55,
-    "lines": 24722,
-    "functions": 825,
-    "branches": 5955,
+    "lines": 24773,
+    "functions": 826,
+    "branches": 5965,
     "pipelineRules": 42,
     "branchesPerFunction": 7.22
   },
@@ -15,9 +15,9 @@
       "branches": 0
     },
     "src/engine/internal/apply/common.ts": {
-      "lines": 170,
-      "functions": 10,
-      "branches": 37
+      "lines": 190,
+      "functions": 11,
+      "branches": 40
     },
     "src/engine/internal/apply/package-json.ts": {
       "lines": 689,
@@ -25,7 +25,7 @@
       "branches": 184
     },
     "src/engine/internal/apply/projects.ts": {
-      "lines": 313,
+      "lines": 320,
       "functions": 5,
       "branches": 52
     },
@@ -40,9 +40,9 @@
       "branches": 14
     },
     "src/engine/internal/apply/vitest-config.ts": {
-      "lines": 327,
+      "lines": 332,
       "functions": 2,
-      "branches": 86
+      "branches": 89
     },
     "src/engine/internal/coverage-settings.ts": {
       "lines": 260,
@@ -55,7 +55,7 @@
       "branches": 9
     },
     "src/engine/internal/deterministic.ts": {
-      "lines": 1145,
+      "lines": 1147,
       "functions": 23,
       "branches": 240
     },
@@ -275,9 +275,9 @@
       "branches": 116
     },
     "src/engine/internal/workspace-config.ts": {
-      "lines": 1644,
+      "lines": 1661,
       "functions": 67,
-      "branches": 332
+      "branches": 336
     },
     "src/engine/internal/writable-imports.ts": {
       "lines": 544,
@@ -301,7 +301,7 @@
     {
       "file": "src/engine/internal/deterministic.ts",
       "name": "applyDeterministic",
-      "lines": 495,
+      "lines": 496,
       "branches": 108
     },
     {
@@ -313,8 +313,8 @@
     {
       "file": "src/engine/internal/apply/vitest-config.ts",
       "name": "generateVitestConfig",
-      "lines": 290,
-      "branches": 79
+      "lines": 295,
+      "branches": 82
     },
     {
       "file": "src/engine/internal/rules/require-mock.ts",
@@ -373,7 +373,7 @@
     {
       "file": "src/engine/internal/apply/projects.ts",
       "name": "applyJestProjectsDeterministic",
-      "lines": 196,
+      "lines": 202,
       "branches": 37
     }
   ]

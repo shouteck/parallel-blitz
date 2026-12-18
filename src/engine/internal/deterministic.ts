@@ -88,6 +88,7 @@ import {
   packageJsonHasDependency,
   planUsesJsdomEnvironmentDocblock,
   scriptKindFor,
+  testFilesCallEach,
 } from "./apply/common.js";
 import {
   collectRepoBuiltinImportFacts,
@@ -1022,6 +1023,7 @@ export async function applyDeterministic(
       directoryAliases,
       explicitGlobals,
       plannedVitestMajor(repoRoot, plan),
+      await testFilesCallEach(repoRoot, plan.editable.tests),
     );
     if (await writeTextIfChanged(vitestConfigPath, vitestConfig)) {
       codemod.add("vitest.config.mjs");

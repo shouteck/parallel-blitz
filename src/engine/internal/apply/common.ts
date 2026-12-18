@@ -10,6 +10,26 @@ export const VITEST_V4_VERSION = "4.1.12";
 /** Vitest 5 needs `vite` as a peer; added when the project has none. */
 export const VITE_PEER_VERSION = "8.4.4";
 
+// test/it/describe (with Jest's f/x aliases and chained modifiers such as
+// .only or .skip) followed by .each or .for, in call or tagged-template form.
+const EACH_TITLE_CALL =
+  /\b(?:[fx]?(?:it|describe)|x?test)(?:\s*\.\s*(?:only|skip|concurrent|sequential|shuffle|fails|todo))*\s*\.\s*(?:each|for)\s*[(`]/u;
+
+/**
+ * Whether any of the test files calls .each or .for on test, it or describe.
+ * Their titles interpolate row values, which Vitest 5 truncates by default.
+ */
+export async function testFilesCallEach(
+  root: string,
+  files: readonly string[],
+): Promise<boolean> {
+  for (const file of files) {
+    const source = await readTextIfExists(path.join(root, file));
+    if (source !== null && EACH_TITLE_CALL.test(source)) return true;
+  }
+  return false;
+}
+
 export function quote(value: string): string {
   return JSON.stringify(value);
 }

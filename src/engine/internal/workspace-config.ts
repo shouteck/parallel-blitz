@@ -7,10 +7,12 @@ import picomatch from "picomatch";
 import ts from "typescript";
 
 import {
+  listFilesRecursive,
   readTextIfExists,
   toPosixPath,
   writeTextIfChanged,
 } from "./fs-utils.js";
+import { testFilesCallEach } from "./apply/common.js";
 import {
   normalizeWorkspacePattern,
   pnpmWorkspacePackagePatterns,
@@ -1373,6 +1375,21 @@ export async function generatePackageVitestConfig(
   } else if (vitestMajor !== null && vitestMajor >= 5) {
     // Vitest 5 clears mocks before every test by default; Jest does not.
     lines.push("    clearMocks: false,");
+  }
+  if (
+    vitestMajor !== null &&
+    vitestMajor >= 5 &&
+    (await testFilesCallEach(
+      pkg.absDir,
+      (await listFilesRecursive(pkg.absDir)).filter(
+        (file) =>
+          include.some((pattern) => globMatcher(pattern)(file)) &&
+          !exclude.some((pattern) => globMatcher(pattern)(file)),
+      ),
+    ))
+  ) {
+    // Jest interpolates .each title values in full; Vitest 5 cuts them at 40.
+    lines.push("    taskTitleValueFormatTruncate: 0,");
   }
   pushWorkerPoolConstraint(
     lines,
