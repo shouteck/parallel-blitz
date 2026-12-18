@@ -35,20 +35,33 @@ function usage(): string {
   return `Usage: parallel-blitz [dir] [options]
        parallel-blitz verify [dir]
 
-Migrates the Jest tests in dir (default: the current directory) to Vitest and
-checks the result with six gates. Run it in a clean git checkout; the change is
-left in your working tree. In a monorepo, point it at a package.
+Migrates the Jest tests in a project to Vitest and checks the result with six
+gates. Run it in a clean git checkout; the change is left in your working tree.
 
 Commands:
-  verify          re-check the gates after your own fixes
+  (none)          migrate the project in dir and check the result
+  verify          check the result again after you fix something
+
+Arguments:
+  dir             the project folder (default: the current folder);
+                  in a monorepo, one package, such as packages/core
 
 Options:
-  --pr            commit to a branch and open a pull request (uses
-                  GITHUB_TOKEN, or your gh login)
-  --rules <file>  also run a community rule pack (marked uncertified)
+  --pr            commit to a new branch and open a pull request
+                  (uses GITHUB_TOKEN, or your gh login)
+  --rules <file>  also apply a community rule pack (the run is marked
+                  uncertified)
   --json          print the full report as JSON
   -h, --help      show this help
   -v, --version   print the version
+
+Examples:
+  npx github:shouteck/parallel-blitz
+      migrate the project in the current folder
+  npx github:shouteck/parallel-blitz packages/core --pr
+      migrate one monorepo package and open a pull request
+  npx github:shouteck/parallel-blitz verify
+      check the result again after your fixes
 `;
 }
 

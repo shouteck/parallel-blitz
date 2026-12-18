@@ -418319,7 +418319,17 @@ function snapshotSummary(json) {
   ]);
   if (added === undefined || updated === undefined || unmatched === undefined)
     return null;
-  return { added, updated, unmatched };
+  const matched = numberField$1(nested, [
+    "numMatchedSnapshots",
+    "matched",
+    "matchedSnapshots",
+  ]);
+  return {
+    added,
+    updated,
+    unmatched,
+    ...(matched === undefined ? {} : { matched }),
+  };
 }
 async function readVitestProjects(file) {
   try {
@@ -419014,10 +419024,15 @@ async function checkGates(input) {
       pass: snapshotProblems.length === 0,
       detail:
         snapshotProblems.length === 0
-          ? "no snapshots added, updated or unmatched; updates disabled"
+          ? snapshotPassDetail(snapshots?.matched)
           : snapshotProblems.slice(0, 10).join("; "),
     },
   ];
+}
+function snapshotPassDetail(matched) {
+  if (matched === 0) return "the suite has no snapshots; updates disabled";
+  const prefix = matched === undefined ? "" : `${String(matched)} matched; `;
+  return `${prefix}no snapshots added, updated or unmatched; updates disabled`;
 }
 function withoutKeys(rows, keys) {
   if (keys.size === 0) return rows;
@@ -420343,10 +420358,14 @@ function passedGateDetail(report, evidence, row) {
     }
     case "typecheck-ratchet":
       return "0 errors";
-    case "snapshots":
-      return /no snapshots/i.test(row.detail)
-        ? "the suite has no snapshots"
-        : "snapshots unchanged";
+    case "snapshots": {
+      if (row.detail.startsWith("the suite has no snapshots"))
+        return "the suite has no snapshots";
+      const matched = /^(\d+) matched;/.exec(row.detail)?.[1];
+      return matched === undefined
+        ? "snapshots unchanged"
+        : `${matched}/${matched} match`;
+    }
   }
 }
 const GATE_ROWS = [
@@ -420962,7 +420981,23 @@ async function pushBranch(input) {
   if (!output.includes("non-fast-forward") && !output.includes("fetch first")) {
     throw gitFailure(baseArgs, first);
   }
-  const forced = await attempt(["--force-with-lease"]);
+  // A rerun replaces the branch an earlier run pushed. The checkout has no
+  // remote-tracking ref for it, so a bare --force-with-lease is rejected as
+  // stale: read the branch's current commit and lease against that.
+  const lsRemoteArgs = ["ls-remote", input.remoteUrl, `refs/heads/${BRANCH}`];
+  const remote = await runGit(
+    input.repoRoot,
+    input.exec,
+    pushEnv,
+    lsRemoteArgs,
+  );
+  if (remote.code !== 0 || remote.timedOut)
+    throw gitFailure(lsRemoteArgs, remote);
+  const remoteSha = /^([0-9a-f]{40,64})\s/m.exec(remote.stdout)?.[1];
+  if (remoteSha === undefined) throw gitFailure(baseArgs, first);
+  const forced = await attempt([
+    `--force-with-lease=refs/heads/${BRANCH}:${remoteSha}`,
+  ]);
   if (forced.code !== 0 || forced.timedOut) throw gitFailure(baseArgs, forced);
 }
 function numberField(value, field) {
@@ -423933,20 +423968,33 @@ function usage() {
   return `Usage: parallel-blitz [dir] [options]
        parallel-blitz verify [dir]
 
-Migrates the Jest tests in dir (default: the current directory) to Vitest and
-checks the result with six gates. Run it in a clean git checkout; the change is
-left in your working tree. In a monorepo, point it at a package.
+Migrates the Jest tests in a project to Vitest and checks the result with six
+gates. Run it in a clean git checkout; the change is left in your working tree.
 
 Commands:
-  verify          re-check the gates after your own fixes
+  (none)          migrate the project in dir and check the result
+  verify          check the result again after you fix something
+
+Arguments:
+  dir             the project folder (default: the current folder);
+                  in a monorepo, one package, such as packages/core
 
 Options:
-  --pr            commit to a branch and open a pull request (uses
-                  GITHUB_TOKEN, or your gh login)
-  --rules <file>  also run a community rule pack (marked uncertified)
+  --pr            commit to a new branch and open a pull request
+                  (uses GITHUB_TOKEN, or your gh login)
+  --rules <file>  also apply a community rule pack (the run is marked
+                  uncertified)
   --json          print the full report as JSON
   -h, --help      show this help
   -v, --version   print the version
+
+Examples:
+  npx github:shouteck/parallel-blitz
+      migrate the project in the current folder
+  npx github:shouteck/parallel-blitz packages/core --pr
+      migrate one monorepo package and open a pull request
+  npx github:shouteck/parallel-blitz verify
+      check the result again after your fixes
 `;
 }
 function parseArgs(args) {

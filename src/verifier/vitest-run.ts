@@ -60,7 +60,17 @@ function snapshotSummary(json: unknown): SnapshotSummary | null {
   ]);
   if (added === undefined || updated === undefined || unmatched === undefined)
     return null;
-  return { added, updated, unmatched };
+  const matched = numberField(nested, [
+    "numMatchedSnapshots",
+    "matched",
+    "matchedSnapshots",
+  ]);
+  return {
+    added,
+    updated,
+    unmatched,
+    ...(matched === undefined ? {} : { matched }),
+  };
 }
 
 async function readVitestProjects(

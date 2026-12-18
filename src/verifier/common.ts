@@ -294,6 +294,8 @@ export interface SnapshotSummary {
   readonly added: number;
   readonly updated: number;
   readonly unmatched: number;
+  /** Snapshots that matched; absent when the Vitest JSON doesn't report it. */
+  readonly matched?: number;
 }
 
 export interface VitestProjectMeasurement {

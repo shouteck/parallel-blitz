@@ -181,10 +181,16 @@ export async function checkGates(input: {
       pass: snapshotProblems.length === 0,
       detail:
         snapshotProblems.length === 0
-          ? "no snapshots added, updated or unmatched; updates disabled"
+          ? snapshotPassDetail(snapshots?.matched)
           : snapshotProblems.slice(0, 10).join("; "),
     },
   ];
+}
+
+function snapshotPassDetail(matched: number | undefined): string {
+  if (matched === 0) return "the suite has no snapshots; updates disabled";
+  const prefix = matched === undefined ? "" : `${String(matched)} matched; `;
+  return `${prefix}no snapshots added, updated or unmatched; updates disabled`;
 }
 
 export { withGateBaselineRef } from "./shared.js";

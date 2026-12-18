@@ -368,7 +368,23 @@ async function pushBranch(input: {
   if (!output.includes("non-fast-forward") && !output.includes("fetch first")) {
     throw gitFailure(baseArgs, first);
   }
-  const forced = await attempt(["--force-with-lease"]);
+  // A rerun replaces the branch an earlier run pushed. The checkout has no
+  // remote-tracking ref for it, so a bare --force-with-lease is rejected as
+  // stale: read the branch's current commit and lease against that.
+  const lsRemoteArgs = ["ls-remote", input.remoteUrl, `refs/heads/${BRANCH}`];
+  const remote = await runGit(
+    input.repoRoot,
+    input.exec,
+    pushEnv,
+    lsRemoteArgs,
+  );
+  if (remote.code !== 0 || remote.timedOut)
+    throw gitFailure(lsRemoteArgs, remote);
+  const remoteSha = /^([0-9a-f]{40,64})\s/m.exec(remote.stdout)?.[1];
+  if (remoteSha === undefined) throw gitFailure(baseArgs, first);
+  const forced = await attempt([
+    `--force-with-lease=refs/heads/${BRANCH}:${remoteSha}`,
+  ]);
   if (forced.code !== 0 || forced.timedOut) throw gitFailure(baseArgs, forced);
 }
 

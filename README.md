@@ -30,18 +30,39 @@ Files that need you:
 Next: fix the items above (failing files start with a TODO(parallel-blitz) comment), then run `parallel-blitz verify`.
 ```
 
-The change is left in your working tree. Review it with `git diff`, fix what is listed, then run `verify` to check again.
+The change is left in your working tree. Review it with `git diff`, fix what is listed, then check again with `npx github:shouteck/parallel-blitz verify`. All commands and options (`--help` prints the same):
 
 ```text
-parallel-blitz [dir] [options]
-parallel-blitz verify [dir]
+Usage: parallel-blitz [dir] [options]
+       parallel-blitz verify [dir]
 
-  dir             the project to migrate (default: the current directory);
-                  in a monorepo, the package, such as packages/core
-  --pr            commit to a branch and open a pull request
+Migrates the Jest tests in a project to Vitest and checks the result with six
+gates. Run it in a clean git checkout; the change is left in your working tree.
+
+Commands:
+  (none)          migrate the project in dir and check the result
+  verify          check the result again after you fix something
+
+Arguments:
+  dir             the project folder (default: the current folder);
+                  in a monorepo, one package, such as packages/core
+
+Options:
+  --pr            commit to a new branch and open a pull request
                   (uses GITHUB_TOKEN, or your gh login)
-  --rules <file>  also run a community rule pack (marked uncertified)
+  --rules <file>  also apply a community rule pack (the run is marked
+                  uncertified)
   --json          print the full report as JSON
+  -h, --help      show this help
+  -v, --version   print the version
+
+Examples:
+  npx github:shouteck/parallel-blitz
+      migrate the project in the current folder
+  npx github:shouteck/parallel-blitz packages/core --pr
+      migrate one monorepo package and open a pull request
+  npx github:shouteck/parallel-blitz verify
+      check the result again after your fixes
 ```
 
 Exit codes: `0` all gates pass, `2` draft, `3` refused, `4` error.
@@ -85,7 +106,9 @@ jobs:
         #   package: packages/core
 ```
 
-The action opens the pull request. The workflow token can't push changes to workflow files, so CI files are left alone unless you pass a token with the `workflow` scope and `edit-workflows: true`.
+Before the first run, turn on **Settings → Actions → General → Workflow permissions → Allow GitHub Actions to create and approve pull requests**. Without it GitHub lets the action push its branch but refuses to open the pull request.
+
+The action opens the pull request (a draft when a gate fails). The workflow token can't push changes to workflow files, so CI files are left alone unless you pass a token with the `workflow` scope and `edit-workflows: true`.
 
 ## Requirements
 

@@ -709,3 +709,28 @@ test("pr-template: full-evidence headings appear in the required order", () => {
     previousFullMarker = index;
   }
 });
+
+const snapshotCell = (detail) => {
+  const gates = passingGates.map((gate) =>
+    gate.gate === "snapshots" ? { ...gate, detail } : gate,
+  );
+  const body = renderPullRequestBody({ ...greenReport, gates }, greenEvidence);
+  return /\| 6\. Snapshots \|[^|]*\| ([^|]*) \|/.exec(body)?.[1];
+};
+
+test("pr-template: the snapshot row reports matched snapshots, not an empty suite", () => {
+  assert.equal(
+    snapshotCell(
+      "3 matched; no snapshots added, updated or unmatched; updates disabled",
+    ),
+    "Passed (3/3 match)",
+  );
+  assert.equal(
+    snapshotCell("the suite has no snapshots; updates disabled"),
+    "Passed (the suite has no snapshots)",
+  );
+  assert.equal(
+    snapshotCell("no snapshots added, updated or unmatched; updates disabled"),
+    "Passed (snapshots unchanged)",
+  );
+});

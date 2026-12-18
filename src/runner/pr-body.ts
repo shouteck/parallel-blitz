@@ -127,10 +127,14 @@ function passedGateDetail(
     }
     case "typecheck-ratchet":
       return "0 errors";
-    case "snapshots":
-      return /no snapshots/i.test(row.detail)
-        ? "the suite has no snapshots"
-        : "snapshots unchanged";
+    case "snapshots": {
+      if (row.detail.startsWith("the suite has no snapshots"))
+        return "the suite has no snapshots";
+      const matched = /^(\d+) matched;/.exec(row.detail)?.[1];
+      return matched === undefined
+        ? "snapshots unchanged"
+        : `${matched}/${matched} match`;
+    }
   }
 }
 
