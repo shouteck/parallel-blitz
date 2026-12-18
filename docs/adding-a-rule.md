@@ -2,18 +2,18 @@
 
 A migration rule turns one Jest pattern into its Vitest equivalent. Rules are held to a measured standard so the engine stays general as it grows: every change is checked against 839 test files from 18 real repositories. The method behind it is in [governance/rule-admission.md](governance/rule-admission.md); this page is the practical version. Only changes to how test files are rewritten need these steps: the rules in `src/engine/internal/rules/`, their pipeline in `src/engine/internal/text-transform.ts`, and `governance/rules.json`. Other changes, in the engine or elsewhere, follow CONTRIBUTING alone.
 
-Before you start, open a [rule proposal](https://github.com/shouteck/parallel-blitz/issues/new?template=rule-proposal.yml) with the smallest Jest test file that shows the pattern and the Vitest output you expect. Many patterns are already handled. If an existing rule is wrong or too narrow for your case, change that rule rather than working around it: measured results decide which rule stays, not arrival order.
+Before you start, open a [rule proposal](https://github.com/shouteck/parallel-blitz/issues/new?template=rule-proposal.yml) with the smallest Jest test file that shows the pattern and the Vitest output you expect. Any change to a rule's output is a rule proposal, a rename included. Many patterns are already handled. If an existing rule is wrong or too narrow for your case, change that rule rather than working around it: measured results decide which rule stays, not arrival order.
 
 What a rule change needs:
 
 - **A new rule:** a fixture where it fires, and a fixture (or a case in the same one) at the edge of its scope where it must leave the code alone or refuse.
-- **A changed rule:** a fixture showing the new behaviour. Existing fixtures that change must be explained like any other changed output.
+- **A changed rule:** a fixture showing the new behaviour. Existing fixtures and checks that change must be explained like any other changed output.
 
 ## Steps
 
-1. **Fixture.** Add a fixture under `verification/fixtures/f<next number>-<name>/` with `input/` and `expected-output/`, or a focused check under `verification/engine/<name>/check.mjs`. Keep it minimal.
+1. **Fixture.** Add a fixture under `verification/fixtures/f<highest existing number + 1>-<name>/` with `input/` and `expected-output/`, or a focused check under `verification/engine/<name>/check.mjs`. Keep it minimal. `node verification/fixtures/run-fixtures.mjs --update` writes the engine's output into `expected-output/`; check the diff before you commit it.
 2. **Rule.** Add the rule function to the module for its family in `src/engine/internal/rules/` (or a new module) and register it in the pipeline in `src/engine/internal/text-transform.ts` with `step("<name>", () => { … })`. Scope it to the exact situation it fixes. Base it on documentation: the Vitest or Jest docs, or an official migration guide. Cite that documentation in a comment above the function.
-3. **Registry.** Add the rule to `governance/rules.json`, in pipeline order. When you change an existing rule, update its entry the same way (a `legacy` entry becomes `admitted` with documentation, scope and fixtures); the changed entry is how the admission report knows the rule is in scope:
+3. **Registry.** Add the rule to `governance/rules.json`, in pipeline order. When you change an existing rule, update its entry the same way (a `legacy` entry becomes `admitted` with documentation, scope and fixtures); the changed entry is how the admission report knows the rule is in scope. A changed rule keeps its tier; the support check decides the tier of new rules only:
 
    ```json
    {
@@ -37,7 +37,7 @@ What a rule change needs:
    pnpm governance:admission -- --base origin/main --mutation mutation.json
    ```
 
-   Running it yourself is optional but gives early feedback; a maintainer runs it before merging either way. If existing outputs change, the report lists them and writes `governance-report/changes.diff`. Each changed output needs a reason it is correct, citing documentation: put it in the pull request, or the maintainer will ask.
+   Running it yourself is optional but gives early feedback; a maintainer runs it before merging either way. The mutation step runs the fixtures once per mutant and is the slowest part: for a small change, run the admission without `--mutation`. The corpus (about 6 MB, 18 repositories) is downloaded once into `~/.cache/parallel-blitz/corpus` (set `PARALLEL_BLITZ_CORPUS_CACHE` to move it). If existing outputs change, the report lists them and writes `governance-report/changes.diff`. Each changed output needs a reason it is correct, citing documentation; for an output that behaves the same and only reads differently, such as a rename, say so. Put it in the pull request, or the maintainer will ask.
 
 6. **Full verification.** Run `pnpm verify` (every check, including the registry and complexity steps).
 
