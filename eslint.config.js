@@ -5,7 +5,6 @@ export default tseslint.config(
     ignores: [
       "dist/**",
       "node_modules/**",
-      "action/index.js",
       "verification/fixtures/**",
       "verification/**/fixtures/**",
       "verification/release/known-bad/**",
@@ -13,7 +12,7 @@ export default tseslint.config(
   },
   {
     // Scripts and black-box checks: plain Node ESM, linted without type info.
-    files: ["**/*.mjs", "action/*.js", "eslint.config.js"],
+    files: ["**/*.mjs", "eslint.config.js"],
     plugins: { "@typescript-eslint": tseslint.plugin },
     languageOptions: { parser: tseslint.parser, sourceType: "module" },
     rules: {

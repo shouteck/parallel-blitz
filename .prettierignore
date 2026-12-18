@@ -9,8 +9,6 @@ verification/fixtures/*/expected-output/**/vitest.config.ts
 verification/fixtures/*/expected-output/vitest.workspace.ts
 verification/fixtures/*/expected-output/vitest.global-setup.mjs
 verification/fixtures/f30-jsonc-tsconfig-trailing-comma/input/tsconfig.json
-action/index.js
-action/playbook/roadblocks/
 
 verification/fixtures/f30-jsonc-tsconfig-trailing-comma/expected-output/tsconfig.json
 verification/fixtures/f45-nested-tsconfigs/**/tsconfig.json

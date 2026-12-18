@@ -229,8 +229,6 @@ function exitForOutcome(report: RunReport): number {
 function githubToken(env: NodeJS.ProcessEnv): string {
   const fromEnv = (env["GITHUB_TOKEN"] ?? env["GH_TOKEN"] ?? "").trim();
   if (fromEnv !== "") return fromEnv;
-  // Inside the GitHub Action only the workflow's token is used.
-  if (env["PARALLEL_BLITZ_EMBEDDED"] === "1") return "";
   const gh = spawnSync("gh", ["auth", "token"], {
     encoding: "utf8",
     timeout: 10_000,
@@ -315,15 +313,10 @@ export async function runCli(
       secrets = [token];
     }
 
-    // The workflow token of a GitHub Action cannot push workflow changes, so
-    // the action leaves workflows alone unless it is told otherwise.
-    const editWorkflows =
-      io.env["PARALLEL_BLITZ_EMBEDDED"] !== "1" ||
-      io.env["PARALLEL_BLITZ_EDIT_WORKFLOWS"] === "true";
     const report = await migrate({
       repoRoot,
       publish,
-      allowCiWorkflowMutations: editWorkflows,
+      allowCiWorkflowMutations: true,
       allowLintConfigMutations: true,
       keepFailingFiles: true,
       runPretestBuild: true,

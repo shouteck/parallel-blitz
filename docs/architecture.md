@@ -50,7 +50,6 @@ src/
   verifier/    baseline (jest-run), Vitest runs, test parity, each-title pairing, gate details
   runner/      the run sequence, package-manager install, CI command analysis, GitHub pull request
   cli/         argument parsing and output
-action/        GitHub Action entry that calls the CLI core
 playbook/      roadblock records: stop reasons for known failure signatures
 governance/    rule registry, admission policy, complexity ledger, measurement corpus
 verification/  fixtures and black-box checks (outside the product graph)

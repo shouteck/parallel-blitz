@@ -51,14 +51,11 @@
     "governance:confidence": "node scripts/governance/confidence.mjs"
   },
   "devDependencies": {
-    "@rollup/plugin-commonjs": "29.0.3",
-    "@rollup/plugin-node-resolve": "16.0.3",
     "@types/jscodeshift": "17.3.0",
     "@types/node": "20.19.43",
     "dependency-cruiser": "17.4.3",
     "eslint": "10.15.0",
     "prettier": "3.10.1",
-    "rollup": "4.68.7",
     "typescript-eslint": "8.74.0",
     "vitest": "4.1.12"
   },

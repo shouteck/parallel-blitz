@@ -14,7 +14,6 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("../..", import.meta.url));
-const actionDir = path.join(root, "action");
 const failures = [];
 
 function check(condition, message, detail = "") {
@@ -23,20 +22,6 @@ function check(condition, message, detail = "") {
   } else {
     failures.push(message);
     console.error(`FAIL ${message}${detail === "" ? "" : `\n${detail}`}`);
-  }
-}
-
-function assertNoNodeModulesAbove(dir) {
-  let current = path.resolve(dir);
-  for (;;) {
-    if (existsSync(path.join(current, "node_modules"))) {
-      throw new Error(
-        `node_modules exists above the standalone copy: ${current}`,
-      );
-    }
-    const parent = path.dirname(current);
-    if (parent === current) return;
-    current = parent;
   }
 }
 
@@ -275,15 +260,6 @@ function parseJsonReport(result) {
   }
 }
 
-async function runMigrationBundle(bundle, cwd) {
-  const result = await run([process.execPath, bundle], {
-    cwd,
-    env: migrationEnv(),
-    timeoutMs: 10 * 60 * 1000,
-  });
-  return { result, report: parseJsonReport(result) };
-}
-
 async function runPackedMigration(installDir, cwd) {
   const bin = path.join(installDir, "node_modules", ".bin", "parallel-blitz");
   const argv =
@@ -296,67 +272,14 @@ async function runPackedMigration(installDir, cwd) {
   return { result, report: parseJsonReport(result) };
 }
 
-const temp = await mkdtemp(path.join(tmpdir(), "parallel-blitz-action-"));
-const temporaryEntry = path.join(actionDir, ".standalone-entry.mjs");
+const temp = await mkdtemp(path.join(tmpdir(), "parallel-blitz-packed-"));
 try {
-  const copiedAction = path.join(temp, "action-copy");
-  await mkdir(copiedAction, { recursive: true });
-  await cp(
-    path.join(actionDir, "index.js"),
-    path.join(copiedAction, "index.js"),
-  );
-  await cp(
-    path.join(actionDir, "playbook"),
-    path.join(copiedAction, "playbook"),
-    {
-      recursive: true,
-    },
-  );
-
-  assertNoNodeModulesAbove(copiedAction);
-  const entries = await readFile(path.join(copiedAction, "index.js"), "utf8");
-  check(entries.length > 0, "copied action index is readable");
-
-  const envWithoutToken = { ...process.env };
-  delete envWithoutToken.GITHUB_TOKEN;
-  const boot = await run([process.execPath, "index.js"], {
-    cwd: copiedAction,
-    env: envWithoutToken,
-    timeoutMs: 30_000,
-  });
-  check(
-    boot.code !== 0 && boot.stderr.includes("--pr needs GITHUB_TOKEN"),
-    "standalone action starts outside the repository and reaches the CLI",
-    `exit=${String(boot.code)}\nstdout=${boot.stdout}\nstderr=${boot.stderr}`,
-  );
-
-  const { bundleAction } = await import(
-    new URL("../../action/build.mjs", import.meta.url)
-  );
-  await writeFile(
-    temporaryEntry,
-    'const { runCli } = await import("../dist/cli/run.js");\nprocess.exitCode = await runCli([\n  process.argv[0] ?? "node",\n  "parallel-blitz",\n  "--json",\n]);\n',
-    "utf8",
-  );
-  const migrationBundleDir = path.join(temp, "migrate-bundle");
-  await mkdir(migrationBundleDir, { recursive: true });
-  await cp(
-    path.join(actionDir, "playbook"),
-    path.join(migrationBundleDir, "playbook"),
-    { recursive: true },
-  );
-  const migrationBundle = path.join(migrationBundleDir, "migrate-entry.js");
-  await bundleAction(temporaryEntry, migrationBundle);
-  await rm(temporaryEntry, { force: true });
-
   const template = path.join(temp, "fixture-template");
   await createFixtureTemplate(template);
   const green = path.join(temp, "fixture-green");
   const stop = path.join(temp, "fixture-stop");
-  const packed = path.join(temp, "fixture-packed");
   await cp(template, green, { recursive: true });
   await cp(template, stop, { recursive: true });
-  await cp(template, packed, { recursive: true });
   await commitStopFixture(stop);
 
   const packDir = path.join(temp, "pack");
@@ -370,38 +293,34 @@ try {
     "pnpm pack produces one tarball",
     tarballs.join(", "),
   );
-  const tarball =
-    tarballs.length === 1 ? path.join(packDir, tarballs[0]) : null;
+  if (tarballs.length !== 1) throw new Error("no single tarball to install");
+  const tarball = path.join(packDir, tarballs[0]);
+  const extracted = path.join(temp, "pack-contents");
+  await extractTarball(tarball, extracted);
+  const windowsPaths = await windowsPathsInTree(extracted);
+  check(
+    windowsPaths.length === 0,
+    "packed tarball contains no local Windows paths",
+    windowsPaths.join("\n"),
+  );
+  const installDir = path.join(temp, "packed-install");
+  await installTarball(tarball, installDir);
 
-  let packedInstallDir = null;
-  if (tarball !== null) {
-    const extracted = path.join(temp, "pack-contents");
-    await extractTarball(tarball, extracted);
-    const windowsPaths = await windowsPathsInTree(extracted);
-    check(
-      windowsPaths.length === 0,
-      "packed tarball contains no local Windows paths",
-      windowsPaths.join("\n"),
-    );
-    packedInstallDir = path.join(temp, "packed-install");
-    await installTarball(tarball, packedInstallDir);
-  }
-
-  const greenRun = await runMigrationBundle(migrationBundle, green);
+  const greenRun = await runPackedMigration(installDir, green);
   check(
     greenRun.result.code === 0 && greenRun.report?.outcome === "green",
-    "standalone migrate bundle is green end to end on the simple fixture without an API key",
+    "installed packed CLI migrates the simple fixture green end to end",
     `exit=${String(greenRun.result.code)}\nstdout=${greenRun.result.stdout}\nstderr=${greenRun.result.stderr}`,
   );
 
-  const stopRun = await runMigrationBundle(migrationBundle, stop);
+  const stopRun = await runPackedMigration(installDir, stop);
   const stopReason = stopRun.report?.stopped?.[0]?.reason ?? "";
   check(
     stopRun.result.code === 2 &&
       stopRun.report?.outcome === "draft" &&
       stopRun.report?.stopped?.length === 1 &&
       stopReason.includes("virtual module mock"),
-    "standalone migrate bundle reaches a playbook stop rule without a model call",
+    "installed packed CLI reaches a playbook stop rule",
     `exit=${String(stopRun.result.code)}\nstdout=${stopRun.result.stdout}\nstderr=${stopRun.result.stderr}`,
   );
   const stoppedFile = stopRun.report?.stopped?.[0]?.file;
@@ -415,21 +334,12 @@ try {
     "a file that still fails stays migrated, marked with a TODO(parallel-blitz) comment",
     stoppedSource.slice(0, 400),
   );
-  if (packedInstallDir !== null) {
-    const packedRun = await runPackedMigration(packedInstallDir, packed);
-    check(
-      packedRun.result.code === 0 && packedRun.report?.outcome === "green",
-      "installed packed tarball runs migrate green end to end",
-      `exit=${String(packedRun.result.code)}\nstdout=${packedRun.result.stdout}\nstderr=${packedRun.result.stderr}`,
-    );
-  }
 } finally {
-  await rm(temporaryEntry, { force: true });
   await rm(temp, { recursive: true, force: true });
 }
 
 if (failures.length > 0) {
-  console.error(`standalone-action: FAIL (${failures.length} failures)`);
+  console.error(`packed-cli: FAIL (${failures.length} failures)`);
   process.exit(1);
 }
-console.log("standalone-action: PASS");
+console.log("packed-cli: PASS");

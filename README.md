@@ -89,27 +89,6 @@ Things to know before you run it:
 
 The design is in [docs/architecture.md](docs/architecture.md).
 
-## GitHub Actions
-
-```yaml
-on: workflow_dispatch
-permissions: { contents: write, pull-requests: write }
-jobs:
-  migrate:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 24 }
-      - uses: shouteck/parallel-blitz/action@main
-        # with:
-        #   package: packages/core
-```
-
-Before the first run, turn on **Settings → Actions → General → Workflow permissions → Allow GitHub Actions to create and approve pull requests**. Without it GitHub lets the action push its branch but refuses to open the pull request.
-
-The action opens the pull request (a draft when a gate fails). The workflow token can't push changes to workflow files, so CI files are left alone unless you pass a token with the `workflow` scope and `edit-workflows: true`.
-
 ## Requirements
 
 - Node 20, 22 or 24+

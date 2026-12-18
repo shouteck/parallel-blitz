@@ -76,15 +76,7 @@ const steps = [
   ],
   ["stats chart", node, ["scripts/stats/chart.mjs", "--check"]],
 ];
-steps.push(
-  ["action build", node, ["action/build.mjs"]],
-  [
-    "canary standalone-action",
-    node,
-    ["verification/canary/standalone-action.mjs"],
-  ],
-  ["action bundle unchanged", "git", ["diff", "--exit-code", "--", "action"]],
-);
+steps.push(["canary packed-cli", node, ["verification/canary/packed-cli.mjs"]]);
 
 const failures = [];
 for (const [label, command, args] of steps) {

@@ -281,6 +281,29 @@ export function scopeDetail(input: {
   };
 }
 
+// Vitest's declaration files import package subpaths and newer lib types. A
+// tsconfig on the older node10 module resolution, with skipLibCheck unset,
+// reports errors inside them. The gate keeps failing (the migration never
+// loosens type checking), and says what the one-line fix is.
+// Paths are relative to the package, so a hoisted install starts with "../".
+const VITEST_TYPE_FILE =
+  /^(?:\.\.\/)*node_modules\/(?:vitest|vite|@vitest\/[^/]+)\//;
+const DEPENDENCY_FILE = /^(?:\.\.\/)*node_modules\//;
+
+const VITEST_TYPES_HINT =
+  'Vitest\'s type files fail under the older node10 module resolution ("module": "commonjs" with no "moduleResolution"). Add "skipLibCheck": true to that tsconfig, then run verify; Parallel Blitz never loosens type checking itself';
+
+/** The hint, when every new diagnostic is in a dependency's type files and
+ * at least one is in Vitest's or Vite's; otherwise null. */
+export function vitestTypesHint(
+  newDiagnostics: readonly TypeDiagnostic[],
+): string | null {
+  const applies =
+    newDiagnostics.some((row) => VITEST_TYPE_FILE.test(row.file ?? "")) &&
+    newDiagnostics.every((row) => DEPENDENCY_FILE.test(row.file ?? ""));
+  return applies ? VITEST_TYPES_HINT : null;
+}
+
 export async function typecheckDetail(input: {
   repoRoot: string;
   baseline: Baseline;
@@ -321,16 +344,22 @@ export async function typecheckDetail(input: {
       );
     }
   }
+  const newDiagnostics: TypeDiagnostic[] = [];
   for (const row of current) {
     const key = diagnosticKey(row);
     const count = before.get(key) ?? 0;
     if (count === 0) {
-      newRows.push(
-        `${row.file ?? "<project>"}: TS${String(row.code)} ${row.message}`,
-      );
+      newDiagnostics.push(row);
     } else {
       before.set(key, count - 1);
     }
+  }
+  const hint = vitestTypesHint(newDiagnostics);
+  if (hint !== null) newRows.push(hint);
+  for (const row of newDiagnostics) {
+    newRows.push(
+      `${row.file ?? "<project>"}: TS${String(row.code)} ${row.message}`,
+    );
   }
   return {
     pass: newRows.length === 0,
