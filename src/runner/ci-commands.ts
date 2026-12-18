@@ -119,7 +119,14 @@ function migrationRewrites(
 ): boolean {
   if (name === "test" || name === migratedScript) return true;
   const value = (scripts[name] ?? "").trim();
-  if (value === "jest" || /^jest\s+--(?:watch|watchAll)$/.test(value)) {
+  // The scripts rewritePackageJson turns into a Vitest command.
+  if (
+    value === "jest" ||
+    value === "jest --coverage" ||
+    value === "jest --updateSnapshot" ||
+    value === "jest -u" ||
+    /^jest\s+--(?:watch|watchAll)$/.test(value)
+  ) {
     return true;
   }
   return testScriptsRunSameJestCommand(scripts.test, scripts[name]);
