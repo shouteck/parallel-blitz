@@ -2,11 +2,11 @@
   "schema": "parallel-blitz/complexity@1",
   "totals": {
     "files": 55,
-    "lines": 24704,
+    "lines": 24722,
     "functions": 825,
-    "branches": 5951,
+    "branches": 5955,
     "pipelineRules": 42,
-    "branchesPerFunction": 7.21
+    "branchesPerFunction": 7.22
   },
   "perFile": {
     "src/engine/index.ts": {
@@ -20,9 +20,9 @@
       "branches": 37
     },
     "src/engine/internal/apply/package-json.ts": {
-      "lines": 675,
+      "lines": 689,
       "functions": 11,
-      "branches": 181
+      "branches": 184
     },
     "src/engine/internal/apply/projects.ts": {
       "lines": 313,
@@ -55,9 +55,9 @@
       "branches": 9
     },
     "src/engine/internal/deterministic.ts": {
-      "lines": 1141,
+      "lines": 1145,
       "functions": 23,
-      "branches": 239
+      "branches": 240
     },
     "src/engine/internal/eslint-jest-migration.ts": {
       "lines": 1175,
@@ -295,14 +295,14 @@
     {
       "file": "src/engine/internal/apply/package-json.ts",
       "name": "rewritePackageJson",
-      "lines": 385,
-      "branches": 118
+      "lines": 393,
+      "branches": 119
     },
     {
       "file": "src/engine/internal/deterministic.ts",
       "name": "applyDeterministic",
-      "lines": 491,
-      "branches": 107
+      "lines": 495,
+      "branches": 108
     },
     {
       "file": "src/engine/internal/planning/common.ts",

@@ -675,6 +675,7 @@ export async function applyDeterministic(
     (await pathExists(path.join(repoRoot, plan.computedJestConfig)))
   ) {
     const computedConfigFile = plan.computedJestConfig;
+    const keptTypesNodeVersion = plan.keptTypesNodeVersion;
     plan = await planMigration(repoRoot, {
       ...(plan.testCommand.ciCoverage === true ? { ciCoverage: true } : {}),
       ...(plan.minCiNodeMajor === undefined
@@ -685,6 +686,9 @@ export async function applyDeterministic(
         : { nodeBelowVitest5: plan.nodeBelowVitest5 }),
       evaluateComputedConfigs: true,
     });
+    if (keptTypesNodeVersion !== undefined) {
+      plan = { ...plan, keptTypesNodeVersion };
+    }
     notices.add(
       `Jest config ${computedConfigFile} is computed at runtime; its evaluated values were written into vitest.config.mjs.`,
     );
@@ -1080,7 +1084,7 @@ export async function applyDeterministic(
       (message) => notices.add(message),
       keepTypesJestFile !== null,
       plan.jestCoexist,
-      plan.nodeBelowVitest5,
+      plan,
     );
     if (keepTypesJestFile !== null) {
       notices.add(

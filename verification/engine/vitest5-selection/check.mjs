@@ -11,6 +11,7 @@ import {
   assertRuntimeNodeForVitest,
   nodeBelowVitest5,
 } from "../../../dist/runner/preflight.js";
+import { withKeptTypesNode } from "../../../dist/runner/undeclared.js";
 
 // Which Vitest the migration installs: a workspace catalog or declared range
 // wins, Node 18 CI pins 3.1.4, and otherwise Vitest 5.1.2 unless a Node
@@ -218,5 +219,30 @@ test("vitest5-selection: Vitest 5 on an older running Node stops in preflight", 
     runtimeRefusal(root, { nodeBelowVitest5: "CI node-version 20" }, "20.19.0"),
     null,
     "a project held on Vitest 4 was refused",
+  );
+});
+
+test("vitest5-selection: an undeclared @types/node 20 that the migration keeps holds Vitest 4", async () => {
+  const root = path.join(base, "kept-types-node20");
+  writeJestPackage(root);
+  // captureUndeclared records the installed version of each undeclared
+  // package Jest provided; restoreUndeclared later declares it at ^version.
+  const capture = {
+    versions: new Map([["@types/node", "20.12.7"]]),
+    lockfile: null,
+    lockfileBytes: null,
+  };
+  const plan = withKeptTypesNode(await planMigration(root), capture);
+  assert.equal(plan.keptTypesNodeVersion, "20.12.7");
+  await applyDeterministic(root, plan);
+  const deps = JSON.parse(
+    fs.readFileSync(path.join(root, "package.json"), "utf8"),
+  ).devDependencies;
+  assert.equal(deps.vitest, "^4.1.12");
+  assert.equal(deps.vite, undefined);
+  assert.equal(
+    withKeptTypesNode(plan, { ...capture, versions: new Map() }),
+    plan,
+    "a capture without @types/node changed the plan",
   );
 });

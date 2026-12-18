@@ -231,7 +231,7 @@ export async function applyJestProjectsDeterministic(
       undefined,
       keepTypesJest,
       undefined,
-      plan.nodeBelowVitest5,
+      plan,
     );
     if (keepTypesJest) {
       notices.add(
@@ -274,7 +274,7 @@ export async function applyJestProjectsDeterministic(
       undefined,
       keepTypesJest,
       undefined,
-      plan.nodeBelowVitest5,
+      plan,
     );
     if (keepTypesJest) {
       notices.add(

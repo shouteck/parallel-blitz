@@ -70,7 +70,11 @@ import {
 } from "./pretest-build.js";
 import { applyStyle, captureStyle } from "./style.js";
 import type { MigrateInput } from "./types.js";
-import { captureUndeclared, restoreUndeclared } from "./undeclared.js";
+import {
+  captureUndeclared,
+  restoreUndeclared,
+  withKeptTypesNode,
+} from "./undeclared.js";
 import { headCommit, saveRunState, TODO_MARKER } from "./verify.js";
 import { PARALLEL_BLITZ_VERSION } from "./version.js";
 
@@ -496,7 +500,6 @@ export async function runMigration(opts: MigrateInput): Promise<RunReport> {
     ...(minCiNodeMajor === undefined ? {} : { minCiNodeMajor }),
     ...(vitest4Node === null ? {} : { nodeBelowVitest5: vitest4Node }),
   };
-  assertRuntimeNodeForVitest(root, node18PlanOption);
   let plannedMigration = await planMigration(
     root,
     ciCoverageRequested
@@ -671,6 +674,8 @@ export async function runMigration(opts: MigrateInput): Promise<RunReport> {
           lockfile: null,
           lockfileBytes: null,
         };
+  const migrationPlan = withKeptTypesNode(plan, undeclared);
+  assertRuntimeNodeForVitest(root, migrationPlan);
   const lintMigration = await applyLintConfigMutation({
     repoRoot: root,
     file: lintConfigMutation.file,
@@ -717,7 +722,7 @@ export async function runMigration(opts: MigrateInput): Promise<RunReport> {
     notices.push(communityRulesNotice(communityRules));
   const deterministic = await applyDeterministic(
     root,
-    plan,
+    migrationPlan,
     communityRules.length > 0 ? { communityRules } : {},
   );
   for (const notice of deterministic.notices) {

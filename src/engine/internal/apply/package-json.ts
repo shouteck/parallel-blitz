@@ -184,10 +184,11 @@ export interface MigrationVitestRange {
   readonly needsVitePeer: boolean;
 }
 
-/** The Node facts the selection reads from the plan. */
+/** The facts the selection reads from the plan. */
 export interface MigrationNodeFacts {
   readonly minCiNodeMajor?: number;
   readonly nodeBelowVitest5?: string;
+  readonly keptTypesNodeVersion?: string;
 }
 
 const VITEST5_LOWEST_VITE: readonly [number, number, number] = [6, 4, 0];
@@ -232,7 +233,12 @@ function projectTakesVitest5(
   const vite = manifestDependencyRange(repoRoot, manifest, "vite");
   const viteLowest = vite === null ? null : rangeLowestVersion(vite);
   if (viteLowest !== null && belowLowestVite(viteLowest)) return false;
-  const typesNode = manifestDependencyRange(repoRoot, manifest, "@types/node");
+  // An undeclared @types/node that Jest provided is declared at its installed
+  // version once Jest leaves, so it counts like a declared one.
+  const typesNode =
+    manifestDependencyRange(repoRoot, manifest, "@types/node") ??
+    node.keptTypesNodeVersion ??
+    null;
   const typesNodeLowest =
     typesNode === null ? null : rangeLowestVersion(typesNode);
   return !(
@@ -301,7 +307,10 @@ export function rewritePackageJson(
   notice?: (message: string) => void,
   keepTypesJest = false,
   coexist?: JestCoexistMigration,
-  nodeBelowVitest5?: string,
+  selection: Pick<
+    MigrationNodeFacts,
+    "nodeBelowVitest5" | "keptTypesNodeVersion"
+  > = {},
 ): string {
   const indent = detectIndent(packageText);
   const trailingNewline = packageText.endsWith("\n");
@@ -312,7 +321,12 @@ export function rewritePackageJson(
     repoRoot,
     {
       ...(minCiNodeMajor === undefined ? {} : { minCiNodeMajor }),
-      ...(nodeBelowVitest5 === undefined ? {} : { nodeBelowVitest5 }),
+      ...(selection.nodeBelowVitest5 === undefined
+        ? {}
+        : { nodeBelowVitest5: selection.nodeBelowVitest5 }),
+      ...(selection.keptTypesNodeVersion === undefined
+        ? {}
+        : { keptTypesNodeVersion: selection.keptTypesNodeVersion }),
     },
     rangePrefix,
     installDependencies,
