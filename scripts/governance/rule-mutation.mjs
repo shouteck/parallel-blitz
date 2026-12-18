@@ -159,12 +159,12 @@ const suite = () => {
   const fixtures = spawnSync(
     process.execPath,
     ["verification/fixtures/run-fixtures.mjs"],
-    {
-      cwd: scratch,
-      encoding: "utf8",
-      timeout: 180000,
-    },
+    { cwd: scratch, encoding: "utf8" },
   );
+  if (fixtures.status === null)
+    throw new Error(
+      `fixtures did not finish: ${String(fixtures.error ?? fixtures.signal)}`,
+    );
   if (fixtures.status !== 0) return "fixtures";
   const checks = spawnSync(
     process.execPath,
@@ -175,8 +175,12 @@ const suite = () => {
       "vitest.verify.config.mjs",
       "verification/engine/",
     ],
-    { cwd: scratch, encoding: "utf8", timeout: 180000 },
+    { cwd: scratch, encoding: "utf8" },
   );
+  if (checks.status === null)
+    throw new Error(
+      `engine checks did not finish: ${String(checks.error ?? checks.signal)}`,
+    );
   if (checks.status !== 0) return "engine checks";
   return null;
 };
