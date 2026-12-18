@@ -10,6 +10,7 @@ import {
   VITEST_MOCK_EXTENDED_V3_VERSION,
   VITEST_MOCK_EXTENDED_V4_VERSION,
   VITEST_NODE18_VERSION,
+  vitestRangeMajor,
   workspaceVitestRange,
 } from "../package-catalog.js";
 import {
@@ -159,6 +160,54 @@ function rewriteScriptConfigPathArgument(
   return out;
 }
 
+export interface MigrationVitestRange {
+  /** The `vitest` range the migration writes to package.json. */
+  readonly range: string;
+  /** The workspace or catalog range the migration follows, or null. */
+  readonly workspaceRange: string | null;
+  /** The range the engine installs when it does not follow the workspace. */
+  readonly engineRange: string;
+  /** `range` with a `catalog:` reference resolved where the catalog has it. */
+  readonly resolvedRange: string;
+  /** Major of `resolvedRange`, or null when it cannot be parsed. */
+  readonly major: number | null;
+}
+
+/**
+ * The single source for the Vitest range this migration installs: the
+ * workspace or catalog range first, Vitest 3.1.4 for Node 18 CI, else
+ * VITEST_VERSION. `rangePrefix` is the package's range style (`^`, `~` or
+ * none) and `followWorkspace` false skips the workspace lookup.
+ */
+export function migrationVitestRange(
+  repoRoot: string | undefined,
+  minCiNodeMajor: number | undefined,
+  rangePrefix = "",
+  followWorkspace = true,
+): MigrationVitestRange {
+  const workspaceRange =
+    followWorkspace && repoRoot !== undefined
+      ? workspaceVitestRange(repoRoot)
+      : null;
+  const engineRange =
+    minCiNodeMajor === 18
+      ? `~${VITEST_NODE18_VERSION}`
+      : `${rangePrefix}${VITEST_VERSION}`;
+  const range =
+    minCiNodeMajor === 18 ? engineRange : (workspaceRange ?? engineRange);
+  const resolvedRange =
+    range === "catalog:" && repoRoot !== undefined
+      ? resolveCatalogRange(repoRoot, "vitest", range)
+      : range;
+  return {
+    range,
+    workspaceRange,
+    engineRange,
+    resolvedRange,
+    major: vitestRangeMajor(resolvedRange),
+  };
+}
+
 export function rewritePackageJson(
   packageText: string,
   environment: string,
@@ -179,12 +228,15 @@ export function rewritePackageJson(
   const packageJson = JSON.parse(packageText) as Record<string, unknown>;
   const rangePrefix = dependencyRangePrefix(packageJson);
   const engineVersion = (version: string): string => `${rangePrefix}${version}`;
-  const workspaceVitest =
-    installDependencies && repoRoot !== undefined
-      ? workspaceVitestRange(repoRoot)
-      : null;
+  const vitest = migrationVitestRange(
+    repoRoot,
+    minCiNodeMajor,
+    rangePrefix,
+    installDependencies,
+  );
+  const workspaceVitest = vitest.workspaceRange;
   const node18 = minCiNodeMajor === 18;
-  let vitestDependencyRange = workspaceVitest ?? engineVersion(VITEST_VERSION);
+  const vitestDependencyRange = vitest.range;
   if (node18) {
     if (workspaceVitest !== null) {
       const resolved =
@@ -199,7 +251,6 @@ export function rewritePackageJson(
         );
       }
     }
-    vitestDependencyRange = `~${VITEST_NODE18_VERSION}`;
   }
   if (coexist === undefined) {
     delete packageJson.jest;
@@ -424,12 +475,8 @@ export function rewritePackageJson(
       delete dependencies["jest-mock-extended"];
     }
     if (mockExtendedSection !== undefined) {
-      const resolvedVitestRange =
-        vitestDependencyRange === "catalog:" && repoRoot !== undefined
-          ? resolveCatalogRange(repoRoot, "vitest", vitestDependencyRange)
-          : vitestDependencyRange;
       const vitestMajor = Number(
-        /^(?:\D*)(\d+)/.exec(resolvedVitestRange)?.[1] ?? NaN,
+        /^(?:\D*)(\d+)/.exec(vitest.resolvedRange)?.[1] ?? NaN,
       );
       setDependencyInOrder(
         mockExtendedSection,
@@ -489,7 +536,7 @@ export function rewritePackageJson(
             resolveCatalogRange(repoRoot, coverageDependency, "catalog:") !==
               "catalog:"
               ? "catalog:"
-              : engineVersion(VITEST_VERSION);
+              : vitest.engineRange;
         }
         setDependencyInOrder(
           devDependencies,

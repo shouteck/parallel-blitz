@@ -30,11 +30,7 @@ import {
   repoAllowsExplicitAny,
   repoEnablesDefaultSortImports,
 } from "./sort-imports.js";
-import {
-  resolveCatalogRange,
-  vitestRangeMajor,
-  workspaceVitestRange,
-} from "./package-catalog.js";
+import { resolveCatalogRange } from "./package-catalog.js";
 import {
   jestMajorVersion,
   readJestConfig,
@@ -92,7 +88,6 @@ import {
   packageJsonHasDependency,
   planUsesJsdomEnvironmentDocblock,
   scriptKindFor,
-  VITEST_VERSION,
 } from "./apply/common.js";
 import {
   collectRepoBuiltinImportFacts,
@@ -101,7 +96,10 @@ import {
 } from "./apply/repo-facts.js";
 import { applyJestProjectsDeterministic } from "./apply/projects.js";
 import { generateVitestConfig } from "./apply/vitest-config.js";
-import { rewritePackageJson } from "./apply/package-json.js";
+import {
+  migrationVitestRange,
+  rewritePackageJson,
+} from "./apply/package-json.js";
 import {
   rewriteTsconfigTypes,
   tsconfigHasTypeRoots,
@@ -483,16 +481,7 @@ function plannedVitestMajor(
   repoRoot: string,
   minCiNodeMajor: number | undefined,
 ): number | null {
-  if (minCiNodeMajor === 18) return 3;
-  const workspaceRange = workspaceVitestRange(repoRoot);
-  if (workspaceRange !== null) {
-    const resolved =
-      workspaceRange === "catalog:"
-        ? resolveCatalogRange(repoRoot, "vitest", workspaceRange)
-        : workspaceRange;
-    return vitestRangeMajor(resolved);
-  }
-  return vitestRangeMajor(VITEST_VERSION);
+  return migrationVitestRange(repoRoot, minCiNodeMajor).major;
 }
 
 const DORNY_JEST_JUNIT_REPORTER_LINE =
